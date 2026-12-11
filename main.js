@@ -26,13 +26,9 @@
     if (urlLang && supportedLangs.includes(urlLang)) {
       return urlLang;
     }
-    try {
-      const saved = localStorage.getItem('armat_lang');
-      if (saved && supportedLangs.includes(saved)) {
-        return saved;
-      }
-    } catch (_) {
-      // Ignore storage errors in restricted environments
+    const htmlLang = (document.documentElement.lang || '').toLowerCase();
+    if (supportedLangs.includes(htmlLang)) {
+      return htmlLang;
     }
     if (config.defaultLang && supportedLangs.includes(config.defaultLang)) {
       return config.defaultLang;
@@ -131,7 +127,7 @@
     }
   }
 
-  function setLanguage(lang, updateUrl = true) {
+  function setLanguage(lang) {
     if (!supportedLangs.includes(lang) || !translations[lang]) return;
     currentLang = lang;
     const t = translations[lang];
@@ -163,33 +159,34 @@
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       const isMatch = btn.getAttribute('data-lang') === lang;
       btn.classList.toggle('active', isMatch);
-      btn.setAttribute('aria-pressed', String(isMatch));
+      if (btn.hasAttribute('aria-pressed')) {
+        btn.setAttribute('aria-pressed', String(isMatch));
+      }
+      if (isMatch) {
+        btn.setAttribute('aria-current', 'page');
+      } else {
+        btn.removeAttribute('aria-current');
+      }
     });
 
     renderDynamicLists(t);
-
-    try {
-      localStorage.setItem('armat_lang', lang);
-    } catch (_) {
-      // Ignore storage errors
-    }
-
-    if (updateUrl && window.history && window.history.replaceState) {
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', lang);
-      window.history.replaceState({}, '', url.toString());
-    }
   }
 
   function setupInteractions() {
-    // Language switcher buttons
+    document.documentElement.classList.add('js-ready');
+
     document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setLanguage(btn.getAttribute('data-lang'));
+      btn.addEventListener('click', (e) => {
+        const targetLang = btn.getAttribute('data-lang');
+        if (btn.tagName === 'A' && btn.getAttribute('href')) {
+          // Let anchor links navigate cleanly to static SEO pages (/hy/, /en/, ./)
+          return;
+        }
+        e.preventDefault();
+        setLanguage(targetLang);
       });
     });
 
-    // Header scroll shadow
     const header = document.getElementById('site-header');
     const onScroll = () => {
       if (!header) return;
@@ -198,7 +195,6 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Mobile drawer
     const menuToggle = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-drawer');
     if (menuToggle && drawer) {
@@ -217,7 +213,6 @@
       });
     }
 
-    // Copy email button
     async function copyText(text) {
       try {
         await navigator.clipboard.writeText(text);
@@ -385,7 +380,6 @@
       }
     }
 
-    // Intersection Observer for reveal animations
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
@@ -406,6 +400,11 @@
   }
 
   applyConfig();
-  setLanguage(currentLang, false);
+  const staticLang = (document.documentElement.lang || '').toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  if (urlLang && supportedLangs.includes(urlLang) && urlLang !== staticLang) {
+    setLanguage(urlLang);
+  }
   setupInteractions();
 })();

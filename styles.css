@@ -277,6 +277,9 @@ button {
 }
 
 .lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: none;
   background: transparent;
   color: rgba(255, 255, 255, 0.76);
@@ -285,6 +288,7 @@ button {
   letter-spacing: 0.04em;
   padding: 6px 10px;
   border-radius: 999px;
+  text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -1245,14 +1249,14 @@ a.contact-card:hover {
   margin: 0;
 }
 
-/* Reveal Animation */
-.reveal {
+/* Reveal Animation (only hides before intersection when JS is active) */
+.js-ready .reveal {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.is-visible {
+.js-ready .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }

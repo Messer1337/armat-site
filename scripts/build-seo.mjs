@@ -1,0 +1,709 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+
+function loadWindowGlobals() {
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'config.js'), 'utf8'), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'i18n.js'), 'utf8'), ctx);
+  return {
+    config: ctx.window.ARMAT_CONFIG || {},
+    translations: ctx.window.ARMAT_TRANSLATIONS || {}
+  };
+}
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+const principleIcons = [
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6H3Z"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.5v5.5c0 4.8 3.2 8.8 7.5 10 4.3-1.2 7.5-5.2 7.5-10V6.5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v1M12 16.5v1M6.5 12h1M16.5 12h1M8.1 8.1l.7.7M15.2 15.2l.7.7M15.9 8.1l-.7.7M8.8 15.2l-.7.7"/></svg>`
+];
+
+const formatIcons = [
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M8 7h8M8 11h6"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`
+];
+
+const heroAlts = {
+  ru: 'Вид на Ереван и гору Арарат на закате',
+  hy: 'Երևանի և Արարատ լեռան տեսարանը մայրամուտին',
+  en: 'View of Yerevan and Mount Ararat at dusk'
+};
+
+const ogLocales = {
+  ru: 'ru_RU',
+  hy: 'hy_AM',
+  en: 'en_US'
+};
+
+const { config, translations } = loadWindowGlobals();
+const baseSiteUrl = (config.siteUrl || 'https://messer1337.github.io/armat-site').replace(/\/+$/, '');
+
+const pages = [
+  { lang: 'ru', outFile: 'index.html', pathSuffix: '/', assetPrefix: '', links: { hy: 'hy/', ru: './', en: 'en/' } },
+  { lang: 'hy', outFile: 'hy/index.html', pathSuffix: '/hy/', assetPrefix: '../', links: { hy: './', ru: '../', en: '../en/' } },
+  { lang: 'en', outFile: 'en/index.html', pathSuffix: '/en/', assetPrefix: '../', links: { hy: '../hy/', ru: '../', en: './' } }
+];
+
+function renderLangSwitcher(page, extraClass = '') {
+  const cls = extraClass ? `lang-switcher ${extraClass}` : 'lang-switcher';
+  const buttons = [
+    { code: 'hy', label: 'ՀԱՅ' },
+    { code: 'ru', label: 'РУС' },
+    { code: 'en', label: 'ENG' }
+  ]
+    .map(({ code, label }) => {
+      const isCurrent = page.lang === code;
+      const activeCls = isCurrent ? ' active' : '';
+      const currentAttr = isCurrent ? ' aria-current="page"' : '';
+      return `<a class="lang-btn${activeCls}" data-lang="${code}" href="${page.links[code]}"${currentAttr}>${label}</a>`;
+    })
+    .join('\n          ');
+  return `<div class="${cls}" role="group">\n          ${buttons}\n        </div>`;
+}
+
+function renderHtml(page) {
+  const t = translations[page.lang];
+  const p = page.assetPrefix;
+  const canonicalUrl = `${baseSiteUrl}${page.pathSuffix}`;
+  const ogImageUrl = `${baseSiteUrl}/assets/yerevan-cascade.jpg`;
+
+  const principlesHtml = t.principles.items
+    .map(
+      (item, idx) => `          <article class="principle-card">
+            <div class="principle-top">
+              <div class="principle-icon principle-icon--${idx}" aria-hidden="true">
+                ${principleIcons[idx] || principleIcons[0]}
+              </div>
+              <span class="principle-num">${escapeHtml(item.num)}</span>
+            </div>
+            <span class="principle-tag">${escapeHtml(item.tag)}</span>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.text)}</p>
+          </article>`
+    )
+    .join('\n');
+
+  const formatsHtml = t.media.formats
+    .map(
+      (item, idx) => `          <div class="format-item">
+            <div class="format-icon" aria-hidden="true">
+              ${formatIcons[idx] || formatIcons[0]}
+            </div>
+            <div>
+              <h4>${escapeHtml(item.title)}</h4>
+              <p>${escapeHtml(item.desc)}</p>
+            </div>
+          </div>`
+    )
+    .join('\n');
+
+  const rolesHtml = t.participate.roles
+    .map((role, idx) => `<option value="${idx}">${escapeHtml(role)}</option>`)
+    .join('');
+
+  const schemaJson = JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${baseSiteUrl}/#organization`,
+          name: t.brand.name,
+          alternateName: ['ARMAT', 'АРМАТ', 'ԱՐՄԱՏ'],
+          url: canonicalUrl,
+          description: t.meta.description,
+          email: config.email || 'contact@armat.am',
+          sameAs: [config.youtubeUrl, config.telegramUrl].filter(Boolean)
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${baseSiteUrl}/#website`,
+          url: `${baseSiteUrl}/`,
+          name: t.meta.title,
+          inLanguage: ['hy', 'ru', 'en'],
+          publisher: { '@id': `${baseSiteUrl}/#organization` }
+        }
+      ]
+    },
+    null,
+    2
+  ).replace(/</g, '\\u003c');
+
+  return `<!DOCTYPE html>
+<html lang="${page.lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(t.meta.title)}</title>
+  <meta name="description" content="${escapeHtml(t.meta.description)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="ru" href="${baseSiteUrl}/" />
+  <link rel="alternate" hreflang="hy" href="${baseSiteUrl}/hy/" />
+  <link rel="alternate" hreflang="en" href="${baseSiteUrl}/en/" />
+  <link rel="alternate" hreflang="x-default" href="${baseSiteUrl}/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${escapeHtml(t.brand.name)}" />
+  <meta property="og:locale" content="${ogLocales[page.lang]}" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:title" content="${escapeHtml(t.meta.title)}" />
+  <meta property="og:description" content="${escapeHtml(t.meta.description)}" />
+  <meta property="og:image" content="${ogImageUrl}" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1288" />
+  <meta property="og:image:alt" content="${escapeHtml(heroAlts[page.lang])}" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(t.meta.title)}" />
+  <meta name="twitter:description" content="${escapeHtml(t.meta.description)}" />
+  <meta name="twitter:image" content="${ogImageUrl}" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121726'/%3E%3Cpath d='M32 12v22m0 0c0 8-7 13-14 16m14-16c0 8 7 13 14 16M32 34c-2 6-5 12-5 18m5-18c2 6 5 12 5 18' stroke='%23D96B27' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23E3B35B'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="${p}styles.css" />
+  <script type="application/ld+json">
+${schemaJson}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">${escapeHtml(t.nav.skip)}</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" rx="11" fill="#121829" />
+            <circle cx="22" cy="22" r="16.5" stroke="rgba(212, 163, 89, 0.35)" stroke-width="1" stroke-dasharray="2.5 3.5" />
+            <path d="M22 10V23" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M22 23C22 29 17 32.5 11.5 34.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M22 23C22 29 27 32.5 32.5 34.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M22 23C20.5 28 18.5 32 18.5 36.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
+            <path d="M22 23C23.5 28 25.5 32 25.5 36.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
+            <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">${escapeHtml(t.brand.name)}</span>
+          <span class="brand-sub" data-i18n="brand.sub">${escapeHtml(t.brand.sub)}</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#about" data-i18n="nav.about">${escapeHtml(t.nav.about)}</a>
+        <a href="#principles" data-i18n="nav.principles">${escapeHtml(t.nav.principles)}</a>
+        <a href="#media" data-i18n="nav.media">${escapeHtml(t.nav.media)}</a>
+        <a href="#participate" data-i18n="nav.join">${escapeHtml(t.nav.join)}</a>
+      </nav>
+
+      <div class="header-actions">
+        ${renderLangSwitcher(page)}
+
+        <a href="#participate" class="btn btn-primary btn-sm header-cta">
+          <span data-i18n="nav.cta">${escapeHtml(t.nav.cta)}</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="${escapeHtml(t.nav.menuOpen)}"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <nav class="mobile-nav">
+          <a href="#about" class="mobile-nav-link" data-i18n="nav.about">${escapeHtml(t.nav.about)}</a>
+          <a href="#principles" class="mobile-nav-link" data-i18n="nav.principles">${escapeHtml(t.nav.principles)}</a>
+          <a href="#media" class="mobile-nav-link" data-i18n="nav.media">${escapeHtml(t.nav.media)}</a>
+          <a href="#participate" class="mobile-nav-link" data-i18n="nav.join">${escapeHtml(t.nav.join)}</a>
+        </nav>
+        <div class="mobile-drawer-footer">
+          ${renderLangSwitcher(page, 'lang-switcher--mobile')}
+          <a href="#participate" class="btn btn-primary mobile-drawer-cta">
+            <span data-i18n="nav.cta">${escapeHtml(t.nav.cta)}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="${p}assets/yerevan-cascade.jpg"
+          alt="${escapeHtml(heroAlts[page.lang])}"
+          class="hero-bg"
+          fetchpriority="high"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-text">
+          <div class="hero-kicker">
+            <span class="flag-dots" aria-hidden="true">
+              <span class="dot-am"></span>
+              <span class="dot-eu"></span>
+            </span>
+            <span data-i18n="hero.eyebrow">${escapeHtml(t.hero.eyebrow)}</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero.title">${escapeHtml(t.hero.title)}</h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">${escapeHtml(t.hero.subtitle)}</p>
+
+          <div class="hero-actions">
+            <a href="#participate" class="btn btn-primary btn-lg">
+              <span data-i18n="hero.primaryCta">${escapeHtml(t.hero.primaryCta)}</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 10h12m0 0-4-4m4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <a
+              href="${escapeHtml(config.youtubeUrl || '#media')}"
+              class="btn btn-outline-light btn-lg js-youtube-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+              </svg>
+              <span data-i18n="hero.secondaryCta">${escapeHtml(t.hero.secondaryCta)}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-pillars">
+          <div class="pillar-chip">
+            <span class="pillar-index">01</span>
+            <span data-i18n="hero.badgeRoots">${escapeHtml(t.hero.badgeRoots)}</span>
+          </div>
+          <div class="pillar-chip">
+            <span class="pillar-index">02</span>
+            <span data-i18n="hero.badgeSovereignty">${escapeHtml(t.hero.badgeSovereignty)}</span>
+          </div>
+          <div class="pillar-chip">
+            <span class="pillar-index">03</span>
+            <span data-i18n="hero.badgeArmy">${escapeHtml(t.hero.badgeArmy)}</span>
+          </div>
+          <div class="pillar-chip">
+            <span class="pillar-index">04</span>
+            <span data-i18n="hero.badgeEurope">${escapeHtml(t.hero.badgeEurope)}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-manifesto" id="about">
+      <div class="container manifesto-grid">
+        <div class="manifesto-left reveal">
+          <span class="section-eyebrow" data-i18n="manifesto.eyebrow">${escapeHtml(t.manifesto.eyebrow)}</span>
+          <h2 class="section-title" data-i18n="manifesto.title">${escapeHtml(t.manifesto.title)}</h2>
+
+          <div class="manifesto-quote-card">
+            <blockquote data-i18n="manifesto.quote">${escapeHtml(t.manifesto.quote)}</blockquote>
+            <cite data-i18n="manifesto.quoteAuthor">${escapeHtml(t.manifesto.quoteAuthor)}</cite>
+          </div>
+        </div>
+
+        <div class="manifesto-right reveal">
+          <p class="manifesto-lead" data-i18n="manifesto.lead">${escapeHtml(t.manifesto.lead)}</p>
+          <p class="manifesto-body" data-i18n="manifesto.p1">${escapeHtml(t.manifesto.p1)}</p>
+          <p class="manifesto-body" data-i18n="manifesto.p2">${escapeHtml(t.manifesto.p2)}</p>
+
+          <div class="tri-accent-bar" aria-hidden="true">
+            <span class="bar-red"></span>
+            <span class="bar-blue"></span>
+            <span class="bar-apricot"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-principles" id="principles">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="principles.eyebrow">${escapeHtml(t.principles.eyebrow)}</span>
+          <h2 class="section-title" data-i18n="principles.title">${escapeHtml(t.principles.title)}</h2>
+          <p class="section-subtitle" data-i18n="principles.subtitle">${escapeHtml(t.principles.subtitle)}</p>
+        </div>
+
+        <div class="principles-grid" id="principles-grid">
+${principlesHtml}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-media" id="media">
+      <div class="container media-layout">
+        <div class="media-showcase reveal">
+          <span class="section-eyebrow section-eyebrow--light" data-i18n="media.eyebrow">${escapeHtml(t.media.eyebrow)}</span>
+          <h2 class="section-title section-title--light" data-i18n="media.title">${escapeHtml(t.media.title)}</h2>
+          <p class="section-subtitle section-subtitle--light" data-i18n="media.subtitle">${escapeHtml(t.media.subtitle)}</p>
+
+          <div class="channel-card" id="channel-card">
+            <div class="channel-card-top">
+              <div class="channel-avatar" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <rect width="44" height="44" rx="12" fill="rgba(255,255,255,0.08)" />
+                  <path d="M22 10V23M22 23C22 29 17 32.5 11.5 34.5M22 23C22 29 27 32.5 32.5 34.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="channel-name" data-i18n="media.cardTitle">${escapeHtml(t.media.cardTitle)}</h3>
+                <span class="channel-handle js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat_live')}</span>
+              </div>
+              <span class="live-badge" aria-hidden="true">YouTube</span>
+            </div>
+            <p class="channel-desc" data-i18n="media.cardDesc">${escapeHtml(t.media.cardDesc)}</p>
+            <div class="channel-actions">
+              <a
+                href="${escapeHtml(config.youtubeUrl || '#')}"
+                class="btn btn-primary js-youtube-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+                </svg>
+                <span data-i18n="media.subscribeBtn">${escapeHtml(t.media.subscribeBtn)}</span>
+              </a>
+              <a
+                href="${escapeHtml(config.telegramUrl || '#')}"
+                class="btn btn-outline-light js-telegram-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon-tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+                </svg>
+                <span data-i18n="media.telegramBtn">${escapeHtml(t.media.telegramBtn)}</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="video-embed-container" id="video-embed-container" hidden></div>
+        </div>
+
+        <div class="media-formats reveal">
+          <h3 class="formats-heading" data-i18n="media.formatsTitle">${escapeHtml(t.media.formatsTitle)}</h3>
+          <div class="formats-list" id="formats-list">
+${formatsHtml}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-participate" id="participate">
+      <div class="container participate-grid">
+        <div class="participate-info reveal">
+          <span class="section-eyebrow" data-i18n="participate.eyebrow">${escapeHtml(t.participate.eyebrow)}</span>
+          <h2 class="section-title" data-i18n="participate.title">${escapeHtml(t.participate.title)}</h2>
+          <p class="section-subtitle" data-i18n="participate.subtitle">${escapeHtml(t.participate.subtitle)}</p>
+
+          <div class="channels-box">
+            <h3 class="channels-box-title" data-i18n="participate.channelsTitle">${escapeHtml(t.participate.channelsTitle)}</h3>
+            <p class="channels-box-desc" data-i18n="participate.channelsDesc">${escapeHtml(t.participate.channelsDesc)}</p>
+
+            <div class="channel-links-list">
+              <a href="${escapeHtml(config.youtubeUrl || '#')}" class="contact-card js-youtube-link" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon contact-icon--yt" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+                  </svg>
+                </span>
+                <span class="contact-meta">
+                  <span class="contact-label" data-i18n="participate.youtubeLabel">${escapeHtml(t.participate.youtubeLabel)}</span>
+                  <span class="contact-value js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat_live')}</span>
+                </span>
+                <span class="contact-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a href="${escapeHtml(config.telegramUrl || '#')}" class="contact-card js-telegram-link" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon contact-icon--tg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+                  </svg>
+                </span>
+                <span class="contact-meta">
+                  <span class="contact-label" data-i18n="participate.telegramLabel">${escapeHtml(t.participate.telegramLabel)}</span>
+                  <span class="contact-value js-telegram-handle">${escapeHtml(config.telegramHandle || '@armat_armenia')}</span>
+                </span>
+                <span class="contact-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <div class="contact-card contact-card--email">
+                <span class="contact-icon contact-icon--mail" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                    <path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="contact-meta">
+                  <span class="contact-label" data-i18n="participate.emailLabel">${escapeHtml(t.participate.emailLabel)}</span>
+                  <a href="mailto:${escapeHtml(config.email || 'contact@armat.am')}" class="contact-value js-email-link js-email-text">${escapeHtml(config.email || 'contact@armat.am')}</a>
+                </span>
+                <button type="button" class="copy-btn" id="copy-email-btn" data-i18n="participate.copyEmail">${escapeHtml(t.participate.copyEmail)}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="participate-form-wrap reveal">
+          <form class="idea-form" id="join-form">
+            <h3 class="form-title" data-i18n="participate.formTitle">${escapeHtml(t.participate.formTitle)}</h3>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="input-name" data-i18n="participate.nameLabel">${escapeHtml(t.participate.nameLabel)}</label>
+                <input
+                  type="text"
+                  id="input-name"
+                  name="name"
+                  required
+                  data-i18n-placeholder="participate.namePlaceholder"
+                  placeholder="${escapeHtml(t.participate.namePlaceholder)}"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="input-city" data-i18n="participate.cityLabel">${escapeHtml(t.participate.cityLabel)}</label>
+                <input
+                  type="text"
+                  id="input-city"
+                  name="city"
+                  required
+                  data-i18n-placeholder="participate.cityPlaceholder"
+                  placeholder="${escapeHtml(t.participate.cityPlaceholder)}"
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="input-contact" data-i18n="participate.contactLabel">${escapeHtml(t.participate.contactLabel)}</label>
+              <input
+                type="text"
+                id="input-contact"
+                name="contact"
+                required
+                data-i18n-placeholder="participate.contactPlaceholder"
+                placeholder="${escapeHtml(t.participate.contactPlaceholder)}"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="input-role" data-i18n="participate.roleLabel">${escapeHtml(t.participate.roleLabel)}</label>
+              <select id="input-role" name="role">${rolesHtml}</select>
+            </div>
+
+            <div class="form-field">
+              <label for="input-message" data-i18n="participate.messageLabel">${escapeHtml(t.participate.messageLabel)}</label>
+              <textarea
+                id="input-message"
+                name="message"
+                rows="3"
+                required
+                data-i18n-placeholder="participate.messagePlaceholder"
+                placeholder="${escapeHtml(t.participate.messagePlaceholder)}"
+              ></textarea>
+            </div>
+
+            <label class="form-checkbox">
+              <input type="checkbox" id="input-consent" name="consent" required />
+              <span data-i18n="participate.consentLabel">${escapeHtml(t.participate.consentLabel)}</span>
+            </label>
+
+            <div class="form-error" id="form-error" hidden></div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="join-submit-btn" data-i18n="participate.submitBtn">
+              ${escapeHtml(t.participate.submitBtn)}
+            </button>
+          </form>
+
+          <div class="form-success" id="form-success" hidden>
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h3 id="success-title" data-i18n="participate.readyTitle">${escapeHtml(t.participate.readyTitle)}</h3>
+            <p id="success-text" data-i18n="participate.readyText">${escapeHtml(t.participate.readyText)}</p>
+            <pre class="application-preview" id="application-preview" hidden></pre>
+            <div class="success-actions" id="success-fallback-actions">
+              <button type="button" class="btn btn-primary" id="copy-application-btn" data-i18n="participate.copyAppBtn">
+                ${escapeHtml(t.participate.copyAppBtn)}
+              </button>
+              <a
+                href="${escapeHtml(config.telegramUrl || '#')}"
+                class="btn btn-outline-dark js-telegram-link"
+                id="telegram-send-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="participate.openTelegramBtn"
+              >
+                ${escapeHtml(t.participate.openTelegramBtn)}
+              </a>
+              <a href="#" class="btn btn-outline-dark" id="mailto-generated-btn" data-i18n="participate.openMailBtn">
+                ${escapeHtml(t.participate.openMailBtn)}
+              </a>
+            </div>
+            <div class="success-reset">
+              <button type="button" class="btn btn-outline-dark btn-sm" id="reset-form-btn" data-i18n="participate.resetBtn">
+                ${escapeHtml(t.participate.resetBtn)}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand--footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none">
+              <rect width="44" height="44" rx="11" fill="#182138" />
+              <path d="M22 10V23M22 23C22 29 17 32.5 11.5 34.5M22 23C22 29 27 32.5 32.5 34.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name" data-i18n="brand.name">${escapeHtml(t.brand.name)}</span>
+            <span class="brand-sub" data-i18n="brand.sub">${escapeHtml(t.brand.sub)}</span>
+          </span>
+        </a>
+        <p class="footer-desc" data-i18n="footer.desc">${escapeHtml(t.footer.desc)}</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.navTitle">${escapeHtml(t.footer.navTitle)}</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">${escapeHtml(t.nav.about)}</a></li>
+          <li><a href="#principles" data-i18n="nav.principles">${escapeHtml(t.nav.principles)}</a></li>
+          <li><a href="#media" data-i18n="nav.media">${escapeHtml(t.nav.media)}</a></li>
+          <li><a href="#participate" data-i18n="nav.join">${escapeHtml(t.nav.join)}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.connectTitle">${escapeHtml(t.footer.connectTitle)}</h4>
+        <ul>
+          <li>
+            <a href="${escapeHtml(config.youtubeUrl || '#')}" class="js-youtube-link" target="_blank" rel="noopener noreferrer">
+              YouTube (<span class="js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat_live')}</span>)
+            </a>
+          </li>
+          <li>
+            <a href="${escapeHtml(config.telegramUrl || '#')}" class="js-telegram-link" target="_blank" rel="noopener noreferrer">
+              Telegram (<span class="js-telegram-handle">${escapeHtml(config.telegramHandle || '@armat_armenia')}</span>)
+            </a>
+          </li>
+          <li>
+            <a href="mailto:${escapeHtml(config.email || 'contact@armat.am')}" class="js-email-link js-email-text">${escapeHtml(config.email || 'contact@armat.am')}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-lang">
+        ${renderLangSwitcher(page, 'lang-switcher--footer')}
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p data-i18n="footer.rights">${escapeHtml(t.footer.rights)}</p>
+    </div>
+  </footer>
+
+  <script src="${p}config.js"></script>
+  <script src="${p}i18n.js"></script>
+  <script src="${p}main.js"></script>
+</body>
+</html>
+`;
+}
+
+function renderSitemap() {
+  const today = new Date().toISOString().slice(0, 10);
+  const alternates = [
+    { hreflang: 'ru', href: `${baseSiteUrl}/` },
+    { hreflang: 'hy', href: `${baseSiteUrl}/hy/` },
+    { hreflang: 'en', href: `${baseSiteUrl}/en/` },
+    { hreflang: 'x-default', href: `${baseSiteUrl}/` }
+  ];
+
+  const urls = pages
+    .map((page) => {
+      const loc = `${baseSiteUrl}${page.pathSuffix}`;
+      const xhtmlLinks = alternates
+        .map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}" />`)
+        .join('\n');
+      return `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${page.lang === 'ru' ? '1.0' : '0.9'}</priority>
+${xhtmlLinks}
+  </url>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls}
+</urlset>
+`;
+}
+
+function renderRobots() {
+  return `User-agent: *
+Allow: /
+Disallow: /scripts/
+
+Sitemap: ${baseSiteUrl}/sitemap.xml
+`;
+}
+
+for (const page of pages) {
+  const outPath = path.join(rootDir, page.outFile);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, renderHtml(page), 'utf8');
+  console.log('Generated:', page.outFile);
+}
+
+fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), renderSitemap(), 'utf8');
+console.log('Generated: sitemap.xml');
+
+fs.writeFileSync(path.join(rootDir, 'robots.txt'), renderRobots(), 'utf8');
+console.log('Generated: robots.txt');
