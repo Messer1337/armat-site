@@ -11,5 +11,5 @@ window.ARMAT_CONFIG = {
   // 1) Formspree: 'https://formspree.io/f/xxxxxxxx'
   formEndpoint: '',
   // 2) Или публичный ключ Web3Forms (https://web3forms.com): 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
-  web3formsKey: ''
+  web3formsKey: 'ff615c70-0cc3-4586-82ff-df9e638e7f68'
 };
