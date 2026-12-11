@@ -138,15 +138,19 @@
   let activeNewsFilter = 'all';
   let showAllNews = false;
 
-  function formatNewsDate(dateStr, lang) {
-    if (!dateStr) return '';
+  function formatNewsDateParts(dateStr, lang) {
+    if (!dateStr) return { full: '', day: '', monthYear: '' };
     const d = new Date(`${dateStr}T00:00:00`);
-    if (Number.isNaN(d.getTime())) return dateStr;
+    if (Number.isNaN(d.getTime())) return { full: dateStr, day: '', monthYear: dateStr };
     const locale = lang === 'hy' ? 'hy-AM' : lang === 'en' ? 'en-US' : 'ru-RU';
     try {
-      return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+      return {
+        full: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(d),
+        day: String(d.getDate()).padStart(2, '0'),
+        monthYear: new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(d)
+      };
     } catch (_) {
-      return dateStr;
+      return { full: dateStr, day: '', monthYear: dateStr };
     }
   }
 
@@ -159,6 +163,52 @@
     return '';
   }
 
+  const arrowIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13.5 6.5 19 12l-5.5 5.5"/></svg>`;
+  const featuredEmblemSvg = `<svg class="news-featured-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="16.5" stroke="#D4A359" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3.5"/><path d="M22 10v13" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round"/><path d="M22 23c0 6-5 9.5-10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round"/><path d="M22 23c0 6 5 9.5 10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round"/><path d="M22 23c-1.5 5-3.5 9-3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round"/><path d="M22 23c1.5 5 3.5 9 3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="10.5" r="2.8" fill="#E3B35B"/></svg>`;
+
+  function createNewsMeta(item, tNews, dateParts) {
+    const meta = document.createElement('div');
+    meta.className = 'news-meta';
+
+    const tagEl = document.createElement('span');
+    tagEl.className = `news-tag news-tag--${item.tag || 'statement'}`;
+    const dot = document.createElement('span');
+    dot.className = 'news-tag-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    tagEl.appendChild(dot);
+    tagEl.appendChild(document.createTextNode((tNews.tags && tNews.tags[item.tag]) || item.tag || ''));
+    meta.appendChild(tagEl);
+
+    if (item.pinned && tNews.pinnedBadge) {
+      const pinEl = document.createElement('span');
+      pinEl.className = 'news-pinned';
+      pinEl.textContent = `• ${tNews.pinnedBadge}`;
+      meta.appendChild(pinEl);
+    }
+
+    const dateEl = document.createElement('time');
+    dateEl.className = 'news-date';
+    dateEl.dateTime = item.date || '';
+    dateEl.textContent = dateParts.full;
+    meta.appendChild(dateEl);
+    return meta;
+  }
+
+  function createNewsLink(safeHref, tNews) {
+    const linkEl = document.createElement('a');
+    linkEl.className = 'news-link';
+    linkEl.href = safeHref;
+    if (safeHref.startsWith('http')) {
+      linkEl.target = '_blank';
+      linkEl.rel = 'noopener noreferrer';
+    }
+    const span = document.createElement('span');
+    span.textContent = tNews.readMore || 'Подробнее';
+    linkEl.appendChild(span);
+    linkEl.insertAdjacentHTML('beforeend', arrowIconSvg);
+    return linkEl;
+  }
+
   function renderNews() {
     const grid = document.getElementById('news-grid');
     if (!grid || !newsItems.length) return;
@@ -167,8 +217,10 @@
       ? newsItems
       : newsItems.filter((item) => item.tag === activeNewsFilter);
 
-    const visibleLimit = showAllNews ? filtered.length : 6;
+    const visibleLimit = showAllNews ? filtered.length : 5;
     const visible = filtered.slice(0, visibleLimit);
+    const secondaryCount = Math.max(0, visible.length - 1);
+    grid.setAttribute('data-secondary-cols', secondaryCount === 3 ? '3' : '2');
 
     grid.innerHTML = '';
     if (!visible.length) {
@@ -177,53 +229,65 @@
       emptyEl.textContent = tNews.empty || '';
       grid.appendChild(emptyEl);
     } else {
-      visible.forEach((item) => {
+      visible.forEach((item, index) => {
         const loc = item.translations?.[currentLang] || item.translations?.ru || item.translations?.en || {};
-        const card = document.createElement('article');
-        card.className = item.pinned ? 'news-card news-card--pinned' : 'news-card';
+        const dateParts = formatNewsDateParts(item.date, currentLang);
+        const safeHref = sanitizeUrl(item.link);
 
-        const meta = document.createElement('div');
-        meta.className = 'news-meta';
+        if (index === 0) {
+          const card = document.createElement('article');
+          card.className = 'news-card--featured';
 
-        const tagEl = document.createElement('span');
-        tagEl.className = `news-tag news-tag--${item.tag || 'statement'}`;
-        tagEl.textContent = (tNews.tags && tNews.tags[item.tag]) || item.tag || '';
-        meta.appendChild(tagEl);
+          const body = document.createElement('div');
+          body.className = 'news-featured-body';
+          body.appendChild(createNewsMeta(item, tNews, dateParts));
 
-        if (item.pinned && tNews.pinnedBadge) {
-          const pinEl = document.createElement('span');
-          pinEl.className = 'news-pinned';
-          pinEl.textContent = `• ${tNews.pinnedBadge}`;
-          meta.appendChild(pinEl);
+          const titleEl = document.createElement('h3');
+          titleEl.textContent = loc.title || '';
+          const summaryEl = document.createElement('p');
+          summaryEl.textContent = loc.summary || '';
+
+          body.appendChild(titleEl);
+          body.appendChild(summaryEl);
+          if (safeHref) {
+            body.appendChild(createNewsLink(safeHref, tNews));
+          }
+
+          const aside = document.createElement('div');
+          aside.className = 'news-featured-aside';
+          const dateBlock = document.createElement('div');
+          dateBlock.className = 'news-featured-date-block';
+          const dayEl = document.createElement('span');
+          dayEl.className = 'news-featured-day';
+          dayEl.textContent = dateParts.day;
+          const myEl = document.createElement('span');
+          myEl.className = 'news-featured-month';
+          myEl.textContent = dateParts.monthYear;
+          dateBlock.appendChild(dayEl);
+          dateBlock.appendChild(myEl);
+
+          aside.appendChild(dateBlock);
+          aside.insertAdjacentHTML('beforeend', featuredEmblemSvg);
+
+          card.appendChild(body);
+          card.appendChild(aside);
+          grid.appendChild(card);
+          return;
         }
 
-        const dateEl = document.createElement('time');
-        dateEl.className = 'news-date';
-        dateEl.dateTime = item.date || '';
-        dateEl.textContent = formatNewsDate(item.date, currentLang);
-        meta.appendChild(dateEl);
+        const card = document.createElement('article');
+        card.className = 'news-card';
+        card.appendChild(createNewsMeta(item, tNews, dateParts));
 
         const titleEl = document.createElement('h3');
         titleEl.textContent = loc.title || '';
-
         const summaryEl = document.createElement('p');
         summaryEl.textContent = loc.summary || '';
 
-        card.appendChild(meta);
         card.appendChild(titleEl);
         card.appendChild(summaryEl);
-
-        const safeHref = sanitizeUrl(item.link);
         if (safeHref) {
-          const linkEl = document.createElement('a');
-          linkEl.className = 'news-link';
-          linkEl.href = safeHref;
-          if (safeHref.startsWith('http')) {
-            linkEl.target = '_blank';
-            linkEl.rel = 'noopener noreferrer';
-          }
-          linkEl.textContent = `${tNews.readMore || 'Подробнее'} →`;
-          card.appendChild(linkEl);
+          card.appendChild(createNewsLink(safeHref, tNews));
         }
 
         grid.appendChild(card);
@@ -233,7 +297,7 @@
     const moreWrap = document.getElementById('news-more-wrap');
     const moreBtn = document.getElementById('news-more-btn');
     if (moreWrap && moreBtn) {
-      if (filtered.length > 6) {
+      if (filtered.length > 5) {
         moreWrap.hidden = false;
         moreBtn.textContent = showAllNews ? (tNews.showLess || 'Свернуть') : (tNews.showAll || 'Показать все');
       } else {

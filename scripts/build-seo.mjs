@@ -137,9 +137,12 @@ function renderHtml(page) {
     .map((role, idx) => `<option value="${idx}">${escapeHtml(role)}</option>`)
     .join('');
 
-  const newsCardsHtml = news
-    .slice(0, 6)
-    .map((item) => {
+  const visibleNews = news.slice(0, 5);
+  const secondaryNewsCols = Math.max(0, visibleNews.length - 1) === 3 ? '3' : '2';
+  const arrowRightSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13.5 6.5 19 12l-5.5 5.5" /></svg>`;
+
+  const newsCardsHtml = visibleNews
+    .map((item, idx) => {
       const loc = item.translations?.[page.lang] || item.translations?.ru || item.translations?.en || {};
       const tagLabel = (t.news?.tags && t.news.tags[item.tag]) || item.tag || '';
       const pinHtml = item.pinned ? `<span class="news-pinned">• ${escapeHtml(t.news.pinnedBadge)}</span>` : '';
@@ -149,20 +152,53 @@ function renderHtml(page) {
           : '';
       const targetAttr = safeLink.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
       const linkHtml = safeLink
-        ? `\n            <a class="news-link" href="${escapeHtml(safeLink)}"${targetAttr}>${escapeHtml(t.news.readMore)} →</a>`
+        ? `\n            <a class="news-link" href="${escapeHtml(safeLink)}"${targetAttr}><span>${escapeHtml(t.news.readMore)}</span>${arrowRightSvg}</a>`
         : '';
-      const dateFormatted = (() => {
+
+      const dateParts = (() => {
         const d = new Date(`${item.date}T00:00:00`);
-        if (Number.isNaN(d.getTime())) return item.date || '';
+        if (Number.isNaN(d.getTime())) return { full: item.date || '', day: '', monthYear: item.date || '' };
         const locale = page.lang === 'hy' ? 'hy-AM' : page.lang === 'en' ? 'en-US' : 'ru-RU';
-        return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+        return {
+          full: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(d),
+          day: String(d.getDate()).padStart(2, '0'),
+          monthYear: new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(d)
+        };
       })();
-      return `          <article class="news-card${item.pinned ? ' news-card--pinned' : ''}">
-            <div class="news-meta">
-              <span class="news-tag news-tag--${escapeHtml(item.tag || 'statement')}">${escapeHtml(tagLabel)}</span>
+
+      const metaHtml = `<div class="news-meta">
+              <span class="news-tag news-tag--${escapeHtml(item.tag || 'statement')}"><span class="news-tag-dot" aria-hidden="true"></span>${escapeHtml(tagLabel)}</span>
               ${pinHtml}
-              <time class="news-date" datetime="${escapeHtml(item.date || '')}">${escapeHtml(dateFormatted)}</time>
+              <time class="news-date" datetime="${escapeHtml(item.date || '')}">${escapeHtml(dateParts.full)}</time>
+            </div>`;
+
+      if (idx === 0) {
+        return `          <article class="news-card--featured">
+            <div class="news-featured-body">
+              ${metaHtml}
+              <h3>${escapeHtml(loc.title || '')}</h3>
+              <p>${escapeHtml(loc.summary || '')}</p>${linkHtml}
             </div>
+            <div class="news-featured-aside">
+              <div class="news-featured-date-block">
+                <span class="news-featured-day">${escapeHtml(dateParts.day)}</span>
+                <span class="news-featured-month">${escapeHtml(dateParts.monthYear)}</span>
+              </div>
+              <svg class="news-featured-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <circle cx="22" cy="22" r="16.5" stroke="#D4A359" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3.5" />
+                <path d="M22 10v13" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M22 23c0 6-5 9.5-10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M22 23c0 6 5 9.5 10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M22 23c-1.5 5-3.5 9-3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
+                <path d="M22 23c1.5 5 3.5 9 3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
+                <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
+              </svg>
+            </div>
+          </article>`;
+      }
+
+      return `          <article class="news-card">
+            ${metaHtml}
             <h3>${escapeHtml(loc.title || '')}</h3>
             <p>${escapeHtml(loc.summary || '')}</p>${linkHtml}
           </article>`;
@@ -491,7 +527,7 @@ ${formatsHtml}
           </div>
         </div>
 
-        <div class="news-grid" id="news-grid">
+        <div class="news-grid" id="news-grid" data-secondary-cols="${secondaryNewsCols}">
 ${newsCardsHtml}
         </div>
 
