@@ -1,31 +1,54 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
-function loadWindowGlobals() {
-  const ctx = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'config.js'), 'utf8'), ctx);
-  vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'i18n.js'), 'utf8'), ctx);
-  let news = [];
+function readJson(relPath, fallback) {
   try {
-    news = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'news.json'), 'utf8'));
+    return JSON.parse(fs.readFileSync(path.join(rootDir, relPath), 'utf8'));
   } catch (_) {
-    news = [];
+    return fallback;
   }
-  return {
-    config: ctx.window.ARMAT_CONFIG || {},
-    translations: ctx.window.ARMAT_TRANSLATIONS || {},
-    news: Array.isArray(news)
-      ? news.slice().sort((a, b) => {
-          if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
-          return String(b.date || '').localeCompare(String(a.date || ''));
-        })
-      : []
+}
+
+function loadContentSources() {
+  const settings = readJson('data/settings.json', {});
+  const translations = {
+    ru: readJson('data/pages/ru.json', {}),
+    hy: readJson('data/pages/hy.json', {}),
+    en: readJson('data/pages/en.json', {})
   };
+
+  const newsDir = path.join(rootDir, 'data', 'news');
+  let newsItems = [];
+  if (fs.existsSync(newsDir)) {
+    const files = fs.readdirSync(newsDir).filter((f) => f.endsWith('.json'));
+    newsItems = files
+      .map((file) => {
+        const item = readJson(path.join('data', 'news', file), null);
+        if (!item) return null;
+        return {
+          id: item.id || file.replace(/\.json$/, ''),
+          date: item.date || '',
+          tag: item.tag || 'statement',
+          pinned: Boolean(item.pinned),
+          link: item.link || '',
+          translations: item.translations || {}
+        };
+      })
+      .filter(Boolean);
+  } else {
+    newsItems = readJson('data/news.json', []);
+  }
+
+  newsItems.sort((a, b) => {
+    if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+    return String(b.date || '').localeCompare(String(a.date || ''));
+  });
+
+  return { config: settings, translations, news: newsItems };
 }
 
 function escapeHtml(str = '') {
@@ -71,8 +94,12 @@ const ogLocales = {
   en: 'en_US'
 };
 
-const { config, translations, news } = loadWindowGlobals();
-const baseSiteUrl = (config.siteUrl || 'https://messer1337.github.io/armat-site').replace(/\/+$/, '');
+const { config, translations, news } = loadContentSources();
+const effectiveSiteUrl = config.customDomain
+  ? `https://${String(config.customDomain).replace(/^https?:\/\//, '').replace(/\/+$/, '')}`
+  : config.siteUrl || 'https://messer1337.github.io/armat-site';
+const baseSiteUrl = effectiveSiteUrl.replace(/\/+$/, '');
+const heroAssetRel = String(config.heroImage || 'assets/yerevan-cascade.jpg').replace(/^\/+/, '');
 
 const pages = [
   { lang: 'ru', outFile: 'index.html', pathSuffix: '/', assetPrefix: '', links: { hy: 'hy/', ru: './', en: 'en/' } },
@@ -101,7 +128,7 @@ function renderHtml(page) {
   const t = translations[page.lang];
   const p = page.assetPrefix;
   const canonicalUrl = `${baseSiteUrl}${page.pathSuffix}`;
-  const ogImageUrl = `${baseSiteUrl}/assets/yerevan-cascade.jpg`;
+  const ogImageUrl = `${baseSiteUrl}/${heroAssetRel}`;
 
   const principlesHtml = t.principles.items
     .map(
@@ -346,7 +373,7 @@ ${schemaJson}
     <section class="hero" id="top">
       <div class="hero-media" aria-hidden="true">
         <img
-          src="${p}assets/yerevan-cascade.jpg"
+          src="${p}${escapeHtml(heroAssetRel)}"
           alt="${escapeHtml(heroAlts[page.lang])}"
           class="hero-bg"
           fetchpriority="high"
@@ -860,6 +887,52 @@ Sitemap: ${baseSiteUrl}/sitemap.xml
 `;
 }
 
+const generatedConfig = {
+  siteUrl: baseSiteUrl,
+  githubRepo: 'Messer1337/armat-site',
+  githubBranch: 'main',
+  defaultLang: config.defaultLang || 'ru',
+  youtubeUrl: config.youtubeUrl || '',
+  youtubeHandle: config.youtubeHandle || '',
+  telegramUrl: config.telegramUrl || '',
+  telegramHandle: config.telegramHandle || '',
+  email: config.email || '',
+  featuredYoutubeVideoId: config.featuredYoutubeVideoId || '',
+  formEndpoint: config.formEndpoint || '',
+  web3formsKey: config.web3formsKey || ''
+};
+
+fs.writeFileSync(
+  path.join(rootDir, 'config.js'),
+  `window.ARMAT_CONFIG = ${JSON.stringify(generatedConfig, null, 2)};\n`,
+  'utf8'
+);
+console.log('Generated: config.js');
+
+fs.writeFileSync(
+  path.join(rootDir, 'i18n.js'),
+  `window.ARMAT_TRANSLATIONS = ${JSON.stringify(translations, null, 2)};\n`,
+  'utf8'
+);
+console.log('Generated: i18n.js');
+
+fs.writeFileSync(
+  path.join(rootDir, 'data', 'news.json'),
+  JSON.stringify(news, null, 2) + '\n',
+  'utf8'
+);
+console.log('Generated: data/news.json');
+
+const cnamePath = path.join(rootDir, 'CNAME');
+const cleanDomain = String(config.customDomain || '').replace(/^https?:\/\//, '').replace(/\/+$/, '').trim();
+if (cleanDomain) {
+  fs.writeFileSync(cnamePath, `${cleanDomain}\n`, 'utf8');
+  console.log('Generated: CNAME');
+} else if (fs.existsSync(cnamePath)) {
+  fs.unlinkSync(cnamePath);
+  console.log('Removed: CNAME');
+}
+
 for (const page of pages) {
   const outPath = path.join(rootDir, page.outFile);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
@@ -875,3 +948,13 @@ console.log('Generated: sitemap.xml');
 
 fs.writeFileSync(path.join(rootDir, 'robots.txt'), renderRobots(), 'utf8');
 console.log('Generated: robots.txt');
+
+const adminConfigPath = path.join(rootDir, 'admin', 'config.yml');
+if (fs.existsSync(adminConfigPath)) {
+  const adminYml = fs.readFileSync(adminConfigPath, 'utf8');
+  const updatedYml = adminYml.replace(/^site_url:\s*".*"$/m, `site_url: "${baseSiteUrl}"`);
+  if (updatedYml !== adminYml) {
+    fs.writeFileSync(adminConfigPath, updatedYml, 'utf8');
+    console.log('Updated: admin/config.yml site_url');
+  }
+}

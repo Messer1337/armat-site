@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-10-youtube-channel",
+  "date": "2026-12-10",
+  "tag": "video",
+  "pinned": false,
+  "link": "https://www.youtube.com/@armat_live",
+  "translations": {
+    "ru": {
+      "title": "Канал «Армат на связи!»: разборы политики, истории и прямые эфиры",
+      "summary": "На нашем YouTube-канале выходят регулярные выпуски о политике Армении, региона и стран ЕС, историческом наследии и гражданских инициативах."
+    },
+    "hy": {
+      "title": "«Արմատը կապի մեջ է» ալիքը՝ քաղաքական և պատմական թողարկումներ",
+      "summary": "Մեր YouTube ալիքում պարբերաբար հրապարակվում են վերլուծություններ Հայաստանի, տարածաշրջանի և ԵՄ երկրների քաղաքականության, պատմական ժառանգության և քաղաքացիական նախաձեռնությունների մասին։"
+    },
+    "en": {
+      "title": "Armat Live! YouTube Channel: Politics, History & Live Discussions",
+      "summary": "Watch regular episodes covering Armenian, regional, and EU politics alongside historical features and expert civic commentary."
+    }
+  }
+}

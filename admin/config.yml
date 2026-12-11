@@ -1,0 +1,267 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: Messer1337/armat-site
+  branch: main
+
+site_url: "https://messer1337.github.io/armat-site"
+media_folder: "assets/uploads"
+public_folder: "assets/uploads"
+
+collections:
+  - name: "news"
+    label: "Новости и заявления"
+    label_singular: "Новость"
+    folder: "data/news"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} — {{translations.ru.title}}"
+    sortable_fields:
+      fields: ["date", "tag", "pinned"]
+      default:
+        field: "date"
+        direction: "descending"
+    fields:
+      - { label: "Дата публикации", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: "Рубрика"
+        name: "tag"
+        widget: "select"
+        default: "statement"
+        options:
+          - { label: "Заявление", value: "statement" }
+          - { label: "YouTube-выпуск", value: "video" }
+          - { label: "Событие", value: "event" }
+          - { label: "Инициатива", value: "initiative" }
+      - { label: "Закрепить главной новостью", name: "pinned", widget: "boolean", default: false, required: false }
+      - { label: "Ссылка (YouTube, Telegram или #participate)", name: "link", widget: "string", required: false }
+      - label: "Переводы новости"
+        name: "translations"
+        widget: "object"
+        fields:
+          - label: "Русский (RU)"
+            name: "ru"
+            widget: "object"
+            fields:
+              - { label: "Заголовок (RU)", name: "title", widget: "string" }
+              - { label: "Краткий текст (RU)", name: "summary", widget: "text" }
+          - label: "Армянский (HY)"
+            name: "hy"
+            widget: "object"
+            fields:
+              - { label: "Заголовок (HY)", name: "title", widget: "string" }
+              - { label: "Краткий текст (HY)", name: "summary", widget: "text" }
+          - label: "Английский (EN)"
+            name: "en"
+            widget: "object"
+            fields:
+              - { label: "Заголовок (EN)", name: "title", widget: "string" }
+              - { label: "Краткий текст (EN)", name: "summary", widget: "text" }
+
+  - name: "pages"
+    label: "Контент сайта (Языки)"
+    files:
+      - name: "ru"
+        label: "Русская версия (RU)"
+        file: "data/pages/ru.json"
+        format: "json"
+        fields: &page_fields
+          - label: "SEO и мета-теги"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Title страницы", name: "title", widget: "string" }
+              - { label: "Meta Description", name: "description", widget: "text" }
+          - label: "Бренд"
+            name: "brand"
+            widget: "object"
+            fields:
+              - { label: "Название", name: "name", widget: "string" }
+              - { label: "Подзаголовок", name: "sub", widget: "string" }
+              - { label: "Значение названия", name: "meaning", widget: "string" }
+          - label: "Навигация"
+            name: "nav"
+            widget: "object"
+            fields:
+              - { label: "Skip link", name: "skip", widget: "string" }
+              - { label: "Пункт: О движении", name: "about", widget: "string" }
+              - { label: "Пункт: Принципы", name: "principles", widget: "string" }
+              - { label: "Пункт: YouTube", name: "media", widget: "string" }
+              - { label: "Пункт: Новости", name: "news", widget: "string" }
+              - { label: "Пункт: Вступить", name: "join", widget: "string" }
+              - { label: "Кнопка в шапке", name: "cta", widget: "string" }
+              - { label: "Aria: открыть меню", name: "menuOpen", widget: "string" }
+              - { label: "Aria: закрыть меню", name: "menuClose", widget: "string" }
+          - label: "Первый экран (Hero)"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
+              - { label: "Главный заголовок (H1)", name: "title", widget: "string" }
+              - { label: "Подзаголовок", name: "subtitle", widget: "text" }
+              - { label: "Главная кнопка", name: "primaryCta", widget: "string" }
+              - { label: "Вторая кнопка", name: "secondaryCta", widget: "string" }
+              - { label: "Опора 01", name: "badgeRoots", widget: "string" }
+              - { label: "Опора 02", name: "badgeSovereignty", widget: "string" }
+              - { label: "Опора 03", name: "badgeArmy", widget: "string" }
+              - { label: "Опора 04", name: "badgeEurope", widget: "string" }
+          - label: "О движении (Манифест)"
+            name: "manifesto"
+            widget: "object"
+            fields:
+              - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Первый абзац (лид)", name: "lead", widget: "text" }
+              - { label: "Абзац 2", name: "p1", widget: "text" }
+              - { label: "Абзац 3", name: "p2", widget: "text" }
+              - { label: "Цитата", name: "quote", widget: "string" }
+              - { label: "Подпись цитаты", name: "quoteAuthor", widget: "string" }
+          - label: "Принципы движения"
+            name: "principles"
+            widget: "object"
+            fields:
+              - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Подзаголовок", name: "subtitle", widget: "text" }
+              - label: "Карточки принципов"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Номер", name: "num", widget: "string" }
+                  - { label: "Тег", name: "tag", widget: "string" }
+                  - { label: "Заголовок", name: "title", widget: "string" }
+                  - { label: "Описание", name: "text", widget: "text" }
+          - label: "Блок YouTube и Медиа"
+            name: "media"
+            widget: "object"
+            fields:
+              - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Подзаголовок", name: "subtitle", widget: "text" }
+              - { label: "Название карточки канала", name: "cardTitle", widget: "string" }
+              - { label: "Описание карточки канала", name: "cardDesc", widget: "text" }
+              - { label: "Кнопка YouTube", name: "subscribeBtn", widget: "string" }
+              - { label: "Кнопка Telegram", name: "telegramBtn", widget: "string" }
+              - { label: "Заголовок списка форматов", name: "formatsTitle", widget: "string" }
+              - label: "Форматы канала"
+                name: "formats"
+                widget: "list"
+                fields:
+                  - { label: "Название", name: "title", widget: "string" }
+                  - { label: "Описание", name: "desc", widget: "text" }
+          - label: "Заголовки раздела новостей"
+            name: "news"
+            widget: "object"
+            fields:
+              - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Подзаголовок", name: "subtitle", widget: "text" }
+              - { label: "Фильтр: Все", name: "filterAll", widget: "string" }
+              - label: "Названия рубрик"
+                name: "tags"
+                widget: "object"
+                fields:
+                  - { label: "Заявление", name: "statement", widget: "string" }
+                  - { label: "YouTube", name: "video", widget: "string" }
+                  - { label: "Событие", name: "event", widget: "string" }
+                  - { label: "Инициатива", name: "initiative", widget: "string" }
+              - { label: "Бейдж закреплённой", name: "pinnedBadge", widget: "string" }
+              - { label: "Ссылка: Подробнее", name: "readMore", widget: "string" }
+              - { label: "Кнопка: Показать все", name: "showAll", widget: "string" }
+              - { label: "Кнопка: Свернуть", name: "showLess", widget: "string" }
+              - { label: "Пустой список", name: "empty", widget: "string" }
+          - label: "Анкета вступления и контакты"
+            name: "participate"
+            widget: "object"
+            fields:
+              - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Подзаголовок", name: "subtitle", widget: "text" }
+              - { label: "Заголовок контактов", name: "channelsTitle", widget: "string" }
+              - { label: "Описание контактов", name: "channelsDesc", widget: "text" }
+              - { label: "Подпись YouTube", name: "youtubeLabel", widget: "string" }
+              - { label: "Подпись Telegram", name: "telegramLabel", widget: "string" }
+              - { label: "Подпись Email", name: "emailLabel", widget: "string" }
+              - { label: "Кнопка скопировать", name: "copyEmail", widget: "string" }
+              - { label: "Статус скопировано", name: "copiedEmail", widget: "string" }
+              - { label: "Заголовок анкеты", name: "formTitle", widget: "string" }
+              - { label: "Поле Имя", name: "nameLabel", widget: "string" }
+              - { label: "Placeholder Имя", name: "namePlaceholder", widget: "string" }
+              - { label: "Поле Город", name: "cityLabel", widget: "string" }
+              - { label: "Placeholder Город", name: "cityPlaceholder", widget: "string" }
+              - { label: "Поле Контакт", name: "contactLabel", widget: "string" }
+              - { label: "Placeholder Контакт", name: "contactPlaceholder", widget: "string" }
+              - { label: "Поле Формат участия", name: "roleLabel", widget: "string" }
+              - { label: "Варианты участия", name: "roles", widget: "list", field: { label: "Вариант", name: "role", widget: "string" } }
+              - { label: "Поле О себе", name: "messageLabel", widget: "string" }
+              - { label: "Placeholder О себе", name: "messagePlaceholder", widget: "string" }
+              - { label: "Текст согласия", name: "consentLabel", widget: "text" }
+              - { label: "Кнопка отправки", name: "submitBtn", widget: "string" }
+              - { label: "Текст при отправке", name: "submittingBtn", widget: "string" }
+              - { label: "Успех: Заголовок", name: "sentTitle", widget: "string" }
+              - { label: "Успех: Текст", name: "sentText", widget: "text" }
+              - { label: "Фолбэк: Заголовок", name: "readyTitle", widget: "string" }
+              - { label: "Фолбэк: Текст", name: "readyText", widget: "text" }
+              - { label: "Кнопка скопировать анкету", name: "copyAppBtn", widget: "string" }
+              - { label: "Статус анкета скопирована", name: "copiedAppBtn", widget: "string" }
+              - { label: "Кнопка Telegram", name: "openTelegramBtn", widget: "string" }
+              - { label: "Кнопка Email", name: "openMailBtn", widget: "string" }
+              - { label: "Текст ошибки", name: "errorText", widget: "text" }
+              - { label: "Кнопка новой заявки", name: "resetBtn", widget: "string" }
+              - { label: "Ссылка: обработка данных", name: "privacyLink", widget: "string" }
+          - label: "Политика данных (модальное окно)"
+            name: "privacy"
+            widget: "object"
+            fields:
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Вводный текст", name: "intro", widget: "text" }
+              - { label: "Пункты", name: "points", widget: "list", field: { label: "Пункт", name: "point", widget: "text" } }
+              - { label: "Кнопка закрыть", name: "close", widget: "string" }
+          - label: "Подвал (Footer)"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Описание", name: "desc", widget: "text" }
+              - { label: "Заголовок: Разделы", name: "navTitle", widget: "string" }
+              - { label: "Заголовок: Связь", name: "connectTitle", widget: "string" }
+              - { label: "Ссылка: Обработка данных", name: "privacy", widget: "string" }
+              - { label: "Нижняя строка", name: "rights", widget: "string" }
+
+      - name: "hy"
+        label: "Армянская версия (ՀԱՅ)"
+        file: "data/pages/hy.json"
+        format: "json"
+        fields: *page_fields
+
+      - name: "en"
+        label: "Английская версия (ENG)"
+        file: "data/pages/en.json"
+        format: "json"
+        fields: *page_fields
+
+  - name: "settings"
+    label: "Настройки, ссылки и домен"
+    files:
+      - name: "general"
+        label: "Основные настройки сайта"
+        file: "data/settings.json"
+        format: "json"
+        fields:
+          - { label: "Базовый URL (пока нет своего домена)", name: "siteUrl", widget: "string" }
+          - { label: "Свой домен (например armat.am — создаст CNAME)", name: "customDomain", widget: "string", required: false }
+          - { label: "Фото на первом экране (Hero)", name: "heroImage", widget: "image" }
+          - label: "Язык по умолчанию"
+            name: "defaultLang"
+            widget: "select"
+            options: ["ru", "hy", "en"]
+            default: "ru"
+          - { label: "Ссылка на YouTube-канал", name: "youtubeUrl", widget: "string" }
+          - { label: "Хэндл YouTube (@...)", name: "youtubeHandle", widget: "string" }
+          - { label: "Ссылка на Telegram", name: "telegramUrl", widget: "string" }
+          - { label: "Хэндл Telegram (@...)", name: "telegramHandle", widget: "string" }
+          - { label: "Email для связи", name: "email", widget: "string" }
+          - { label: "ID закреплённого видео YouTube", name: "featuredYoutubeVideoId", widget: "string", required: false }
+          - { label: "Web3Forms Access Key", name: "web3formsKey", widget: "string", required: false }
+          - { label: "Formspree Endpoint (если вместо Web3Forms)", name: "formEndpoint", widget: "string", required: false }
