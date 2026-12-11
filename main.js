@@ -1,0 +1,305 @@
+(function () {
+  const config = window.ARMAT_CONFIG || {};
+  const translations = window.ARMAT_TRANSLATIONS || {};
+  const supportedLangs = ['hy', 'ru', 'en'];
+
+  const principleIcons = [
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6H3Z"/></svg>`,
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.5v5.5c0 4.8 3.2 8.8 7.5 10 4.3-1.2 7.5-5.2 7.5-10V6.5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>`,
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v1M12 16.5v1M6.5 12h1M16.5 12h1M8.1 8.1l.7.7M15.2 15.2l.7.7M15.9 8.1l-.7.7M8.8 15.2l-.7.7"/></svg>`
+  ];
+
+  const formatIcons = [
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M8 7h8M8 11h6"/></svg>`,
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`
+  ];
+
+  function getNestedValue(obj, path) {
+    return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), obj);
+  }
+
+  function detectInitialLang() {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get('lang');
+    if (urlLang && supportedLangs.includes(urlLang)) {
+      return urlLang;
+    }
+    try {
+      const saved = localStorage.getItem('armat_lang');
+      if (saved && supportedLangs.includes(saved)) {
+        return saved;
+      }
+    } catch (_) {
+      // Ignore storage errors in restricted environments
+    }
+    if (config.defaultLang && supportedLangs.includes(config.defaultLang)) {
+      return config.defaultLang;
+    }
+    return 'ru';
+  }
+
+  let currentLang = detectInitialLang();
+
+  function applyConfig() {
+    const ytUrl = config.youtubeUrl || 'https://www.youtube.com';
+    const tgUrl = config.telegramUrl || 'https://t.me';
+    const email = config.email || 'contact@armat.am';
+
+    document.querySelectorAll('.js-youtube-link').forEach((el) => {
+      el.href = ytUrl;
+    });
+    document.querySelectorAll('.js-youtube-handle').forEach((el) => {
+      el.textContent = config.youtubeHandle || '@armat_live';
+    });
+
+    document.querySelectorAll('.js-telegram-link').forEach((el) => {
+      el.href = tgUrl;
+    });
+    document.querySelectorAll('.js-telegram-handle').forEach((el) => {
+      el.textContent = config.telegramHandle || '@armat_armenia';
+    });
+
+    document.querySelectorAll('.js-email-link').forEach((el) => {
+      el.href = `mailto:${email}`;
+    });
+    document.querySelectorAll('.js-email-text').forEach((el) => {
+      el.textContent = email;
+    });
+
+    const embedContainer = document.getElementById('video-embed-container');
+    if (embedContainer && config.featuredYoutubeVideoId) {
+      const safeId = String(config.featuredYoutubeVideoId).replace(/[^a-zA-Z0-9_-]/g, '');
+      if (safeId) {
+        embedContainer.hidden = false;
+        embedContainer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${safeId}" title="Armat YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+      }
+    }
+  }
+
+  function renderDynamicLists(t) {
+    const principlesGrid = document.getElementById('principles-grid');
+    if (principlesGrid && Array.isArray(t.principles?.items)) {
+      principlesGrid.innerHTML = t.principles.items
+        .map(
+          (item, index) => `
+          <article class="principle-card">
+            <div class="principle-top">
+              <div class="principle-icon principle-icon--${index}" aria-hidden="true">
+                ${principleIcons[index] || principleIcons[0]}
+              </div>
+              <span class="principle-num">${item.num}</span>
+            </div>
+            <span class="principle-tag">${item.tag}</span>
+            <h3>${item.title}</h3>
+            <p>${item.text}</p>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    const formatsList = document.getElementById('formats-list');
+    if (formatsList && Array.isArray(t.media?.formats)) {
+      formatsList.innerHTML = t.media.formats
+        .map(
+          (item, index) => `
+          <div class="format-item">
+            <div class="format-icon" aria-hidden="true">
+              ${formatIcons[index] || formatIcons[0]}
+            </div>
+            <div>
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    const topicSelect = document.getElementById('input-topic');
+    if (topicSelect && Array.isArray(t.participate?.topics)) {
+      const prevIdx = topicSelect.selectedIndex > -1 ? topicSelect.selectedIndex : 0;
+      topicSelect.innerHTML = t.participate.topics
+        .map((topic, idx) => `<option value="${idx}">${topic}</option>`)
+        .join('');
+      if (prevIdx < t.participate.topics.length) {
+        topicSelect.selectedIndex = prevIdx;
+      }
+    }
+  }
+
+  function setLanguage(lang, updateUrl = true) {
+    if (!supportedLangs.includes(lang) || !translations[lang]) return;
+    currentLang = lang;
+    const t = translations[lang];
+
+    document.documentElement.lang = lang;
+    document.title = t.meta.title;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', t.meta.description);
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      const val = getNestedValue(t, key);
+      if (typeof val === 'string') {
+        el.textContent = val;
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      const val = getNestedValue(t, key);
+      if (typeof val === 'string') {
+        el.setAttribute('placeholder', val);
+      }
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+
+    renderDynamicLists(t);
+
+    try {
+      localStorage.setItem('armat_lang', lang);
+    } catch (_) {
+      // Ignore storage errors
+    }
+
+    if (updateUrl && window.history && window.history.replaceState) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', url.toString());
+    }
+  }
+
+  function setupInteractions() {
+    // Language switcher buttons
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setLanguage(btn.getAttribute('data-lang'));
+      });
+    });
+
+    // Header scroll shadow
+    const header = document.getElementById('site-header');
+    const onScroll = () => {
+      if (!header) return;
+      header.classList.toggle('scrolled', window.scrollY > 24);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile drawer
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuToggle && drawer) {
+      const toggleDrawer = (forceClose = false) => {
+        const isOpen = forceClose ? true : menuToggle.getAttribute('aria-expanded') === 'true';
+        const nextOpen = !isOpen;
+        menuToggle.setAttribute('aria-expanded', String(nextOpen));
+        drawer.hidden = !nextOpen;
+        const t = translations[currentLang];
+        menuToggle.setAttribute('aria-label', nextOpen ? t.nav.menuClose : t.nav.menuOpen);
+      };
+
+      menuToggle.addEventListener('click', () => toggleDrawer(false));
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => toggleDrawer(true));
+      });
+    }
+
+    // Copy email button
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const email = config.email || 'contact@armat.am';
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch (_) {
+          // Fallback selection if clipboard API is unavailable
+          const tmp = document.createElement('textarea');
+          tmp.value = email;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+        }
+        const t = translations[currentLang];
+        copyBtn.textContent = t.participate.copiedEmail;
+        setTimeout(() => {
+          copyBtn.textContent = translations[currentLang].participate.copyEmail;
+        }, 2000);
+      });
+    }
+
+    // Idea & contact form
+    const form = document.getElementById('idea-form');
+    const successBox = document.getElementById('form-success');
+    const mailtoBtn = document.getElementById('mailto-generated-btn');
+    const resetBtn = document.getElementById('reset-form-btn');
+
+    if (form && successBox) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('input-name').value.trim();
+        const contact = document.getElementById('input-contact').value.trim();
+        const topicEl = document.getElementById('input-topic');
+        const topicText = topicEl.options[topicEl.selectedIndex]?.text || '';
+        const message = document.getElementById('input-message').value.trim();
+
+        const email = config.email || 'contact@armat.am';
+        const subject = encodeURIComponent(`[ARMAT] ${topicText} — ${name}`);
+        const body = encodeURIComponent(
+          `Name: ${name}\nContact: ${contact}\nTopic: ${topicText}\n\n${message}`
+        );
+
+        if (mailtoBtn) {
+          mailtoBtn.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }
+
+        form.hidden = true;
+        successBox.hidden = false;
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          successBox.hidden = true;
+          form.hidden = false;
+        });
+      }
+    }
+
+    // Intersection Observer for reveal animations
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+  }
+
+  applyConfig();
+  setLanguage(currentLang, false);
+  setupInteractions();
+})();
