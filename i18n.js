@@ -15,8 +15,8 @@ window.ARMAT_TRANSLATIONS = {
       about: 'О движении',
       principles: 'Принципы',
       media: 'YouTube-канал',
-      join: 'Связаться',
-      cta: 'Смотреть на YouTube',
+      join: 'Вступить',
+      cta: 'Подать заявку',
       menuOpen: 'Открыть меню',
       menuClose: 'Закрыть меню'
     },
@@ -25,8 +25,8 @@ window.ARMAT_TRANSLATIONS = {
       title: 'Сильные корни — свободное и европейское будущее Армении',
       subtitle:
         'Мы — «Армат» («Корень»), объединение неравнодушных граждан Армении с общим видением будущего страны как независимого, суверенного и самодостаточного государства.',
-      primaryCta: 'Армат на связи! (YouTube)',
-      secondaryCta: 'За что мы выступаем',
+      primaryCta: 'Подать заявку на вступление',
+      secondaryCta: 'Армат на связи! (YouTube)',
       badgeRoots: 'История и культура',
       badgeSovereignty: 'Выход из ОДКБ и баз',
       badgeArmy: 'Современная армия',
@@ -100,38 +100,52 @@ window.ARMAT_TRANSLATIONS = {
       ]
     },
     participate: {
-      eyebrow: 'Обратная связь',
-      title: 'Делитесь мнением и присылайте идеи',
+      eyebrow: 'Вступление в движение',
+      title: 'Подать заявку на вступление в «Армат»',
       subtitle:
-        'Будущее Армении начинается с каждого из нас. Предлагайте темы для выпусков, задавайте вопросы и присоединяйтесь к инициативам.',
+        'Будущее Армении начинается с каждого из нас. Если вы разделяете наши принципы и хотите присоединиться к движению — заполните короткую анкету.',
       channelsTitle: 'Прямая связь',
       channelsDesc:
-        'По вопросам сотрудничества, информационного партнёрства и гражданских инициатив пишите нам напрямую.',
+        'По вопросам вступления, сотрудничества и гражданских инициатив вы также можете связаться с нами напрямую.',
       youtubeLabel: 'YouTube-канал',
       telegramLabel: 'Telegram',
       emailLabel: 'Электронная почта',
       copyEmail: 'Скопировать',
       copiedEmail: 'Скопировано',
-      formTitle: 'Написать нам',
-      nameLabel: 'Имя',
+      formTitle: 'Анкета участника',
+      nameLabel: 'Имя и фамилия',
       namePlaceholder: 'Ваше имя',
-      contactLabel: 'Email или Telegram для ответа',
-      contactPlaceholder: '@username или email',
-      topicLabel: 'Тема обращения',
-      topics: [
-        'Предложить идею или тему выпуска',
-        'Присоединиться к гражданской инициативе',
-        'Сотрудничество / Экспертный комментарий',
-        'Другой вопрос'
+      cityLabel: 'Город или страна',
+      cityPlaceholder: 'Например, Ереван / Гюмри / Диаспора',
+      contactLabel: 'Telegram, телефон или Email для связи',
+      contactPlaceholder: '@username, +374... или email',
+      roleLabel: 'Формат участия',
+      roles: [
+        'Полноценное участие в движении и встречах',
+        'Медиа, переводы, дизайн и контент',
+        'Экспертная помощь (право, оборона, экономика, история)',
+        'Волонтёрство и информационная поддержка',
+        'Предложить идею или партнёрство'
       ],
-      messageLabel: 'Сообщение',
-      messagePlaceholder: 'Напишите ваше предложение или вопрос...',
-      submitBtn: 'Отправить сообщение',
-      successTitle: 'Сообщение готово к отправке',
-      successText:
-        'Откройте письмо в вашем почтовом клиенте или перешлите идею нам напрямую в Telegram.',
-      openMailBtn: 'Открыть в почтовом клиенте',
-      resetBtn: 'Написать ещё'
+      messageLabel: 'О себе и мотивации',
+      messagePlaceholder: 'Расскажите коротко, почему хотите присоединиться или чем готовы помочь движению...',
+      consentLabel:
+        'Я разделяю базовые принципы движения «Армат» и согласен(на) на обратную связь по указанным контактам.',
+      submitBtn: 'Отправить заявку',
+      submittingBtn: 'Отправка заявки...',
+      sentTitle: 'Заявка отправлена',
+      sentText:
+        'Спасибо за ваше решение! Команда «Армата» рассмотрит анкету и свяжется с вами в ближайшее время.',
+      readyTitle: 'Заявка сформирована',
+      readyText:
+        'Отправьте готовую анкету нам на почту или скопируйте её текст и перешлите в наш Telegram.',
+      copyAppBtn: 'Скопировать анкету',
+      copiedAppBtn: 'Анкета скопирована',
+      openTelegramBtn: 'Перейти в Telegram',
+      openMailBtn: 'Отправить на Email',
+      errorText:
+        'Не удалось отправить анкету автоматически. Вы можете сразу переслать её через Email или Telegram ниже.',
+      resetBtn: 'Подать ещё одну заявку'
     },
     footer: {
       desc: 'Объединение неравнодушных граждан Армении. Корни, реальный суверенитет, сильная армия и европейское будущее.',
@@ -157,8 +171,8 @@ window.ARMAT_TRANSLATIONS = {
       about: 'Մեր մասին',
       principles: 'Սկզբունքներ',
       media: 'YouTube ալիք',
-      join: 'Կապ',
-      cta: 'Դիտել YouTube-ում',
+      join: 'Միանալ',
+      cta: 'Դիմել անդամակցության',
       menuOpen: 'Բացել ընտրացանկը',
       menuClose: 'Փակել ընտրացանկը'
     },
@@ -167,8 +181,8 @@ window.ARMAT_TRANSLATIONS = {
       title: 'Հենվելով արմատներին՝ դեպի ազատ և եվրոպական ապագա',
       subtitle:
         'Մենք «Արմատ»-ն ենք՝ քաղաքացիների միավորում Հայաստանի ապագան որպես անկախ, ինքնիշխան և ինքնաբավ պետություն տեսնելու ընդհանուր տեսլականով։',
-      primaryCta: 'Արմատը կապի մեջ է (YouTube)',
-      secondaryCta: 'Մեր սկզբունքները',
+      primaryCta: 'Միանալ շարժմանը',
+      secondaryCta: 'Արմատը կապի մեջ է (YouTube)',
       badgeRoots: 'Պատմություն և մշակույթ',
       badgeSovereignty: 'Դուրս գալ ՀԱՊԿ-ից',
       badgeArmy: 'Ժամանակակից բանակ',
@@ -240,36 +254,52 @@ window.ARMAT_TRANSLATIONS = {
       ]
     },
     participate: {
-      eyebrow: 'Հետադարձ կապ',
-      title: 'Կիսվեք կարծիքով և ուղարկեք գաղափարներ',
+      eyebrow: 'Անդամակցություն',
+      title: 'Դիմում՝ «Արմատ» շարժմանը միանալու համար',
       subtitle:
-        'Հայաստանի ապագան սկսվում է մեզանից յուրաքանչյուրից։ Առաջարկեք թեմաներ, տվեք հարցեր և միացեք նախաձեռնություններին։',
+        'Հայաստանի ապագան սկսվում է մեզանից յուրաքանչյուրից։ Եթե կիսում եք մեր սկզբունքները և ցանկանում եք միանալ շարժմանը, լրացրեք կարճ հայտը։',
       channelsTitle: 'Ուղիղ կապ',
-      channelsDesc: 'Համագործակցության և քաղաքացիական նախաձեռնությունների հարցերով գրեք մեզ ուղղակիորեն։',
+      channelsDesc:
+        'Անդամակցության, համագործակցության և քաղաքացիական նախաձեռնությունների հարցերով կարող եք գրել մեզ ուղղակիորեն։',
       youtubeLabel: 'YouTube ալիք',
       telegramLabel: 'Telegram',
       emailLabel: 'Էլեկտրոնային փոստ',
       copyEmail: 'Պատճենել',
       copiedEmail: 'Պատճենվեց',
-      formTitle: 'Գրել մեզ',
-      nameLabel: 'Անուն',
+      formTitle: 'Մասնակցի հայտ',
+      nameLabel: 'Անուն և ազգանուն',
       namePlaceholder: 'Ձեր անունը',
-      contactLabel: 'Էլ. փոստ կամ Telegram՝ պատասխանի համար',
-      contactPlaceholder: '@username կամ email',
-      topicLabel: 'Թեմա',
-      topics: [
-        'Առաջարկել գաղափար կամ թողարկման թեմա',
-        'Միանալ քաղաքացիական նախաձեռնությանը',
-        'Համագործակցություն / Փորձագիտական մեկնաբանություն',
-        'Այլ հարց'
+      cityLabel: 'Քաղաք կամ երկիր',
+      cityPlaceholder: 'Օրինակ՝ Երևան / Գյումրի / Սփյուռք',
+      contactLabel: 'Telegram, հեռախոս կամ Email՝ կապի համար',
+      contactPlaceholder: '@username, +374... կամ email',
+      roleLabel: 'Մասնակցության ձևաչափ',
+      roles: [
+        'Ակտիվ մասնակցություն շարժմանը և հանդիպումներին',
+        'Մեդիա, թարգմանություն, դիզայն և կոնտենտ',
+        'Փորձագիտական աջակցություն (իրավունք, պաշտպանություն, տնտեսություն, պատմություն)',
+        'Կամավորություն և տեղեկատվական աջակցություն',
+        'Առաջարկել գաղափար կամ համագործակցություն'
       ],
-      messageLabel: 'Հաղորդագրություն',
-      messagePlaceholder: 'Գրեք ձեր առաջարկը կամ հարցը...',
-      submitBtn: 'Ուղարկել հաղորդագրությունը',
-      successTitle: 'Հաղորդագրությունը պատրաստ է ուղարկման',
-      successText: 'Բացեք նամակը ձեր փոստային ծրագրում կամ ուղարկեք գաղափարը մեզ Telegram-ով։',
-      openMailBtn: 'Բացել փոստային ծրագրում',
-      resetBtn: 'Գրել ևս մեկը'
+      messageLabel: 'Ձեր մասին և մոտիվացիան',
+      messagePlaceholder: 'Կարճ պատմեք, թե ինչու եք ցանկանում միանալ կամ ինչով կարող եք աջակցել շարժմանը...',
+      consentLabel:
+        'Ես կիսում եմ «Արմատ» շարժման հիմնական սկզբունքները և համաձայն եմ, որ թիմը կապ հաստատի ինձ հետ նշված տվյալներով։',
+      submitBtn: 'Ուղարկել հայտը',
+      submittingBtn: 'Հայտն ուղարկվում է...',
+      sentTitle: 'Հայտն ուղարկված է',
+      sentText:
+        'Շնորհակալություն ձեր որոշման համար։ «Արմատ»-ի թիմը կդիտարկի հայտը և կապ կհաստատի ձեզ հետ։',
+      readyTitle: 'Հայտը ձևավորված է',
+      readyText:
+        'Ուղարկեք պատրաստի հայտը մեր էլեկտրոնային փոստին կամ պատճենեք տեքստը և ուղարկեք մեզ Telegram-ով։',
+      copyAppBtn: 'Պատճենել հայտը',
+      copiedAppBtn: 'Հայտը պատճենվեց',
+      openTelegramBtn: 'Անցնել Telegram',
+      openMailBtn: 'Ուղարկել Email-ով',
+      errorText:
+        'Չհաջողվեց հայտն ուղարկել ավտոմատ կերպով։ Կարող եք ուղարկել այն Email-ով կամ Telegram-ով ստորև։',
+      resetBtn: 'Լրացնել նոր հայտ'
     },
     footer: {
       desc: 'Հայաստանի սրտացավ քաղաքացիների միավորում։ Արմատներ, իրական ինքնիշխանություն, ուժեղ բանակ և եվրոպական ապագա։',
@@ -295,8 +325,8 @@ window.ARMAT_TRANSLATIONS = {
       about: 'About',
       principles: 'Principles',
       media: 'YouTube',
-      join: 'Contact',
-      cta: 'Watch on YouTube',
+      join: 'Join',
+      cta: 'Apply to Join',
       menuOpen: 'Open menu',
       menuClose: 'Close menu'
     },
@@ -305,8 +335,8 @@ window.ARMAT_TRANSLATIONS = {
       title: 'Grounded in Our Roots, Building a Free European Armenia',
       subtitle:
         'We are Armat ("The Root"), a union of engaged citizens sharing a common vision for Armenia’s future as an independent, sovereign, and self-sufficient state.',
-      primaryCta: 'Armat Live! (YouTube)',
-      secondaryCta: 'What We Stand For',
+      primaryCta: 'Apply to Join Armat',
+      secondaryCta: 'Armat Live! (YouTube)',
       badgeRoots: 'History & Culture',
       badgeSovereignty: 'CSTO Exit & Base Withdrawal',
       badgeArmy: 'Modern Army',
@@ -378,36 +408,48 @@ window.ARMAT_TRANSLATIONS = {
       ]
     },
     participate: {
-      eyebrow: 'Feedback',
-      title: 'Share Ideas & Get Involved',
+      eyebrow: 'Membership',
+      title: 'Apply to Join Armat',
       subtitle:
-        'The future of Armenia begins with each of us. Suggest episode topics, ask questions, and join civic initiatives.',
+        'The future of Armenia begins with each of us. If you share our principles and want to take part in building an independent, European Armenia, fill out this short application.',
       channelsTitle: 'Direct Contact',
-      channelsDesc: 'For collaborations, media inquiries, or civic initiatives, reach out directly.',
+      channelsDesc: 'For membership questions, partnerships, or civic initiatives, reach out directly.',
       youtubeLabel: 'YouTube Channel',
       telegramLabel: 'Telegram',
       emailLabel: 'Email',
       copyEmail: 'Copy',
       copiedEmail: 'Copied',
-      formTitle: 'Send a Message',
-      nameLabel: 'Name',
+      formTitle: 'Membership Application',
+      nameLabel: 'Full Name',
       namePlaceholder: 'Your name',
-      contactLabel: 'Email or Telegram for reply',
-      contactPlaceholder: '@username or email',
-      topicLabel: 'Topic',
-      topics: [
-        'Suggest an idea or episode topic',
-        'Join a civic initiative',
-        'Collaboration / Expert commentary',
-        'General inquiry'
+      cityLabel: 'City or Country',
+      cityPlaceholder: 'e.g. Yerevan / Gyumri / Diaspora',
+      contactLabel: 'Telegram, Phone, or Email',
+      contactPlaceholder: '@username, +374... or email',
+      roleLabel: 'How You Want to Participate',
+      roles: [
+        'Active membership & civic meetings',
+        'Media, translations, design & content',
+        'Expert support (law, defense, economy, history)',
+        'Volunteering & outreach',
+        'Propose an idea or partnership'
       ],
-      messageLabel: 'Message',
-      messagePlaceholder: 'Write your suggestion or question...',
-      submitBtn: 'Send Message',
-      successTitle: 'Ready to Send',
-      successText: 'Open the draft in your email client or message us directly on Telegram.',
-      openMailBtn: 'Open in Email App',
-      resetBtn: 'Write Another'
+      messageLabel: 'About You & Motivation',
+      messagePlaceholder: 'Briefly share why you want to join or how you would like to contribute...',
+      consentLabel:
+        'I share the core principles of the Armat movement and consent to being contacted using the details provided.',
+      submitBtn: 'Submit Application',
+      submittingBtn: 'Submitting...',
+      sentTitle: 'Application Sent',
+      sentText: 'Thank you for stepping forward. Our team will review your application and contact you soon.',
+      readyTitle: 'Application Ready',
+      readyText: 'Send your completed application by email, or copy the text and message us on Telegram.',
+      copyAppBtn: 'Copy Application',
+      copiedAppBtn: 'Copied',
+      openTelegramBtn: 'Open Telegram',
+      openMailBtn: 'Send via Email',
+      errorText: 'Automatic submission failed. Please send your application via Email or Telegram below.',
+      resetBtn: 'Submit Another Application'
     },
     footer: {
       desc: 'A union of engaged citizens of Armenia. Cultural roots, real sovereignty, a strong army, and a European future.',

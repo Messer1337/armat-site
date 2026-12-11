@@ -1050,6 +1050,12 @@ a.contact-card:hover {
   line-height: 1.25;
 }
 
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
 .form-field {
   display: flex;
   flex-direction: column;
@@ -1084,6 +1090,62 @@ a.contact-card:hover {
   border-color: var(--accent-cobalt);
   background: #fff;
   box-shadow: 0 0 0 4px rgba(27, 59, 111, 0.1);
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 20px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.form-checkbox input[type='checkbox'] {
+  margin-top: 3px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent-tuff);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.form-error {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(200, 85, 61, 0.12);
+  border: 1px solid rgba(200, 85, 61, 0.3);
+  color: #9b3019;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.application-preview {
+  text-align: left;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin: 0 0 20px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-dark);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.success-reset {
+  margin-top: 16px;
 }
 
 .form-success {
@@ -1238,7 +1300,8 @@ a.contact-card:hover {
 
   .hero-pillars,
   .principles-grid,
-  .footer-top {
+  .footer-top,
+  .form-row-2 {
     grid-template-columns: 1fr;
   }
 

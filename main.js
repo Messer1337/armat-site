@@ -119,14 +119,14 @@
         .join('');
     }
 
-    const topicSelect = document.getElementById('input-topic');
-    if (topicSelect && Array.isArray(t.participate?.topics)) {
-      const prevIdx = topicSelect.selectedIndex > -1 ? topicSelect.selectedIndex : 0;
-      topicSelect.innerHTML = t.participate.topics
-        .map((topic, idx) => `<option value="${idx}">${topic}</option>`)
+    const roleSelect = document.getElementById('input-role');
+    if (roleSelect && Array.isArray(t.participate?.roles)) {
+      const prevIdx = roleSelect.selectedIndex > -1 ? roleSelect.selectedIndex : 0;
+      roleSelect.innerHTML = t.participate.roles
+        .map((role, idx) => `<option value="${idx}">${role}</option>`)
         .join('');
-      if (prevIdx < t.participate.topics.length) {
-        topicSelect.selectedIndex = prevIdx;
+      if (prevIdx < t.participate.roles.length) {
+        roleSelect.selectedIndex = prevIdx;
       }
     }
   }
@@ -218,21 +218,24 @@
     }
 
     // Copy email button
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+    }
+
     const copyBtn = document.getElementById('copy-email-btn');
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
         const email = config.email || 'contact@armat.am';
-        try {
-          await navigator.clipboard.writeText(email);
-        } catch (_) {
-          // Fallback selection if clipboard API is unavailable
-          const tmp = document.createElement('textarea');
-          tmp.value = email;
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand('copy');
-          document.body.removeChild(tmp);
-        }
+        await copyText(email);
         const t = translations[currentLang];
         copyBtn.textContent = t.participate.copiedEmail;
         setTimeout(() => {
@@ -241,38 +244,141 @@
       });
     }
 
-    // Idea & contact form
-    const form = document.getElementById('idea-form');
+    const form = document.getElementById('join-form');
+    const submitBtn = document.getElementById('join-submit-btn');
+    const formError = document.getElementById('form-error');
     const successBox = document.getElementById('form-success');
+    const successTitle = document.getElementById('success-title');
+    const successText = document.getElementById('success-text');
+    const previewBox = document.getElementById('application-preview');
+    const fallbackActions = document.getElementById('success-fallback-actions');
+    const copyAppBtn = document.getElementById('copy-application-btn');
     const mailtoBtn = document.getElementById('mailto-generated-btn');
     const resetBtn = document.getElementById('reset-form-btn');
+    let lastFormattedApplication = '';
+
+    async function submitToConfiguredEndpoint(payload) {
+      if (config.formEndpoint) {
+        const res = await fetch(config.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Form endpoint error');
+        return true;
+      }
+      if (config.web3formsKey) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: config.web3formsKey,
+            subject: `[ARMAT] Заявка на вступление — ${payload.name}`,
+            from_name: payload.name,
+            ...payload
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error('Web3Forms error');
+        return true;
+      }
+      return false;
+    }
 
     if (form && successBox) {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const t = translations[currentLang].participate;
         const name = document.getElementById('input-name').value.trim();
+        const city = document.getElementById('input-city').value.trim();
         const contact = document.getElementById('input-contact').value.trim();
-        const topicEl = document.getElementById('input-topic');
-        const topicText = topicEl.options[topicEl.selectedIndex]?.text || '';
+        const roleEl = document.getElementById('input-role');
+        const roleText = roleEl.options[roleEl.selectedIndex]?.text || '';
         const message = document.getElementById('input-message').value.trim();
 
-        const email = config.email || 'contact@armat.am';
-        const subject = encodeURIComponent(`[ARMAT] ${topicText} — ${name}`);
-        const body = encodeURIComponent(
-          `Name: ${name}\nContact: ${contact}\nTopic: ${topicText}\n\n${message}`
-        );
+        const payload = {
+          name,
+          city,
+          contact,
+          role: roleText,
+          message,
+          language: currentLang
+        };
 
+        lastFormattedApplication = [
+          `ARMAT — Заявка на вступление`,
+          `Имя: ${name}`,
+          `Город / страна: ${city}`,
+          `Контакт: ${contact}`,
+          `Участие: ${roleText}`,
+          `О себе: ${message}`
+        ].join('\n');
+
+        const email = config.email || 'contact@armat.am';
+        const subject = encodeURIComponent(`[ARMAT] Заявка на вступление — ${name}`);
+        const body = encodeURIComponent(lastFormattedApplication);
         if (mailtoBtn) {
           mailtoBtn.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }
+
+        if (formError) formError.hidden = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = t.submittingBtn;
+        }
+
+        let deliveredAutomatically = false;
+        if (config.formEndpoint || config.web3formsKey) {
+          try {
+            deliveredAutomatically = await submitToConfiguredEndpoint(payload);
+          } catch (_) {
+            if (formError) {
+              formError.textContent = t.errorText;
+              formError.hidden = false;
+            }
+          }
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t.submitBtn;
+        }
+
+        if (deliveredAutomatically) {
+          if (successTitle) successTitle.textContent = t.sentTitle;
+          if (successText) successText.textContent = t.sentText;
+          if (previewBox) previewBox.hidden = true;
+          if (fallbackActions) fallbackActions.hidden = true;
+        } else {
+          if (successTitle) successTitle.textContent = t.readyTitle;
+          if (successText) successText.textContent = t.readyText;
+          if (previewBox) {
+            previewBox.textContent = lastFormattedApplication;
+            previewBox.hidden = false;
+          }
+          if (fallbackActions) fallbackActions.hidden = false;
         }
 
         form.hidden = true;
         successBox.hidden = false;
       });
 
+      if (copyAppBtn) {
+        copyAppBtn.addEventListener('click', async () => {
+          if (!lastFormattedApplication) return;
+          await copyText(lastFormattedApplication);
+          const t = translations[currentLang].participate;
+          copyAppBtn.textContent = t.copiedAppBtn;
+          setTimeout(() => {
+            copyAppBtn.textContent = translations[currentLang].participate.copyAppBtn;
+          }, 2000);
+        });
+      }
+
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           form.reset();
+          if (formError) formError.hidden = true;
           successBox.hidden = true;
           form.hidden = false;
         });

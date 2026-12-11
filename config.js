@@ -5,5 +5,11 @@ window.ARMAT_CONFIG = {
   telegramUrl: 'https://t.me/armat_armenia',
   telegramHandle: '@armat_armenia',
   email: 'contact@armat.am',
-  featuredYoutubeVideoId: ''
+  featuredYoutubeVideoId: '',
+
+  // Для прямой отправки заявок со статического сайта (GitHub Pages) укажите ОДИН из вариантов:
+  // 1) Formspree: 'https://formspree.io/f/xxxxxxxx'
+  formEndpoint: '',
+  // 2) Или публичный ключ Web3Forms (https://web3forms.com): 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+  web3formsKey: ''
 };
