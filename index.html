@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://api.web3forms.com https://formspree.io; object-src 'none'; base-uri 'self'" />
   <title>АРМАТ — Гражданское движение Армении</title>
   <meta name="description" content="«Армат» («Корень») — объединение граждан Армении. Защита истории и культуры, выход из ОДКБ, вывод российских баз, современная армия и курс на Евросоюз." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -542,6 +543,7 @@
                   type="text"
                   id="input-name"
                   name="name"
+                  maxlength="120"
                   required
                   data-i18n-placeholder="participate.namePlaceholder"
                   placeholder="Ваше имя"
@@ -554,6 +556,7 @@
                   type="text"
                   id="input-city"
                   name="city"
+                  maxlength="120"
                   required
                   data-i18n-placeholder="participate.cityPlaceholder"
                   placeholder="Например, Ереван / Гюмри / Диаспора"
@@ -567,6 +570,7 @@
                 type="text"
                 id="input-contact"
                 name="contact"
+                maxlength="160"
                 required
                 data-i18n-placeholder="participate.contactPlaceholder"
                 placeholder="@username, +374... или email"
@@ -584,6 +588,7 @@
                 id="input-message"
                 name="message"
                 rows="3"
+                maxlength="2000"
                 required
                 data-i18n-placeholder="participate.messagePlaceholder"
                 placeholder="Расскажите коротко, почему хотите присоединиться или чем готовы помочь движению..."

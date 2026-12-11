@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://api.web3forms.com https://formspree.io; object-src 'none'; base-uri 'self'" />
   <title>ԱՐՄԱՏ — Հայաստանի քաղաքացիական շարժում</title>
   <meta name="description" content="«Արմատ»՝ Հայաստանի քաղաքացիների միավորում։ Պատմության և մշակույթի պաշտպանություն, դուրս գալ ՀԱՊԿ-ից, ռազմաբազաների դուրսբերում, ժամանակակից բանակ և եվրոպական ուղղություն։" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -542,6 +543,7 @@
                   type="text"
                   id="input-name"
                   name="name"
+                  maxlength="120"
                   required
                   data-i18n-placeholder="participate.namePlaceholder"
                   placeholder="Ձեր անունը"
@@ -554,6 +556,7 @@
                   type="text"
                   id="input-city"
                   name="city"
+                  maxlength="120"
                   required
                   data-i18n-placeholder="participate.cityPlaceholder"
                   placeholder="Օրինակ՝ Երևան / Գյումրի / Սփյուռք"
@@ -567,6 +570,7 @@
                 type="text"
                 id="input-contact"
                 name="contact"
+                maxlength="160"
                 required
                 data-i18n-placeholder="participate.contactPlaceholder"
                 placeholder="@username, +374... կամ email"
@@ -584,6 +588,7 @@
                 id="input-message"
                 name="message"
                 rows="3"
+                maxlength="2000"
                 required
                 data-i18n-placeholder="participate.messagePlaceholder"
                 placeholder="Կարճ պատմեք, թե ինչու եք ցանկանում միանալ կամ ինչով կարող եք աջակցել շարժմանը..."

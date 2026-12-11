@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; font-src 'self' data:; object-src 'none'; base-uri 'self';"
+  />
   <title>АРМАТ — Админ-панель (Sveltia CMS)</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
@@ -10,6 +14,11 @@
   <link href="config.yml" type="text/yaml" rel="cms-config-url" />
 </head>
 <body>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
+  <script
+    src="https://unpkg.com/@sveltia/cms@5.7.2/dist/sveltia-cms.js"
+    type="module"
+    integrity="sha384-H9ljCgwx8Mt60A6YqSB7GaMLnGxxmZgetaT6g6MPlTomBUOgMZoWIv1Byc+SRWbi"
+    crossorigin="anonymous"
+  ></script>
 </body>
 </html>

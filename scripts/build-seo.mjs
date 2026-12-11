@@ -59,6 +59,14 @@ function escapeHtml(str = '') {
     .replace(/"/g, '&quot;');
 }
 
+function safeHref(url, fallback = '#') {
+  const trimmed = String(url || '').trim();
+  if (trimmed.startsWith('#') || trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+    return trimmed;
+  }
+  return fallback;
+}
+
 const brandMarkSvg = `<svg viewBox="0 0 44 44" fill="none">
             <circle cx="22" cy="22" r="16.5" stroke="#D4A359" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="2.5 3.5" />
             <path d="M22 10v13" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round" />
@@ -99,7 +107,23 @@ const effectiveSiteUrl = config.customDomain
   ? `https://${String(config.customDomain).replace(/^https?:\/\//, '').replace(/\/+$/, '')}`
   : config.siteUrl || 'https://messer1337.github.io/armat-site';
 const baseSiteUrl = effectiveSiteUrl.replace(/\/+$/, '');
-const heroAssetRel = String(config.heroImage || 'assets/yerevan-cascade.jpg').replace(/^\/+/, '');
+const heroAssetRel = String(config.heroImage || 'assets/yerevan-cascade.jpg').replace(/^\/+/, '').replace(/\.\./g, '');
+const safeYoutubeUrl = safeHref(config.youtubeUrl, '#media');
+const safeTelegramUrl = safeHref(config.telegramUrl, '#participate');
+const safeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(config.email || '').trim())
+  ? String(config.email).trim()
+  : 'contact@armat.am';
+const publicCsp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: https:",
+  "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
+  "connect-src 'self' https://api.web3forms.com https://formspree.io",
+  "object-src 'none'",
+  "base-uri 'self'"
+].join('; ');
 
 const pages = [
   { lang: 'ru', outFile: 'index.html', pathSuffix: '/', assetPrefix: '', links: { hy: 'hy/', ru: './', en: 'en/' } },
@@ -265,6 +289,7 @@ function renderHtml(page) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="${escapeHtml(publicCsp)}" />
   <title>${escapeHtml(t.meta.title)}</title>
   <meta name="description" content="${escapeHtml(t.meta.description)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -405,7 +430,7 @@ ${schemaJson}
             </a>
 
             <a
-              href="${escapeHtml(config.youtubeUrl || '#media')}"
+              href="${escapeHtml(safeYoutubeUrl)}"
               class="btn btn-outline-light btn-lg js-youtube-link"
               target="_blank"
               rel="noopener noreferrer"
@@ -500,7 +525,7 @@ ${principlesHtml}
             <p class="channel-desc" data-i18n="media.cardDesc">${escapeHtml(t.media.cardDesc)}</p>
             <div class="channel-actions">
               <a
-                href="${escapeHtml(config.youtubeUrl || '#')}"
+                href="${escapeHtml(safeYoutubeUrl)}"
                 class="btn btn-primary js-youtube-link"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -511,7 +536,7 @@ ${principlesHtml}
                 <span data-i18n="media.subscribeBtn">${escapeHtml(t.media.subscribeBtn)}</span>
               </a>
               <a
-                href="${escapeHtml(config.telegramUrl || '#')}"
+                href="${escapeHtml(safeTelegramUrl)}"
                 class="btn btn-outline-light js-telegram-link"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -576,7 +601,7 @@ ${newsCardsHtml}
             <p class="channels-box-desc" data-i18n="participate.channelsDesc">${escapeHtml(t.participate.channelsDesc)}</p>
 
             <div class="channel-links-list">
-              <a href="${escapeHtml(config.youtubeUrl || '#')}" class="contact-card js-youtube-link" target="_blank" rel="noopener noreferrer">
+              <a href="${escapeHtml(safeYoutubeUrl)}" class="contact-card js-youtube-link" target="_blank" rel="noopener noreferrer">
                 <span class="contact-icon contact-icon--yt" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
@@ -589,7 +614,7 @@ ${newsCardsHtml}
                 <span class="contact-arrow" aria-hidden="true">→</span>
               </a>
 
-              <a href="${escapeHtml(config.telegramUrl || '#')}" class="contact-card js-telegram-link" target="_blank" rel="noopener noreferrer">
+              <a href="${escapeHtml(safeTelegramUrl)}" class="contact-card js-telegram-link" target="_blank" rel="noopener noreferrer">
                 <span class="contact-icon contact-icon--tg" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
@@ -611,7 +636,7 @@ ${newsCardsHtml}
                 </span>
                 <span class="contact-meta">
                   <span class="contact-label" data-i18n="participate.emailLabel">${escapeHtml(t.participate.emailLabel)}</span>
-                  <a href="mailto:${escapeHtml(config.email || 'contact@armat.am')}" class="contact-value js-email-link js-email-text">${escapeHtml(config.email || 'contact@armat.am')}</a>
+                  <a href="mailto:${escapeHtml(safeEmail)}" class="contact-value js-email-link js-email-text">${escapeHtml(safeEmail)}</a>
                 </span>
                 <button type="button" class="copy-btn" id="copy-email-btn" data-i18n="participate.copyEmail">${escapeHtml(t.participate.copyEmail)}</button>
               </div>
@@ -630,6 +655,7 @@ ${newsCardsHtml}
                   type="text"
                   id="input-name"
                   name="name"
+                  maxlength="120"
                   required
                   data-i18n-placeholder="participate.namePlaceholder"
                   placeholder="${escapeHtml(t.participate.namePlaceholder)}"
@@ -642,6 +668,7 @@ ${newsCardsHtml}
                   type="text"
                   id="input-city"
                   name="city"
+                  maxlength="120"
                   required
                   data-i18n-placeholder="participate.cityPlaceholder"
                   placeholder="${escapeHtml(t.participate.cityPlaceholder)}"
@@ -655,6 +682,7 @@ ${newsCardsHtml}
                 type="text"
                 id="input-contact"
                 name="contact"
+                maxlength="160"
                 required
                 data-i18n-placeholder="participate.contactPlaceholder"
                 placeholder="${escapeHtml(t.participate.contactPlaceholder)}"
@@ -672,6 +700,7 @@ ${newsCardsHtml}
                 id="input-message"
                 name="message"
                 rows="3"
+                maxlength="2000"
                 required
                 data-i18n-placeholder="participate.messagePlaceholder"
                 placeholder="${escapeHtml(t.participate.messagePlaceholder)}"
@@ -706,7 +735,7 @@ ${newsCardsHtml}
                 ${escapeHtml(t.participate.copyAppBtn)}
               </button>
               <a
-                href="${escapeHtml(config.telegramUrl || '#')}"
+                href="${escapeHtml(safeTelegramUrl)}"
                 class="btn btn-outline-dark js-telegram-link"
                 id="telegram-send-btn"
                 target="_blank"
@@ -760,17 +789,17 @@ ${newsCardsHtml}
         <h4 data-i18n="footer.connectTitle">${escapeHtml(t.footer.connectTitle)}</h4>
         <ul>
           <li>
-            <a href="${escapeHtml(config.youtubeUrl || '#')}" class="js-youtube-link" target="_blank" rel="noopener noreferrer">
+            <a href="${escapeHtml(safeYoutubeUrl)}" class="js-youtube-link" target="_blank" rel="noopener noreferrer">
               YouTube (<span class="js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat_live')}</span>)
             </a>
           </li>
           <li>
-            <a href="${escapeHtml(config.telegramUrl || '#')}" class="js-telegram-link" target="_blank" rel="noopener noreferrer">
+            <a href="${escapeHtml(safeTelegramUrl)}" class="js-telegram-link" target="_blank" rel="noopener noreferrer">
               Telegram (<span class="js-telegram-handle">${escapeHtml(config.telegramHandle || '@armat_armenia')}</span>)
             </a>
           </li>
           <li>
-            <a href="mailto:${escapeHtml(config.email || 'contact@armat.am')}" class="js-email-link js-email-text">${escapeHtml(config.email || 'contact@armat.am')}</a>
+            <a href="mailto:${escapeHtml(safeEmail)}" class="js-email-link js-email-text">${escapeHtml(safeEmail)}</a>
           </li>
           <li>
             <button type="button" class="footer-link-btn js-open-privacy" data-i18n="footer.privacy">${escapeHtml(t.footer.privacy)}</button>
@@ -845,6 +874,7 @@ function render404Html() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="${escapeHtml(publicCsp)}" />
   <title>404 — АРМАТ / ԱՐՄԱՏ / ARMAT</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" href="${basePath}favicon.ico" sizes="any" />

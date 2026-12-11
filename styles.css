@@ -1488,7 +1488,7 @@ a.contact-card:hover {
 .form-field textarea {
   width: 100%;
   font-family: inherit;
-  font-size: 0.96rem;
+  font-size: 1rem;
   padding: 12px 15px;
   border-radius: var(--radius-sm);
   border: 1.5px solid rgba(21, 25, 35, 0.16);
@@ -1600,6 +1600,8 @@ a.contact-card:hover {
 .privacy-dialog {
   max-width: 540px;
   width: calc(100% - 32px);
+  max-height: 85vh;
+  overflow-y: auto;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 32px;
@@ -1829,13 +1831,104 @@ a.contact-card:hover {
 }
 
 @media (max-width: 680px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
   .section {
-    padding: 68px 0;
+    padding: 60px 0;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
   }
 
   .hero {
     min-height: auto;
-    padding: 118px 0 54px;
+    padding: 108px 0 48px;
+  }
+
+  .hero-content {
+    gap: 34px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn,
+  .channel-actions .btn,
+  .success-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .channel-actions,
+  .success-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pillar-chip {
+    padding: 12px 15px;
+    font-size: 0.88rem;
+  }
+
+  .manifesto-quote-card {
+    margin-top: 24px;
+    padding: 22px 20px;
+  }
+
+  .manifesto-quote-card blockquote {
+    font-size: 1.3rem;
+  }
+
+  .principle-card {
+    padding: 24px 20px;
+  }
+
+  .channel-card {
+    padding: 22px 18px;
+  }
+
+  .channel-card-top {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .format-item {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .news-header-row {
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+
+  .news-filters {
+    gap: 8px 16px;
+    width: 100%;
+  }
+
+  .news-filter-btn {
+    padding: 10px 2px;
+  }
+
+  .news-card {
+    padding: 22px 20px;
+  }
+
+  .news-featured-body::before {
+    top: 22px;
+    bottom: 22px;
   }
 
   .hero-pillars,
@@ -1846,7 +1939,19 @@ a.contact-card:hover {
   }
 
   .participate-form-wrap {
+    padding: 24px 18px;
+  }
+
+  .privacy-link-btn {
+    padding: 6px 0;
+  }
+
+  .privacy-dialog {
     padding: 24px 20px;
+  }
+
+  .contact-card {
+    padding: 14px 15px;
   }
 
   .contact-card--email {
@@ -1856,11 +1961,41 @@ a.contact-card:hover {
   .copy-btn {
     width: 100%;
     text-align: center;
+    padding: 9px 12px;
+  }
+
+  .site-footer {
+    padding: 48px 0 28px;
+  }
+
+  .footer-top {
+    gap: 28px;
+    padding-bottom: 30px;
   }
 
   .lang-switcher .lang-btn {
-    padding: 5px 8px;
+    padding: 6px 8px;
     font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
   }
 }
 

@@ -39,9 +39,10 @@
   let currentLang = detectInitialLang();
 
   function applyConfig() {
-    const ytUrl = config.youtubeUrl || 'https://www.youtube.com';
-    const tgUrl = config.telegramUrl || 'https://t.me';
-    const email = config.email || 'contact@armat.am';
+    const ytUrl = sanitizeUrl(config.youtubeUrl) || 'https://www.youtube.com';
+    const tgUrl = sanitizeUrl(config.telegramUrl) || 'https://t.me';
+    const rawEmail = String(config.email || 'contact@armat.am').trim();
+    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail) ? rawEmail : 'contact@armat.am';
 
     document.querySelectorAll('.js-youtube-link').forEach((el) => {
       el.href = ytUrl;
@@ -69,7 +70,14 @@
       const safeId = String(config.featuredYoutubeVideoId).replace(/[^a-zA-Z0-9_-]/g, '');
       if (safeId) {
         embedContainer.hidden = false;
-        embedContainer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${safeId}" title="Armat YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${safeId}`;
+        iframe.title = 'Armat YouTube';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+        iframe.allowFullscreen = true;
+        iframe.loading = 'lazy';
+        embedContainer.innerHTML = '';
+        embedContainer.appendChild(iframe);
       }
     }
   }
@@ -77,50 +85,77 @@
   function renderDynamicLists(t) {
     const principlesGrid = document.getElementById('principles-grid');
     if (principlesGrid && Array.isArray(t.principles?.items)) {
-      principlesGrid.innerHTML = t.principles.items
-        .map(
-          (item, index) => `
-          <article class="principle-card">
-            <div class="principle-top">
-              <div class="principle-icon principle-icon--${index}" aria-hidden="true">
-                ${principleIcons[index] || principleIcons[0]}
-              </div>
-              <span class="principle-num">${item.num}</span>
-            </div>
-            <span class="principle-tag">${item.tag}</span>
-            <h3>${item.title}</h3>
-            <p>${item.text}</p>
-          </article>
-        `
-        )
-        .join('');
+      principlesGrid.innerHTML = '';
+      t.principles.items.forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className = 'principle-card';
+
+        const top = document.createElement('div');
+        top.className = 'principle-top';
+        const iconWrap = document.createElement('div');
+        iconWrap.className = `principle-icon principle-icon--${index}`;
+        iconWrap.setAttribute('aria-hidden', 'true');
+        iconWrap.insertAdjacentHTML('beforeend', principleIcons[index] || principleIcons[0]);
+        const num = document.createElement('span');
+        num.className = 'principle-num';
+        num.textContent = item.num || '';
+        top.appendChild(iconWrap);
+        top.appendChild(num);
+
+        const tag = document.createElement('span');
+        tag.className = 'principle-tag';
+        tag.textContent = item.tag || '';
+
+        const h3 = document.createElement('h3');
+        h3.textContent = item.title || '';
+
+        const p = document.createElement('p');
+        p.textContent = item.text || '';
+
+        card.appendChild(top);
+        card.appendChild(tag);
+        card.appendChild(h3);
+        card.appendChild(p);
+        principlesGrid.appendChild(card);
+      });
     }
 
     const formatsList = document.getElementById('formats-list');
     if (formatsList && Array.isArray(t.media?.formats)) {
-      formatsList.innerHTML = t.media.formats
-        .map(
-          (item, index) => `
-          <div class="format-item">
-            <div class="format-icon" aria-hidden="true">
-              ${formatIcons[index] || formatIcons[0]}
-            </div>
-            <div>
-              <h4>${item.title}</h4>
-              <p>${item.desc}</p>
-            </div>
-          </div>
-        `
-        )
-        .join('');
+      formatsList.innerHTML = '';
+      t.media.formats.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'format-item';
+
+        const iconWrap = document.createElement('div');
+        iconWrap.className = 'format-icon';
+        iconWrap.setAttribute('aria-hidden', 'true');
+        iconWrap.insertAdjacentHTML('beforeend', formatIcons[index] || formatIcons[0]);
+
+        const textWrap = document.createElement('div');
+        const h4 = document.createElement('h4');
+        h4.textContent = item.title || '';
+        const p = document.createElement('p');
+        p.textContent = item.desc || '';
+        textWrap.appendChild(h4);
+        textWrap.appendChild(p);
+
+        row.appendChild(iconWrap);
+        row.appendChild(textWrap);
+        formatsList.appendChild(row);
+      });
     }
 
     const roleSelect = document.getElementById('input-role');
     if (roleSelect && Array.isArray(t.participate?.roles)) {
       const prevIdx = roleSelect.selectedIndex > -1 ? roleSelect.selectedIndex : 0;
-      roleSelect.innerHTML = t.participate.roles
-        .map((role, idx) => `<option value="${idx}">${role}</option>`)
-        .join('');
+      roleSelect.innerHTML = '';
+      t.participate.roles.forEach((role, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = role;
+        roleSelect.appendChild(opt);
+      });
       if (prevIdx < t.participate.roles.length) {
         roleSelect.selectedIndex = prevIdx;
       }
@@ -128,7 +163,12 @@
 
     const privacyPoints = document.getElementById('privacy-points');
     if (privacyPoints && Array.isArray(t.privacy?.points)) {
-      privacyPoints.innerHTML = t.privacy.points.map((pt) => `<li>${pt}</li>`).join('');
+      privacyPoints.innerHTML = '';
+      t.privacy.points.forEach((pt) => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        privacyPoints.appendChild(li);
+      });
     }
 
     renderNews();
@@ -451,10 +491,12 @@
     const mailtoBtn = document.getElementById('mailto-generated-btn');
     const resetBtn = document.getElementById('reset-form-btn');
     let lastFormattedApplication = '';
+    let lastSubmittedAt = 0;
 
     async function submitToConfiguredEndpoint(payload) {
-      if (config.formEndpoint) {
-        const res = await fetch(config.formEndpoint, {
+      const safeEndpoint = sanitizeUrl(config.formEndpoint);
+      if (safeEndpoint && safeEndpoint.startsWith('https://')) {
+        const res = await fetch(safeEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(payload)
@@ -468,8 +510,8 @@
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             access_key: config.web3formsKey,
-            subject: `[ARMAT][${payload.language.toUpperCase()}] Заявка на вступление — ${payload.name}`,
-            from_name: payload.name,
+            subject: `[ARMAT][${payload.language.toUpperCase()}] Заявка на вступление — ${payload.name.slice(0, 80)}`,
+            from_name: payload.name.slice(0, 80),
             botcheck: false,
             ...payload
           })
@@ -488,13 +530,21 @@
         if (botcheckInput && botcheckInput.checked) {
           return;
         }
+        const now = Date.now();
+        if (now - lastSubmittedAt < 15000) {
+          return;
+        }
         const t = translations[currentLang].participate;
-        const name = document.getElementById('input-name').value.trim();
-        const city = document.getElementById('input-city').value.trim();
-        const contact = document.getElementById('input-contact').value.trim();
+        const name = document.getElementById('input-name').value.trim().slice(0, 120);
+        const city = document.getElementById('input-city').value.trim().slice(0, 120);
+        const contact = document.getElementById('input-contact').value.trim().slice(0, 160);
         const roleEl = document.getElementById('input-role');
-        const roleText = roleEl.options[roleEl.selectedIndex]?.text || '';
-        const message = document.getElementById('input-message').value.trim();
+        const roleText = (roleEl.options[roleEl.selectedIndex]?.text || '').slice(0, 160);
+        const message = document.getElementById('input-message').value.trim().slice(0, 2000);
+
+        if (!name || !city || !contact || !message) {
+          return;
+        }
 
         const payload = {
           name,
@@ -545,6 +595,7 @@
         }
 
         if (deliveredAutomatically) {
+          lastSubmittedAt = Date.now();
           if (successTitle) successTitle.textContent = t.sentTitle;
           if (successText) successText.textContent = t.sentText;
           if (previewBox) previewBox.hidden = true;
