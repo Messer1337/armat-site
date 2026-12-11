@@ -36,17 +36,27 @@ function escapeHtml(str = '') {
     .replace(/"/g, '&quot;');
 }
 
+const brandMarkSvg = `<svg viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="16.5" stroke="#D4A359" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="2.5 3.5" />
+            <path d="M22 10v13" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M22 23c0 6-5 9.5-10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M22 23c0 6 5 9.5 10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M22 23c-1.5 5-3.5 9-3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
+            <path d="M22 23c1.5 5 3.5 9 3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
+            <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
+          </svg>`;
+
 const principleIcons = [
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6H3Z"/></svg>`,
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.5v5.5c0 4.8 3.2 8.8 7.5 10 4.3-1.2 7.5-5.2 7.5-10V6.5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>`,
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>`,
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v1M12 16.5v1M6.5 12h1M16.5 12h1M8.1 8.1l.7.7M15.2 15.2l.7.7M15.9 8.1l-.7.7M8.8 15.2l-.7.7"/></svg>`
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 6h16"/><path d="M4.5 6v14"/><path d="M19.5 6v14"/><path d="M7 20v-7.5a2 2 0 0 1 4 0V20"/><path d="M13 20v-7.5a2 2 0 0 1 4 0V20"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.2v5.5c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V6.2L12 3Z"/><path d="m9.2 12.2 2 2 3.8-4"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19.5 7.3v9.4L12 21l-7.5-4.3V7.3L12 3Z"/><path d="M8.8 11.5 12 8.3l3.2 3.2"/><path d="M8.8 15.5 12 12.3l3.2 3.2"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.2 13.3 10.7 16.8 12l-3.5 1.3L12 16.8l-1.3-3.5L7.2 12l3.5-1.3L12 7.2Z"/></svg>`
 ];
 
 const formatIcons = [
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M8 7h8M8 11h6"/></svg>`,
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2a13.5 13.5 0 0 1 0 17.6"/><path d="M12 3.2a13.5 13.5 0 0 0 0 17.6"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v15H7a2.5 2.5 0 0 0-2.5 2.5v-15Z"/><path d="M19.5 18v3H7a2.5 2.5 0 0 1-2.5-2.5"/><path d="M9 7.5h6.5"/><path d="M9 11h4.5"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3.2" width="5" height="10.3" rx="2.5"/><path d="M5.5 11.2a6.5 6.5 0 0 0 13 0"/><path d="M12 17.7v3.3"/><path d="M8.5 21h7"/></svg>`
 ];
 
 const heroAlts = {
@@ -239,16 +249,7 @@ ${schemaJson}
     <div class="container header-inner">
       <a href="#top" class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="44" height="44" rx="11" fill="#121829" />
-            <circle cx="22" cy="22" r="16.5" stroke="rgba(212, 163, 89, 0.35)" stroke-width="1" stroke-dasharray="2.5 3.5" />
-            <path d="M22 10V23" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M22 23C22 29 17 32.5 11.5 34.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M22 23C22 29 27 32.5 32.5 34.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M22 23C20.5 28 18.5 32 18.5 36.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
-            <path d="M22 23C23.5 28 25.5 32 25.5 36.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
-            <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
-          </svg>
+          ${brandMarkSvg}
         </span>
         <span class="brand-text">
           <span class="brand-name" data-i18n="brand.name">${escapeHtml(t.brand.name)}</span>
@@ -334,8 +335,9 @@ ${schemaJson}
           <div class="hero-actions">
             <a href="#participate" class="btn btn-primary btn-lg">
               <span data-i18n="hero.primaryCta">${escapeHtml(t.hero.primaryCta)}</span>
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M4 10h12m0 0-4-4m4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M13.5 6.5 19 12l-5.5 5.5" />
               </svg>
             </a>
 
@@ -424,11 +426,7 @@ ${principlesHtml}
           <div class="channel-card" id="channel-card">
             <div class="channel-card-top">
               <div class="channel-avatar" aria-hidden="true">
-                <svg viewBox="0 0 44 44" fill="none">
-                  <rect width="44" height="44" rx="12" fill="rgba(255,255,255,0.08)" />
-                  <path d="M22 10V23M22 23C22 29 17 32.5 11.5 34.5M22 23C22 29 27 32.5 32.5 34.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
-                  <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
-                </svg>
+                ${brandMarkSvg}
               </div>
               <div>
                 <h3 class="channel-name" data-i18n="media.cardTitle">${escapeHtml(t.media.cardTitle)}</h3>
@@ -543,9 +541,9 @@ ${newsCardsHtml}
 
               <div class="contact-card contact-card--email">
                 <span class="contact-icon contact-icon--mail" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                    <path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="m4.2 7.5 7.8 5.6 7.8-5.6" />
                   </svg>
                 </span>
                 <span class="contact-meta">
@@ -674,11 +672,7 @@ ${newsCardsHtml}
       <div class="footer-brand">
         <a href="#top" class="brand brand--footer">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 44 44" fill="none">
-              <rect width="44" height="44" rx="11" fill="#182138" />
-              <path d="M22 10V23M22 23C22 29 17 32.5 11.5 34.5M22 23C22 29 27 32.5 32.5 34.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
-              <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
-            </svg>
+            ${brandMarkSvg}
           </span>
           <span class="brand-text">
             <span class="brand-name" data-i18n="brand.name">${escapeHtml(t.brand.name)}</span>
