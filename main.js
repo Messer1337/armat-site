@@ -130,6 +130,137 @@
     if (privacyPoints && Array.isArray(t.privacy?.points)) {
       privacyPoints.innerHTML = t.privacy.points.map((pt) => `<li>${pt}</li>`).join('');
     }
+
+    renderNews();
+  }
+
+  let newsItems = [];
+  let activeNewsFilter = 'all';
+  let showAllNews = false;
+
+  function formatNewsDate(dateStr, lang) {
+    if (!dateStr) return '';
+    const d = new Date(`${dateStr}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return dateStr;
+    const locale = lang === 'hy' ? 'hy-AM' : lang === 'en' ? 'en-US' : 'ru-RU';
+    try {
+      return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+    } catch (_) {
+      return dateStr;
+    }
+  }
+
+  function sanitizeUrl(url) {
+    if (!url) return '';
+    const trimmed = String(url).trim();
+    if (trimmed.startsWith('#') || trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+      return trimmed;
+    }
+    return '';
+  }
+
+  function renderNews() {
+    const grid = document.getElementById('news-grid');
+    if (!grid || !newsItems.length) return;
+    const tNews = translations[currentLang]?.news || {};
+    const filtered = activeNewsFilter === 'all'
+      ? newsItems
+      : newsItems.filter((item) => item.tag === activeNewsFilter);
+
+    const visibleLimit = showAllNews ? filtered.length : 6;
+    const visible = filtered.slice(0, visibleLimit);
+
+    grid.innerHTML = '';
+    if (!visible.length) {
+      const emptyEl = document.createElement('div');
+      emptyEl.className = 'news-empty';
+      emptyEl.textContent = tNews.empty || '';
+      grid.appendChild(emptyEl);
+    } else {
+      visible.forEach((item) => {
+        const loc = item.translations?.[currentLang] || item.translations?.ru || item.translations?.en || {};
+        const card = document.createElement('article');
+        card.className = item.pinned ? 'news-card news-card--pinned' : 'news-card';
+
+        const meta = document.createElement('div');
+        meta.className = 'news-meta';
+
+        const tagEl = document.createElement('span');
+        tagEl.className = `news-tag news-tag--${item.tag || 'statement'}`;
+        tagEl.textContent = (tNews.tags && tNews.tags[item.tag]) || item.tag || '';
+        meta.appendChild(tagEl);
+
+        if (item.pinned && tNews.pinnedBadge) {
+          const pinEl = document.createElement('span');
+          pinEl.className = 'news-pinned';
+          pinEl.textContent = `• ${tNews.pinnedBadge}`;
+          meta.appendChild(pinEl);
+        }
+
+        const dateEl = document.createElement('time');
+        dateEl.className = 'news-date';
+        dateEl.dateTime = item.date || '';
+        dateEl.textContent = formatNewsDate(item.date, currentLang);
+        meta.appendChild(dateEl);
+
+        const titleEl = document.createElement('h3');
+        titleEl.textContent = loc.title || '';
+
+        const summaryEl = document.createElement('p');
+        summaryEl.textContent = loc.summary || '';
+
+        card.appendChild(meta);
+        card.appendChild(titleEl);
+        card.appendChild(summaryEl);
+
+        const safeHref = sanitizeUrl(item.link);
+        if (safeHref) {
+          const linkEl = document.createElement('a');
+          linkEl.className = 'news-link';
+          linkEl.href = safeHref;
+          if (safeHref.startsWith('http')) {
+            linkEl.target = '_blank';
+            linkEl.rel = 'noopener noreferrer';
+          }
+          linkEl.textContent = `${tNews.readMore || 'Подробнее'} →`;
+          card.appendChild(linkEl);
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    const moreWrap = document.getElementById('news-more-wrap');
+    const moreBtn = document.getElementById('news-more-btn');
+    if (moreWrap && moreBtn) {
+      if (filtered.length > 6) {
+        moreWrap.hidden = false;
+        moreBtn.textContent = showAllNews ? (tNews.showLess || 'Свернуть') : (tNews.showAll || 'Показать все');
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
+  }
+
+  async function loadNewsFeed() {
+    const grid = document.getElementById('news-grid');
+    if (!grid) return;
+    const prefix = document.documentElement.getAttribute('data-asset-prefix') || '';
+    try {
+      const res = await fetch(`${prefix}data/news.json?v=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data)) return;
+      newsItems = data
+        .slice()
+        .sort((a, b) => {
+          if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+          return String(b.date || '').localeCompare(String(a.date || ''));
+        });
+      renderNews();
+    } catch (_) {
+      // Static pre-rendered news remain visible if offline/file://
+    }
   }
 
   function setLanguage(lang) {
@@ -418,6 +549,25 @@
       });
     }
 
+    document.querySelectorAll('.news-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeNewsFilter = btn.getAttribute('data-filter') || 'all';
+        showAllNews = false;
+        document.querySelectorAll('.news-filter-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderNews();
+      });
+    });
+
+    const moreBtn = document.getElementById('news-more-btn');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', () => {
+        showAllNews = !showAllNews;
+        renderNews();
+      });
+    }
+
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
@@ -445,4 +595,5 @@
     setLanguage(urlLang);
   }
   setupInteractions();
+  loadNewsFeed();
 })();

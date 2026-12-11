@@ -10,9 +10,21 @@ function loadWindowGlobals() {
   const ctx = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'config.js'), 'utf8'), ctx);
   vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'i18n.js'), 'utf8'), ctx);
+  let news = [];
+  try {
+    news = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'news.json'), 'utf8'));
+  } catch (_) {
+    news = [];
+  }
   return {
     config: ctx.window.ARMAT_CONFIG || {},
-    translations: ctx.window.ARMAT_TRANSLATIONS || {}
+    translations: ctx.window.ARMAT_TRANSLATIONS || {},
+    news: Array.isArray(news)
+      ? news.slice().sort((a, b) => {
+          if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+          return String(b.date || '').localeCompare(String(a.date || ''));
+        })
+      : []
   };
 }
 
@@ -49,7 +61,7 @@ const ogLocales = {
   en: 'en_US'
 };
 
-const { config, translations } = loadWindowGlobals();
+const { config, translations, news } = loadWindowGlobals();
 const baseSiteUrl = (config.siteUrl || 'https://messer1337.github.io/armat-site').replace(/\/+$/, '');
 
 const pages = [
@@ -115,6 +127,38 @@ function renderHtml(page) {
     .map((role, idx) => `<option value="${idx}">${escapeHtml(role)}</option>`)
     .join('');
 
+  const newsCardsHtml = news
+    .slice(0, 6)
+    .map((item) => {
+      const loc = item.translations?.[page.lang] || item.translations?.ru || item.translations?.en || {};
+      const tagLabel = (t.news?.tags && t.news.tags[item.tag]) || item.tag || '';
+      const pinHtml = item.pinned ? `<span class="news-pinned">• ${escapeHtml(t.news.pinnedBadge)}</span>` : '';
+      const safeLink =
+        item.link && (item.link.startsWith('#') || item.link.startsWith('https://') || item.link.startsWith('http://'))
+          ? item.link
+          : '';
+      const targetAttr = safeLink.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
+      const linkHtml = safeLink
+        ? `\n            <a class="news-link" href="${escapeHtml(safeLink)}"${targetAttr}>${escapeHtml(t.news.readMore)} →</a>`
+        : '';
+      const dateFormatted = (() => {
+        const d = new Date(`${item.date}T00:00:00`);
+        if (Number.isNaN(d.getTime())) return item.date || '';
+        const locale = page.lang === 'hy' ? 'hy-AM' : page.lang === 'en' ? 'en-US' : 'ru-RU';
+        return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+      })();
+      return `          <article class="news-card${item.pinned ? ' news-card--pinned' : ''}">
+            <div class="news-meta">
+              <span class="news-tag news-tag--${escapeHtml(item.tag || 'statement')}">${escapeHtml(tagLabel)}</span>
+              ${pinHtml}
+              <time class="news-date" datetime="${escapeHtml(item.date || '')}">${escapeHtml(dateFormatted)}</time>
+            </div>
+            <h3>${escapeHtml(loc.title || '')}</h3>
+            <p>${escapeHtml(loc.summary || '')}</p>${linkHtml}
+          </article>`;
+    })
+    .join('\n');
+
   const schemaJson = JSON.stringify(
     {
       '@context': 'https://schema.org',
@@ -144,7 +188,7 @@ function renderHtml(page) {
   ).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html>
-<html lang="${page.lang}">
+<html lang="${page.lang}" data-asset-prefix="${p}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -216,6 +260,7 @@ ${schemaJson}
         <a href="#about" data-i18n="nav.about">${escapeHtml(t.nav.about)}</a>
         <a href="#principles" data-i18n="nav.principles">${escapeHtml(t.nav.principles)}</a>
         <a href="#media" data-i18n="nav.media">${escapeHtml(t.nav.media)}</a>
+        <a href="#news" data-i18n="nav.news">${escapeHtml(t.nav.news)}</a>
         <a href="#participate" data-i18n="nav.join">${escapeHtml(t.nav.join)}</a>
       </nav>
 
@@ -247,6 +292,7 @@ ${schemaJson}
           <a href="#about" class="mobile-nav-link" data-i18n="nav.about">${escapeHtml(t.nav.about)}</a>
           <a href="#principles" class="mobile-nav-link" data-i18n="nav.principles">${escapeHtml(t.nav.principles)}</a>
           <a href="#media" class="mobile-nav-link" data-i18n="nav.media">${escapeHtml(t.nav.media)}</a>
+          <a href="#news" class="mobile-nav-link" data-i18n="nav.news">${escapeHtml(t.nav.news)}</a>
           <a href="#participate" class="mobile-nav-link" data-i18n="nav.join">${escapeHtml(t.nav.join)}</a>
         </nav>
         <div class="mobile-drawer-footer">
@@ -425,6 +471,34 @@ ${principlesHtml}
           <div class="formats-list" id="formats-list">
 ${formatsHtml}
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-news" id="news">
+      <div class="container">
+        <div class="news-header-row reveal">
+          <div class="section-header">
+            <span class="section-eyebrow" data-i18n="news.eyebrow">${escapeHtml(t.news.eyebrow)}</span>
+            <h2 class="section-title" data-i18n="news.title">${escapeHtml(t.news.title)}</h2>
+            <p class="section-subtitle" data-i18n="news.subtitle">${escapeHtml(t.news.subtitle)}</p>
+          </div>
+
+          <div class="news-filters" role="group">
+            <button type="button" class="news-filter-btn active" data-filter="all" data-i18n="news.filterAll">${escapeHtml(t.news.filterAll)}</button>
+            <button type="button" class="news-filter-btn" data-filter="statement" data-i18n="news.tags.statement">${escapeHtml(t.news.tags.statement)}</button>
+            <button type="button" class="news-filter-btn" data-filter="video" data-i18n="news.tags.video">${escapeHtml(t.news.tags.video)}</button>
+            <button type="button" class="news-filter-btn" data-filter="event" data-i18n="news.tags.event">${escapeHtml(t.news.tags.event)}</button>
+            <button type="button" class="news-filter-btn" data-filter="initiative" data-i18n="news.tags.initiative">${escapeHtml(t.news.tags.initiative)}</button>
+          </div>
+        </div>
+
+        <div class="news-grid" id="news-grid">
+${newsCardsHtml}
+        </div>
+
+        <div class="news-more-wrap" id="news-more-wrap" hidden>
+          <button type="button" class="btn btn-outline-dark" id="news-more-btn" data-i18n="news.showAll">${escapeHtml(t.news.showAll)}</button>
         </div>
       </div>
     </section>
@@ -620,6 +694,7 @@ ${formatsHtml}
           <li><a href="#about" data-i18n="nav.about">${escapeHtml(t.nav.about)}</a></li>
           <li><a href="#principles" data-i18n="nav.principles">${escapeHtml(t.nav.principles)}</a></li>
           <li><a href="#media" data-i18n="nav.media">${escapeHtml(t.nav.media)}</a></li>
+          <li><a href="#news" data-i18n="nav.news">${escapeHtml(t.nav.news)}</a></li>
           <li><a href="#participate" data-i18n="nav.join">${escapeHtml(t.nav.join)}</a></li>
         </ul>
       </div>
@@ -749,6 +824,7 @@ function renderRobots() {
   return `User-agent: *
 Allow: /
 Disallow: /scripts/
+Disallow: /admin/
 
 Sitemap: ${baseSiteUrl}/sitemap.xml
 `;

@@ -15,6 +15,7 @@ window.ARMAT_TRANSLATIONS = {
       about: 'О движении',
       principles: 'Принципы',
       media: 'YouTube-канал',
+      news: 'Новости',
       join: 'Вступить',
       cta: 'Подать заявку',
       menuOpen: 'Открыть меню',
@@ -98,6 +99,23 @@ window.ARMAT_TRANSLATIONS = {
           desc: 'Комментарии приглашённых экспертов, гражданские инициативы и прямые включения.'
         }
       ]
+    },
+    news: {
+      eyebrow: 'Новости и события',
+      title: 'Лента движения',
+      subtitle: 'Актуальные заявления, анонсы выпусков и ключевые инициативы «Армата».',
+      filterAll: 'Все',
+      tags: {
+        statement: 'Заявление',
+        video: 'YouTube',
+        event: 'Событие',
+        initiative: 'Инициатива'
+      },
+      pinnedBadge: 'Важное',
+      readMore: 'Подробнее',
+      showAll: 'Показать все',
+      showLess: 'Свернуть',
+      empty: 'Пока нет новостей в этой категории.'
     },
     participate: {
       eyebrow: 'Вступление в движение',
@@ -183,6 +201,7 @@ window.ARMAT_TRANSLATIONS = {
       about: 'Մեր մասին',
       principles: 'Սկզբունքներ',
       media: 'YouTube ալիք',
+      news: 'Նորություններ',
       join: 'Միանալ',
       cta: 'Դիմել անդամակցության',
       menuOpen: 'Բացել ընտրացանկը',
@@ -264,6 +283,23 @@ window.ARMAT_TRANSLATIONS = {
           desc: 'Փորձագետների մեկնաբանություններ, քաղաքացիական նախաձեռնություններ և ուղիղ միացումներ։'
         }
       ]
+    },
+    news: {
+      eyebrow: 'Նորություններ և իրադարձություններ',
+      title: 'Շարժման լրահոս',
+      subtitle: '«Արմատ»-ի արդի հայտարարությունները, թողարկումների անոնսները և նախաձեռնությունները։',
+      filterAll: 'Բոլորը',
+      tags: {
+        statement: 'Հայտարարություն',
+        video: 'YouTube',
+        event: 'Միջոցառում',
+        initiative: 'Նախաձեռնություն'
+      },
+      pinnedBadge: 'Կարևոր',
+      readMore: 'Մանրամասն',
+      showAll: 'Տեսնել բոլորը',
+      showLess: 'Փակել',
+      empty: 'Այս բաժնում նորություններ դեռ չկան։'
     },
     participate: {
       eyebrow: 'Անդամակցություն',
@@ -349,6 +385,7 @@ window.ARMAT_TRANSLATIONS = {
       about: 'About',
       principles: 'Principles',
       media: 'YouTube',
+      news: 'News',
       join: 'Join',
       cta: 'Apply to Join',
       menuOpen: 'Open menu',
@@ -430,6 +467,23 @@ window.ARMAT_TRANSLATIONS = {
           desc: 'Expert commentary, coverage of civic initiatives, and live Q&A streams.'
         }
       ]
+    },
+    news: {
+      eyebrow: 'News & Updates',
+      title: 'Latest from Armat',
+      subtitle: 'Recent statements, episode announcements, and civic initiatives.',
+      filterAll: 'All',
+      tags: {
+        statement: 'Statement',
+        video: 'YouTube',
+        event: 'Event',
+        initiative: 'Initiative'
+      },
+      pinnedBadge: 'Pinned',
+      readMore: 'Read more',
+      showAll: 'Show all',
+      showLess: 'Show less',
+      empty: 'No news items in this category yet.'
     },
     participate: {
       eyebrow: 'Membership',

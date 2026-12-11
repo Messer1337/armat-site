@@ -1,0 +1,65 @@
+[
+  {
+    "id": "2026-12-11-armat-launch",
+    "date": "2026-12-11",
+    "tag": "statement",
+    "pinned": true,
+    "link": "#participate",
+    "translations": {
+      "ru": {
+        "title": "Запуск гражданского движения «Армат» и приём заявок",
+        "summary": "Мы открываем официальную площадку движения «Армат» («Корень»). Присоединяйтесь к инициативе за сохранение культурного наследия, выход из ОДКБ, современную армию и европейский курс Армении."
+      },
+      "hy": {
+        "title": "«Արմատ» քաղաքացիական շարժման մեկնարկը և հայտերի ընդունումը",
+        "summary": "Գործարկում ենք «Արմատ» շարժման պաշտոնական հարթակը։ Միացեք Հայաստանի մշակութային ժառանգության պաշտպանության, ՀԱՊԿ-ից դուրս գալու, ժամանակակից բանակի և եվրոպական ուղղության նախաձեռնությանը։"
+      },
+      "en": {
+        "title": "Launch of the Armat Civic Movement & Open Applications",
+        "summary": "We are launching the official platform of Armat (The Root). Join our civic initiative standing for cultural heritage, CSTO exit, a modern national army, and Armenia's European path."
+      }
+    }
+  },
+  {
+    "id": "2026-12-10-youtube-channel",
+    "date": "2026-12-10",
+    "tag": "video",
+    "pinned": false,
+    "link": "https://www.youtube.com/@armat_live",
+    "translations": {
+      "ru": {
+        "title": "Канал «Армат на связи!»: разборы политики, истории и прямые эфиры",
+        "summary": "На нашем YouTube-канале выходят регулярные выпуски о политике Армении, региона и стран ЕС, историческом наследии и гражданских инициативах."
+      },
+      "hy": {
+        "title": "«Արմատը կապի մեջ է» ալիքը՝ քաղաքական և պատմական թողարկումներ",
+        "summary": "Մեր YouTube ալիքում պարբերաբար հրապարակվում են վերլուծություններ Հայաստանի, տարածաշրջանի և ԵՄ երկրների քաղաքականության, պատմական ժառանգության և քաղաքացիական նախաձեռնությունների մասին։"
+      },
+      "en": {
+        "title": "Armat Live! YouTube Channel: Politics, History & Live Discussions",
+        "summary": "Watch regular episodes covering Armenian, regional, and EU politics alongside historical features and expert civic commentary."
+      }
+    }
+  },
+  {
+    "id": "2026-12-08-sovereignty-position",
+    "date": "2026-12-08",
+    "tag": "initiative",
+    "pinned": false,
+    "link": "#principles",
+    "translations": {
+      "ru": {
+        "title": "Позиция по суверенитету и укреплению обороноспособности",
+        "summary": "Выход из структур под доминированием России, правовой вывод иностранных военных баз и построение технологичной профессиональной армии — ключевые условия безопасности страны."
+      },
+      "hy": {
+        "title": "Դիրքորոշում ինքնիշխանության և պաշտպանունակության ամրապնդման վերաբերյալ",
+        "summary": "Ռուսաստանի գերիշխանությամբ կառույցներից դուրս գալը, օտարերկրյա ռազմաբազաների իրավական դուրսբերումը և տեխնոլոգիական պրոֆեսիոնալ բանակի կառուցումը երկրի անվտանգության առանցքային պայմաններն են։"
+      },
+      "en": {
+        "title": "Position Paper on Sovereignty & Defense Modernization",
+        "summary": "Exiting Russian-dominated structures, legally withdrawing foreign military bases, and building a tech-enabled professional army are essential pillars for Armenia's security."
+      }
+    }
+  }
+]

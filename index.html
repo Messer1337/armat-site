@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-asset-prefix="">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -106,6 +106,7 @@
         <a href="#about" data-i18n="nav.about">О движении</a>
         <a href="#principles" data-i18n="nav.principles">Принципы</a>
         <a href="#media" data-i18n="nav.media">YouTube-канал</a>
+        <a href="#news" data-i18n="nav.news">Новости</a>
         <a href="#participate" data-i18n="nav.join">Вступить</a>
       </nav>
 
@@ -141,6 +142,7 @@
           <a href="#about" class="mobile-nav-link" data-i18n="nav.about">О движении</a>
           <a href="#principles" class="mobile-nav-link" data-i18n="nav.principles">Принципы</a>
           <a href="#media" class="mobile-nav-link" data-i18n="nav.media">YouTube-канал</a>
+          <a href="#news" class="mobile-nav-link" data-i18n="nav.news">Новости</a>
           <a href="#participate" class="mobile-nav-link" data-i18n="nav.join">Вступить</a>
         </nav>
         <div class="mobile-drawer-footer">
@@ -396,6 +398,63 @@
       </div>
     </section>
 
+    <section class="section section-news" id="news">
+      <div class="container">
+        <div class="news-header-row reveal">
+          <div class="section-header">
+            <span class="section-eyebrow" data-i18n="news.eyebrow">Новости и события</span>
+            <h2 class="section-title" data-i18n="news.title">Лента движения</h2>
+            <p class="section-subtitle" data-i18n="news.subtitle">Актуальные заявления, анонсы выпусков и ключевые инициативы «Армата».</p>
+          </div>
+
+          <div class="news-filters" role="group">
+            <button type="button" class="news-filter-btn active" data-filter="all" data-i18n="news.filterAll">Все</button>
+            <button type="button" class="news-filter-btn" data-filter="statement" data-i18n="news.tags.statement">Заявление</button>
+            <button type="button" class="news-filter-btn" data-filter="video" data-i18n="news.tags.video">YouTube</button>
+            <button type="button" class="news-filter-btn" data-filter="event" data-i18n="news.tags.event">Событие</button>
+            <button type="button" class="news-filter-btn" data-filter="initiative" data-i18n="news.tags.initiative">Инициатива</button>
+          </div>
+        </div>
+
+        <div class="news-grid" id="news-grid">
+          <article class="news-card news-card--pinned">
+            <div class="news-meta">
+              <span class="news-tag news-tag--statement">Заявление</span>
+              <span class="news-pinned">• Важное</span>
+              <time class="news-date" datetime="2026-12-11">11 дек. 2026 г.</time>
+            </div>
+            <h3>Запуск гражданского движения «Армат» и приём заявок</h3>
+            <p>Мы открываем официальную площадку движения «Армат» («Корень»). Присоединяйтесь к инициативе за сохранение культурного наследия, выход из ОДКБ, современную армию и европейский курс Армении.</p>
+            <a class="news-link" href="#participate">Подробнее →</a>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">
+              <span class="news-tag news-tag--video">YouTube</span>
+              
+              <time class="news-date" datetime="2026-12-10">10 дек. 2026 г.</time>
+            </div>
+            <h3>Канал «Армат на связи!»: разборы политики, истории и прямые эфиры</h3>
+            <p>На нашем YouTube-канале выходят регулярные выпуски о политике Армении, региона и стран ЕС, историческом наследии и гражданских инициативах.</p>
+            <a class="news-link" href="https://www.youtube.com/@armat_live" target="_blank" rel="noopener noreferrer">Подробнее →</a>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">
+              <span class="news-tag news-tag--initiative">Инициатива</span>
+              
+              <time class="news-date" datetime="2026-12-08">8 дек. 2026 г.</time>
+            </div>
+            <h3>Позиция по суверенитету и укреплению обороноспособности</h3>
+            <p>Выход из структур под доминированием России, правовой вывод иностранных военных баз и построение технологичной профессиональной армии — ключевые условия безопасности страны.</p>
+            <a class="news-link" href="#principles">Подробнее →</a>
+          </article>
+        </div>
+
+        <div class="news-more-wrap" id="news-more-wrap" hidden>
+          <button type="button" class="btn btn-outline-dark" id="news-more-btn" data-i18n="news.showAll">Показать все</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-participate" id="participate">
       <div class="container participate-grid">
         <div class="participate-info reveal">
@@ -587,6 +646,7 @@
           <li><a href="#about" data-i18n="nav.about">О движении</a></li>
           <li><a href="#principles" data-i18n="nav.principles">Принципы</a></li>
           <li><a href="#media" data-i18n="nav.media">YouTube-канал</a></li>
+          <li><a href="#news" data-i18n="nav.news">Новости</a></li>
           <li><a href="#participate" data-i18n="nav.join">Вступить</a></li>
         </ul>
       </div>

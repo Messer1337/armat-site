@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hy">
+<html lang="hy" data-asset-prefix="../">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -106,6 +106,7 @@
         <a href="#about" data-i18n="nav.about">Մեր մասին</a>
         <a href="#principles" data-i18n="nav.principles">Սկզբունքներ</a>
         <a href="#media" data-i18n="nav.media">YouTube ալիք</a>
+        <a href="#news" data-i18n="nav.news">Նորություններ</a>
         <a href="#participate" data-i18n="nav.join">Միանալ</a>
       </nav>
 
@@ -141,6 +142,7 @@
           <a href="#about" class="mobile-nav-link" data-i18n="nav.about">Մեր մասին</a>
           <a href="#principles" class="mobile-nav-link" data-i18n="nav.principles">Սկզբունքներ</a>
           <a href="#media" class="mobile-nav-link" data-i18n="nav.media">YouTube ալիք</a>
+          <a href="#news" class="mobile-nav-link" data-i18n="nav.news">Նորություններ</a>
           <a href="#participate" class="mobile-nav-link" data-i18n="nav.join">Միանալ</a>
         </nav>
         <div class="mobile-drawer-footer">
@@ -396,6 +398,63 @@
       </div>
     </section>
 
+    <section class="section section-news" id="news">
+      <div class="container">
+        <div class="news-header-row reveal">
+          <div class="section-header">
+            <span class="section-eyebrow" data-i18n="news.eyebrow">Նորություններ և իրադարձություններ</span>
+            <h2 class="section-title" data-i18n="news.title">Շարժման լրահոս</h2>
+            <p class="section-subtitle" data-i18n="news.subtitle">«Արմատ»-ի արդի հայտարարությունները, թողարկումների անոնսները և նախաձեռնությունները։</p>
+          </div>
+
+          <div class="news-filters" role="group">
+            <button type="button" class="news-filter-btn active" data-filter="all" data-i18n="news.filterAll">Բոլորը</button>
+            <button type="button" class="news-filter-btn" data-filter="statement" data-i18n="news.tags.statement">Հայտարարություն</button>
+            <button type="button" class="news-filter-btn" data-filter="video" data-i18n="news.tags.video">YouTube</button>
+            <button type="button" class="news-filter-btn" data-filter="event" data-i18n="news.tags.event">Միջոցառում</button>
+            <button type="button" class="news-filter-btn" data-filter="initiative" data-i18n="news.tags.initiative">Նախաձեռնություն</button>
+          </div>
+        </div>
+
+        <div class="news-grid" id="news-grid">
+          <article class="news-card news-card--pinned">
+            <div class="news-meta">
+              <span class="news-tag news-tag--statement">Հայտարարություն</span>
+              <span class="news-pinned">• Կարևոր</span>
+              <time class="news-date" datetime="2026-12-11">11 դեկ, 2026 թ.</time>
+            </div>
+            <h3>«Արմատ» քաղաքացիական շարժման մեկնարկը և հայտերի ընդունումը</h3>
+            <p>Գործարկում ենք «Արմատ» շարժման պաշտոնական հարթակը։ Միացեք Հայաստանի մշակութային ժառանգության պաշտպանության, ՀԱՊԿ-ից դուրս գալու, ժամանակակից բանակի և եվրոպական ուղղության նախաձեռնությանը։</p>
+            <a class="news-link" href="#participate">Մանրամասն →</a>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">
+              <span class="news-tag news-tag--video">YouTube</span>
+              
+              <time class="news-date" datetime="2026-12-10">10 դեկ, 2026 թ.</time>
+            </div>
+            <h3>«Արմատը կապի մեջ է» ալիքը՝ քաղաքական և պատմական թողարկումներ</h3>
+            <p>Մեր YouTube ալիքում պարբերաբար հրապարակվում են վերլուծություններ Հայաստանի, տարածաշրջանի և ԵՄ երկրների քաղաքականության, պատմական ժառանգության և քաղաքացիական նախաձեռնությունների մասին։</p>
+            <a class="news-link" href="https://www.youtube.com/@armat_live" target="_blank" rel="noopener noreferrer">Մանրամասն →</a>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">
+              <span class="news-tag news-tag--initiative">Նախաձեռնություն</span>
+              
+              <time class="news-date" datetime="2026-12-08">8 դեկ, 2026 թ.</time>
+            </div>
+            <h3>Դիրքորոշում ինքնիշխանության և պաշտպանունակության ամրապնդման վերաբերյալ</h3>
+            <p>Ռուսաստանի գերիշխանությամբ կառույցներից դուրս գալը, օտարերկրյա ռազմաբազաների իրավական դուրսբերումը և տեխնոլոգիական պրոֆեսիոնալ բանակի կառուցումը երկրի անվտանգության առանցքային պայմաններն են։</p>
+            <a class="news-link" href="#principles">Մանրամասն →</a>
+          </article>
+        </div>
+
+        <div class="news-more-wrap" id="news-more-wrap" hidden>
+          <button type="button" class="btn btn-outline-dark" id="news-more-btn" data-i18n="news.showAll">Տեսնել բոլորը</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-participate" id="participate">
       <div class="container participate-grid">
         <div class="participate-info reveal">
@@ -587,6 +646,7 @@
           <li><a href="#about" data-i18n="nav.about">Մեր մասին</a></li>
           <li><a href="#principles" data-i18n="nav.principles">Սկզբունքներ</a></li>
           <li><a href="#media" data-i18n="nav.media">YouTube ալիք</a></li>
+          <li><a href="#news" data-i18n="nav.news">Նորություններ</a></li>
           <li><a href="#participate" data-i18n="nav.join">Միանալ</a></li>
         </ul>
       </div>

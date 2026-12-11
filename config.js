@@ -1,6 +1,8 @@
 window.ARMAT_CONFIG = {
   // Текущий базовый URL сайта (при переходе на свой домен замените и запустите: node scripts/build-seo.mjs)
   siteUrl: 'https://messer1337.github.io/armat-site',
+  githubRepo: 'Messer1337/armat-site',
+  githubBranch: 'main',
   defaultLang: 'ru',
   youtubeUrl: 'https://www.youtube.com/@armat_live',
   youtubeHandle: '@armat_live',

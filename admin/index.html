@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АРМАТ — Редактор новостей</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none">
+          <rect width="44" height="44" rx="10" fill="#182138" />
+          <path d="M22 10V23M22 23C22 29 17 32.5 11.5 34.5M22 23C22 29 27 32.5 32.5 34.5" stroke="#D96B27" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
+        </svg>
+      </div>
+      <div>
+        <div class="topbar-title">АРМАТ · Новости</div>
+        <div class="topbar-sub" id="repo-label">Messer1337/armat-site</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="status-pill" id="gh-connect-toggle">
+        <span class="status-dot" id="gh-status-dot"></span>
+        <span id="gh-status-text">GitHub не подключён</span>
+      </button>
+
+      <a href="../" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a>
+
+      <button type="button" class="btn btn-primary" id="publish-btn">
+        Опубликовать на сайт
+      </button>
+    </div>
+  </header>
+
+  <section class="gh-panel" id="gh-panel" hidden>
+    <div class="gh-panel-inner">
+      <div class="gh-panel-info">
+        <h3>Прямая публикация на GitHub Pages</h3>
+        <p>
+          Чтобы публиковать новости прямо из браузера без терминала, создайте ограниченный токен (Fine-grained PAT) только для одного репозитория:
+        </p>
+        <ol>
+          <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub → Personal Access Tokens</a>.</li>
+          <li>В <strong>Repository access</strong> выберите <em>Only select repositories</em> → <code id="gh-repo-code">Messer1337/armat-site</code>.</li>
+          <li>В <strong>Permissions → Repository permissions</strong> поставьте <strong>Contents: Read and write</strong>.</li>
+        </ol>
+      </div>
+
+      <form class="gh-form" id="gh-token-form">
+        <label for="gh-token-input">GitHub Token (хранится только в вашем браузере)</label>
+        <input
+          type="password"
+          id="gh-token-input"
+          placeholder="github_pat_..."
+          autocomplete="off"
+        />
+        <label class="checkbox-inline">
+          <input type="checkbox" id="gh-remember" checked />
+          <span>Запомнить на этом устройстве</span>
+        </label>
+        <div class="gh-form-actions">
+          <button type="submit" class="btn btn-primary">Подключить и загрузить</button>
+          <button type="button" class="btn btn-secondary" id="gh-disconnect-btn" hidden>Отключить</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button type="button" class="btn btn-primary btn-block" id="new-item-btn">+ Добавить новость</button>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Поиск по заголовку..."
+        />
+      </div>
+
+      <div class="news-list" id="news-list"></div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="download-json-btn">Скачать news.json</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="copy-json-btn">Копировать JSON</button>
+      </div>
+    </aside>
+
+    <section class="editor-area">
+      <div class="editor-empty" id="editor-empty" hidden>
+        <p>Выберите новость слева или нажмите «+ Добавить новость».</p>
+      </div>
+
+      <div class="editor-grid" id="editor-grid">
+        <form class="editor-card" id="editor-form">
+          <div class="editor-card-head">
+            <h2 id="editor-heading">Редактирование новости</h2>
+            <button type="button" class="btn btn-danger btn-sm" id="delete-item-btn">Удалить</button>
+          </div>
+
+          <div class="row-3">
+            <div class="field">
+              <label for="field-date">Дата</label>
+              <input type="date" id="field-date" required />
+            </div>
+
+            <div class="field">
+              <label for="field-tag">Рубрика</label>
+              <select id="field-tag">
+                <option value="statement">Заявление</option>
+                <option value="video">YouTube</option>
+                <option value="event">Событие</option>
+                <option value="initiative">Инициатива</option>
+              </select>
+            </div>
+
+            <div class="field field-pin">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="field-pinned" />
+                <span>Закрепить сверху</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="field-link">Ссылка (YouTube, Telegram или #participate)</label>
+              <input type="text" id="field-link" placeholder="https://www.youtube.com/..." />
+            </div>
+
+            <div class="field">
+              <label for="field-id">ID записи</label>
+              <input type="text" id="field-id" placeholder="2026-12-11-title" required />
+            </div>
+          </div>
+
+          <div class="lang-tabs" role="tablist">
+            <button type="button" class="lang-tab active" data-edit-lang="ru">
+              Русский (RU) <span class="tab-badge" id="badge-ru"></span>
+            </button>
+            <button type="button" class="lang-tab" data-edit-lang="hy">
+              Հայերեն (HY) <span class="tab-badge" id="badge-hy"></span>
+            </button>
+            <button type="button" class="lang-tab" data-edit-lang="en">
+              English (EN) <span class="tab-badge" id="badge-en"></span>
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="field-title">Заголовок (<span id="active-lang-label">RU</span>)</label>
+            <input type="text" id="field-title" placeholder="Заголовок новости..." />
+          </div>
+
+          <div class="field">
+            <label for="field-summary">Краткий текст (<span id="active-lang-label-2">RU</span>)</label>
+            <textarea id="field-summary" rows="4" placeholder="Основная мысль или анонс..."></textarea>
+          </div>
+        </form>
+
+        <div class="preview-card-wrap">
+          <div class="preview-head">
+            <span>Предпросмотр карточки на сайте</span>
+            <span class="dirty-badge" id="dirty-badge" hidden>Есть неопубликованные изменения</span>
+          </div>
+          <article class="preview-news-card" id="preview-card"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../config.js"></script>
+  <script src="../i18n.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-asset-prefix="../">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -106,6 +106,7 @@
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#principles" data-i18n="nav.principles">Principles</a>
         <a href="#media" data-i18n="nav.media">YouTube</a>
+        <a href="#news" data-i18n="nav.news">News</a>
         <a href="#participate" data-i18n="nav.join">Join</a>
       </nav>
 
@@ -141,6 +142,7 @@
           <a href="#about" class="mobile-nav-link" data-i18n="nav.about">About</a>
           <a href="#principles" class="mobile-nav-link" data-i18n="nav.principles">Principles</a>
           <a href="#media" class="mobile-nav-link" data-i18n="nav.media">YouTube</a>
+          <a href="#news" class="mobile-nav-link" data-i18n="nav.news">News</a>
           <a href="#participate" class="mobile-nav-link" data-i18n="nav.join">Join</a>
         </nav>
         <div class="mobile-drawer-footer">
@@ -396,6 +398,63 @@
       </div>
     </section>
 
+    <section class="section section-news" id="news">
+      <div class="container">
+        <div class="news-header-row reveal">
+          <div class="section-header">
+            <span class="section-eyebrow" data-i18n="news.eyebrow">News &amp; Updates</span>
+            <h2 class="section-title" data-i18n="news.title">Latest from Armat</h2>
+            <p class="section-subtitle" data-i18n="news.subtitle">Recent statements, episode announcements, and civic initiatives.</p>
+          </div>
+
+          <div class="news-filters" role="group">
+            <button type="button" class="news-filter-btn active" data-filter="all" data-i18n="news.filterAll">All</button>
+            <button type="button" class="news-filter-btn" data-filter="statement" data-i18n="news.tags.statement">Statement</button>
+            <button type="button" class="news-filter-btn" data-filter="video" data-i18n="news.tags.video">YouTube</button>
+            <button type="button" class="news-filter-btn" data-filter="event" data-i18n="news.tags.event">Event</button>
+            <button type="button" class="news-filter-btn" data-filter="initiative" data-i18n="news.tags.initiative">Initiative</button>
+          </div>
+        </div>
+
+        <div class="news-grid" id="news-grid">
+          <article class="news-card news-card--pinned">
+            <div class="news-meta">
+              <span class="news-tag news-tag--statement">Statement</span>
+              <span class="news-pinned">• Pinned</span>
+              <time class="news-date" datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <h3>Launch of the Armat Civic Movement &amp; Open Applications</h3>
+            <p>We are launching the official platform of Armat (The Root). Join our civic initiative standing for cultural heritage, CSTO exit, a modern national army, and Armenia's European path.</p>
+            <a class="news-link" href="#participate">Read more →</a>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">
+              <span class="news-tag news-tag--video">YouTube</span>
+              
+              <time class="news-date" datetime="2026-12-10">Dec 10, 2026</time>
+            </div>
+            <h3>Armat Live! YouTube Channel: Politics, History &amp; Live Discussions</h3>
+            <p>Watch regular episodes covering Armenian, regional, and EU politics alongside historical features and expert civic commentary.</p>
+            <a class="news-link" href="https://www.youtube.com/@armat_live" target="_blank" rel="noopener noreferrer">Read more →</a>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">
+              <span class="news-tag news-tag--initiative">Initiative</span>
+              
+              <time class="news-date" datetime="2026-12-08">Dec 8, 2026</time>
+            </div>
+            <h3>Position Paper on Sovereignty &amp; Defense Modernization</h3>
+            <p>Exiting Russian-dominated structures, legally withdrawing foreign military bases, and building a tech-enabled professional army are essential pillars for Armenia's security.</p>
+            <a class="news-link" href="#principles">Read more →</a>
+          </article>
+        </div>
+
+        <div class="news-more-wrap" id="news-more-wrap" hidden>
+          <button type="button" class="btn btn-outline-dark" id="news-more-btn" data-i18n="news.showAll">Show all</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-participate" id="participate">
       <div class="container participate-grid">
         <div class="participate-info reveal">
@@ -587,6 +646,7 @@
           <li><a href="#about" data-i18n="nav.about">About</a></li>
           <li><a href="#principles" data-i18n="nav.principles">Principles</a></li>
           <li><a href="#media" data-i18n="nav.media">YouTube</a></li>
+          <li><a href="#news" data-i18n="nav.news">News</a></li>
           <li><a href="#participate" data-i18n="nav.join">Join</a></li>
         </ul>
       </div>
