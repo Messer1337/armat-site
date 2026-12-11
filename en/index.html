@@ -28,7 +28,9 @@
   <meta name="twitter:description" content="Armat (&quot;The Root&quot;) is a union of Armenian citizens standing for cultural heritage, CSTO exit, withdrawal of Russian bases, a modern professional army, and European integration." />
   <meta name="twitter:image" content="https://messer1337.github.io/armat-site/assets/yerevan-cascade.jpg" />
 
+  <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121726'/%3E%3Cpath d='M32 12v22m0 0c0 8-7 13-14 16m14-16c0 8 7 13 14 16M32 34c-2 6-5 12-5 18m5-18c2 6 5 12 5 18' stroke='%23D96B27' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23E3B35B'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -513,6 +515,12 @@
               <span data-i18n="participate.consentLabel">I share the core principles of the Armat movement and consent to being contacted using the details provided.</span>
             </label>
 
+            <div class="privacy-trigger-wrap">
+              <button type="button" class="privacy-link-btn js-open-privacy" data-i18n="participate.privacyLink">How we handle your data</button>
+            </div>
+
+            <input type="checkbox" name="botcheck" id="input-botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+
             <div class="form-error" id="form-error" hidden></div>
 
             <button type="submit" class="btn btn-primary btn-full" id="join-submit-btn" data-i18n="participate.submitBtn">
@@ -599,6 +607,9 @@
           <li>
             <a href="mailto:contact@armat.am" class="js-email-link js-email-text">contact@armat.am</a>
           </li>
+          <li>
+            <button type="button" class="footer-link-btn js-open-privacy" data-i18n="footer.privacy">Privacy</button>
+          </li>
         </ul>
       </div>
 
@@ -615,6 +626,17 @@
       <p data-i18n="footer.rights">Armat Movement. The future of Armenia begins with each of us.</p>
     </div>
   </footer>
+
+  <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-dialog-title">
+    <h3 id="privacy-dialog-title" data-i18n="privacy.title">Data &amp; Privacy Notice</h3>
+    <p data-i18n="privacy.intro">Armat respects the privacy of every applicant and supporter:</p>
+    <ul id="privacy-points">
+      <li>We only collect the details you submit in the application form (name, city/country, contact handle, participation format, and short introduction).</li>
+      <li>Submissions are transmitted over HTTPS and used solely to follow up on your participation and civic initiatives—never sold or shared with third parties.</li>
+      <li>This site uses no advertising or tracking cookies. You may request deletion of your contact details at any time by writing to our email.</li>
+    </ul>
+    <button type="button" class="btn btn-primary btn-sm" id="privacy-close-btn" data-i18n="privacy.close">Close</button>
+  </dialog>
 
   <script src="../config.js"></script>
   <script src="../i18n.js"></script>

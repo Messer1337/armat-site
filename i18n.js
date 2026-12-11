@@ -145,12 +145,24 @@ window.ARMAT_TRANSLATIONS = {
       openMailBtn: 'Отправить на Email',
       errorText:
         'Не удалось отправить анкету автоматически. Вы можете сразу переслать её через Email или Telegram ниже.',
-      resetBtn: 'Подать ещё одну заявку'
+      resetBtn: 'Подать ещё одну заявку',
+      privacyLink: 'Как мы обрабатываем данные'
+    },
+    privacy: {
+      title: 'Обработка данных анкеты',
+      intro: 'Движение «Армат» бережно относится к приватности каждого участника:',
+      points: [
+        'Мы собираем только те сведения, которые вы сами указали в анкете (имя, город/страну, контакт для связи, формат участия и короткую информацию о себе).',
+        'Заявка передаётся по защищённому HTTPS-соединению и используется исключительно для связи с вами по вопросам участия и инициатив движения.',
+        'Сайт не использует рекламные или отслеживающие cookie-файлы. Вы в любой момент можете запросить удаление ваших контактов, написав на нашу почту.'
+      ],
+      close: 'Понятно'
     },
     footer: {
       desc: 'Объединение неравнодушных граждан Армении. Корни, реальный суверенитет, сильная армия и европейское будущее.',
       navTitle: 'Разделы',
       connectTitle: 'Связь',
+      privacy: 'Обработка данных',
       rights: 'Движение «Армат». Будущее Армении начинается с каждого из нас.'
     }
   },
@@ -299,12 +311,24 @@ window.ARMAT_TRANSLATIONS = {
       openMailBtn: 'Ուղարկել Email-ով',
       errorText:
         'Չհաջողվեց հայտն ուղարկել ավտոմատ կերպով։ Կարող եք ուղարկել այն Email-ով կամ Telegram-ով ստորև։',
-      resetBtn: 'Լրացնել նոր հայտ'
+      resetBtn: 'Լրացնել նոր հայտ',
+      privacyLink: 'Ինչպես ենք մշակում տվյալները'
+    },
+    privacy: {
+      title: 'Տվյալների մշակման քաղաքականություն',
+      intro: '«Արմատ» շարժումը հարգում է յուրաքանչյուր մասնակցի գաղտնիությունը.',
+      points: [
+        'Մենք հավաքում ենք միայն այն տվյալները, որոնք դուք ինքներդ եք լրացնում հայտում (անուն, քաղաք/երկիր, կապի տվյալ, մասնակցության ձևաչափ և կարճ տեղեկություն)։',
+        'Հայտը փոխանցվում է պաշտպանված HTTPS կապով և օգտագործվում է բացառապես ձեզ հետ կապ հաստատելու և շարժման նախաձեռնությունները համակարգելու համար։',
+        'Կայքը չի օգտագործում գովազդային կամ հետևող cookie-ներ։ Դուք ցանկացած պահի կարող եք պահանջել ձեր տվյալների ջնջումը՝ գրելով մեր էլեկտրոնային փոստին։'
+      ],
+      close: 'Փակել'
     },
     footer: {
       desc: 'Հայաստանի սրտացավ քաղաքացիների միավորում։ Արմատներ, իրական ինքնիշխանություն, ուժեղ բանակ և եվրոպական ապագա։',
       navTitle: 'Բաժիններ',
       connectTitle: 'Կապ',
+      privacy: 'Տվյալների մշակում',
       rights: '«Արմատ» շարժում։ Հայաստանի ապագան սկսվում է մեզանից յուրաքանչյուրից։'
     }
   },
@@ -449,12 +473,24 @@ window.ARMAT_TRANSLATIONS = {
       openTelegramBtn: 'Open Telegram',
       openMailBtn: 'Send via Email',
       errorText: 'Automatic submission failed. Please send your application via Email or Telegram below.',
-      resetBtn: 'Submit Another Application'
+      resetBtn: 'Submit Another Application',
+      privacyLink: 'How we handle your data'
+    },
+    privacy: {
+      title: 'Data & Privacy Notice',
+      intro: 'Armat respects the privacy of every applicant and supporter:',
+      points: [
+        'We only collect the details you submit in the application form (name, city/country, contact handle, participation format, and short introduction).',
+        'Submissions are transmitted over HTTPS and used solely to follow up on your participation and civic initiatives—never sold or shared with third parties.',
+        'This site uses no advertising or tracking cookies. You may request deletion of your contact details at any time by writing to our email.'
+      ],
+      close: 'Close'
     },
     footer: {
       desc: 'A union of engaged citizens of Armenia. Cultural roots, real sovereignty, a strong army, and a European future.',
       navTitle: 'Sections',
       connectTitle: 'Connect',
+      privacy: 'Privacy',
       rights: 'Armat Movement. The future of Armenia begins with each of us.'
     }
   }

@@ -125,6 +125,11 @@
         roleSelect.selectedIndex = prevIdx;
       }
     }
+
+    const privacyPoints = document.getElementById('privacy-points');
+    if (privacyPoints && Array.isArray(t.privacy?.points)) {
+      privacyPoints.innerHTML = t.privacy.points.map((pt) => `<li>${pt}</li>`).join('');
+    }
   }
 
   function setLanguage(lang) {
@@ -268,8 +273,9 @@
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             access_key: config.web3formsKey,
-            subject: `[ARMAT] Заявка на вступление — ${payload.name}`,
+            subject: `[ARMAT][${payload.language.toUpperCase()}] Заявка на вступление — ${payload.name}`,
             from_name: payload.name,
+            botcheck: false,
             ...payload
           })
         });
@@ -283,6 +289,10 @@
     if (form && successBox) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const botcheckInput = document.getElementById('input-botcheck');
+        if (botcheckInput && botcheckInput.checked) {
+          return;
+        }
         const t = translations[currentLang].participate;
         const name = document.getElementById('input-name').value.trim();
         const city = document.getElementById('input-city').value.trim();
@@ -378,6 +388,34 @@
           form.hidden = false;
         });
       }
+    }
+
+    const privacyDialog = document.getElementById('privacy-dialog');
+    const privacyClose = document.getElementById('privacy-close-btn');
+    if (privacyDialog) {
+      document.querySelectorAll('.js-open-privacy').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (typeof privacyDialog.showModal === 'function') {
+            privacyDialog.showModal();
+          } else {
+            privacyDialog.setAttribute('open', 'open');
+          }
+        });
+      });
+      if (privacyClose) {
+        privacyClose.addEventListener('click', () => {
+          if (typeof privacyDialog.close === 'function') {
+            privacyDialog.close();
+          } else {
+            privacyDialog.removeAttribute('open');
+          }
+        });
+      }
+      privacyDialog.addEventListener('click', (e) => {
+        if (e.target === privacyDialog && typeof privacyDialog.close === 'function') {
+          privacyDialog.close();
+        }
+      });
     }
 
     const revealEls = document.querySelectorAll('.reveal');

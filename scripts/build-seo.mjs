@@ -173,7 +173,9 @@ function renderHtml(page) {
   <meta name="twitter:description" content="${escapeHtml(t.meta.description)}" />
   <meta name="twitter:image" content="${ogImageUrl}" />
 
+  <link rel="icon" href="${p}favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121726'/%3E%3Cpath d='M32 12v22m0 0c0 8-7 13-14 16m14-16c0 8 7 13 14 16M32 34c-2 6-5 12-5 18m5-18c2 6 5 12 5 18' stroke='%23D96B27' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23E3B35B'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="${p}apple-touch-icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -546,6 +548,12 @@ ${formatsHtml}
               <span data-i18n="participate.consentLabel">${escapeHtml(t.participate.consentLabel)}</span>
             </label>
 
+            <div class="privacy-trigger-wrap">
+              <button type="button" class="privacy-link-btn js-open-privacy" data-i18n="participate.privacyLink">${escapeHtml(t.participate.privacyLink)}</button>
+            </div>
+
+            <input type="checkbox" name="botcheck" id="input-botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+
             <div class="form-error" id="form-error" hidden></div>
 
             <button type="submit" class="btn btn-primary btn-full" id="join-submit-btn" data-i18n="participate.submitBtn">
@@ -632,6 +640,9 @@ ${formatsHtml}
           <li>
             <a href="mailto:${escapeHtml(config.email || 'contact@armat.am')}" class="js-email-link js-email-text">${escapeHtml(config.email || 'contact@armat.am')}</a>
           </li>
+          <li>
+            <button type="button" class="footer-link-btn js-open-privacy" data-i18n="footer.privacy">${escapeHtml(t.footer.privacy)}</button>
+          </li>
         </ul>
       </div>
 
@@ -644,6 +655,15 @@ ${formatsHtml}
       <p data-i18n="footer.rights">${escapeHtml(t.footer.rights)}</p>
     </div>
   </footer>
+
+  <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-dialog-title">
+    <h3 id="privacy-dialog-title" data-i18n="privacy.title">${escapeHtml(t.privacy.title)}</h3>
+    <p data-i18n="privacy.intro">${escapeHtml(t.privacy.intro)}</p>
+    <ul id="privacy-points">
+      ${t.privacy.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('\n      ')}
+    </ul>
+    <button type="button" class="btn btn-primary btn-sm" id="privacy-close-btn" data-i18n="privacy.close">${escapeHtml(t.privacy.close)}</button>
+  </dialog>
 
   <script src="${p}config.js"></script>
   <script src="${p}i18n.js"></script>
@@ -686,6 +706,45 @@ ${urls}
 `;
 }
 
+function render404Html() {
+  const basePath = new URL(baseSiteUrl).pathname.replace(/\/+$/, '') + '/';
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — АРМАТ / ԱՐՄԱՏ / ARMAT</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="${basePath}favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="${basePath}apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700&family=Noto+Sans+Armenian:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="${basePath}styles.css" />
+</head>
+<body>
+  <main class="not-found-main">
+    <div class="not-found-card">
+      <span class="not-found-code">404</span>
+      <h1>Страница не найдена / Էջը չի գտնվել</h1>
+      <p>
+        Возможно, ссылка устарела или в адресе есть опечатка. Выберите нужную языковую версию сайта «Армат» ниже.
+      </p>
+      <div class="not-found-actions">
+        <a href="${basePath}" class="btn btn-primary">Русская версия</a>
+        <a href="${basePath}hy/" class="btn btn-outline-light">Հայերեն</a>
+        <a href="${basePath}en/" class="btn btn-outline-light">English</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+`;
+}
+
 function renderRobots() {
   return `User-agent: *
 Allow: /
@@ -701,6 +760,9 @@ for (const page of pages) {
   fs.writeFileSync(outPath, renderHtml(page), 'utf8');
   console.log('Generated:', page.outFile);
 }
+
+fs.writeFileSync(path.join(rootDir, '404.html'), render404Html(), 'utf8');
+console.log('Generated: 404.html');
 
 fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), renderSitemap(), 'utf8');
 console.log('Generated: sitemap.xml');
