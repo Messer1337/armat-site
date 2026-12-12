@@ -33,7 +33,7 @@ jobs:
       - name: Package clean public _site artifact
         run: |
           mkdir -p _site/data
-          cp -R index.html hy en 404.html admin assets styles.css main.js config.js i18n.js sitemap.xml robots.txt favicon.ico apple-touch-icon.png .nojekyll _site/
+          cp -R index.html hy en news 404.html admin assets styles.css main.js config.js i18n.js sitemap.xml robots.txt llms.txt favicon.ico apple-touch-icon.png .nojekyll _site/
           cp data/news.json _site/data/news.json
           if [ -f CNAME ]; then cp CNAME _site/CNAME; fi
 

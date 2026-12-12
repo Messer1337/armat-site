@@ -21,11 +21,15 @@ window.ARMAT_TRANSLATIONS = {
       "menuClose": "Закрыть меню"
     },
     "hero": {
-      "eyebrow": "Армения • Гражданское движение",
-      "title": "Сильные корни — независимая и безопасная Армения",
-      "subtitle": "Мы — «Армат» («Корень»), объединение неравнодушных граждан Армении с общим видением будущего страны как независимого, суверенного и самодостаточного государства.",
-      "primaryCta": "Хочешь к нам? Тебе сюда",
-      "secondaryCta": "Армат на связи! (YouTube)",
+      "eyebrow": "«Армат» значит «корень»",
+      "title": "Армения без чужих баз — сильная и свободная",
+      "titleAlts": [
+        "Своя армия. Своя политика. Свои корни.",
+        "Независимость начинается с корней"
+      ],
+      "subtitle": "Мы — граждане Армении, которые хотят видеть страну по-настоящему независимой: без иностранных баз, с сильной армией и опорой на свою историю.",
+      "primaryCta": "Вступить в движение",
+      "secondaryCta": "Смотреть на YouTube",
       "badgeRoots": "История и культура",
       "badgeSovereignty": "Выход из ОДКБ, вывод баз",
       "badgeArmy": "Современная армия"
@@ -47,21 +51,21 @@ window.ARMAT_TRANSLATIONS = {
         {
           "num": "01",
           "tag": "Идентичность",
-          "image": "assets/principles/heritage.jpg",
+          "image": "assets/principles/heritage.webp",
           "title": "История, язык и культурное наследие",
           "text": "Защита и популяризация подлинной истории Армении, армянского языка и многовекового культурного наследия страны."
         },
         {
           "num": "02",
           "tag": "Суверенитет",
-          "image": "assets/principles/sovereignty.jpg",
+          "image": "assets/principles/sovereignty.webp",
           "title": "Выход из ОДКБ и вывод российских баз",
           "text": "Прямой выход из союзов, утративших стратегическую целесообразность (прежде всего ОДКБ и других структур под доминированием России), а также вывод российских военных баз и контингента на основе политических решений и правовых процедур."
         },
         {
           "num": "03",
           "tag": "Оборона",
-          "image": "assets/principles/defense.jpg",
+          "image": "assets/principles/defense.webp",
           "title": "Профессиональная и технологичная армия",
           "text": "Построение профессиональной, технологически развитой и боеспособной армии, способной самостоятельно защищать страну."
         }
@@ -213,11 +217,15 @@ window.ARMAT_TRANSLATIONS = {
       "menuClose": "Փակել ընտրացանկը"
     },
     "hero": {
-      "eyebrow": "Հայաստան • Քաղաքացիական շարժում",
-      "title": "Հենվելով արմատներին՝ դեպի անկախ և անվտանգ Հայաստան",
-      "subtitle": "Մենք «Արմատ»-ն ենք՝ քաղաքացիների միավորում Հայաստանի ապագան որպես անկախ, ինքնիշխան և ինքնաբավ պետություն տեսնելու ընդհանուր տեսլականով։",
-      "primaryCta": "Ցանկանո՞ւմ ես միանալ․ արի այստեղ",
-      "secondaryCta": "Արմատը կապի մեջ է (YouTube)",
+      "eyebrow": "Արմատներից՝ դեպի ապագա",
+      "title": "Հայաստան առանց օտար ռազմաբազաների՝ ուժեղ և ազատ",
+      "titleAlts": [
+        "Սեփական բանակ։ Սեփական քաղաքականություն։ Սեփական արմատներ։",
+        "Անկախությունը սկսվում է արմատներից"
+      ],
+      "subtitle": "Մենք Հայաստանի քաղաքացիներ ենք, որոնք ուզում են տեսնել երկիրն իրապես անկախ՝ առանց օտարերկրյա ռազմաբազաների, ուժեղ բանակով և սեփական պատմության վրա հենված։",
+      "primaryCta": "Միանալ շարժմանը",
+      "secondaryCta": "Դիտել YouTube-ում",
       "badgeRoots": "Պատմություն և մշակույթ",
       "badgeSovereignty": "ՀԱՊԿ-ից դուրս գալ, բազաների դուրսբերում",
       "badgeArmy": "Ժամանակակից բանակ"
@@ -239,21 +247,21 @@ window.ARMAT_TRANSLATIONS = {
         {
           "num": "01",
           "tag": "Ինքնություն",
-          "image": "assets/principles/heritage.jpg",
+          "image": "assets/principles/heritage.webp",
           "title": "Պատմություն, լեզու և մշակութային ժառանգություն",
           "text": "Հայաստանի իրական պատմության, հայոց լեզվի և բազմադարյա մշակութային ժառանգության պաշտպանությունն ու հանրահռչակումը։"
         },
         {
           "num": "02",
           "tag": "Ինքնիշխանություն",
-          "image": "assets/principles/sovereignty.jpg",
+          "image": "assets/principles/sovereignty.webp",
           "title": "Դուրս գալ ՀԱՊԿ-ից և դուրս բերել ռազմաբազաները",
           "text": "Անմիջական դուրս գալը ռազմավարական նպատակահարմարությունը կորցրած դաշինքներից (առաջին հերթին ՀԱՊԿ-ից և Ռուսաստանի գերիշխանությամբ այլ կառույցներից), ինչպես նաև ռուսական ռազմակայանների ու զորակազմի դուրսբերումը՝ քաղաքական որոշումների և իրավական ընթացակարգերի հիման վրա։"
         },
         {
           "num": "03",
           "tag": "Պաշտպանություն",
-          "image": "assets/principles/defense.jpg",
+          "image": "assets/principles/defense.webp",
           "title": "Պրոֆեսիոնալ և տեխնոլոգիական բանակ",
           "text": "Պրոֆեսիոնալ, տեխնոլոգիապես զարգացած և մարտունակ բանակի կառուցում, որն ունակ է ինքնուրույն պաշտպանել երկիրը։"
         }
@@ -405,11 +413,15 @@ window.ARMAT_TRANSLATIONS = {
       "menuClose": "Close menu"
     },
     "hero": {
-      "eyebrow": "Armenia • Civic Movement",
-      "title": "Grounded in Our Roots, Building a Sovereign & Secure Armenia",
-      "subtitle": "We are Armat (\"The Root\"), a union of engaged citizens sharing a common vision for Armenia’s future as an independent, sovereign, and self-sufficient state.",
-      "primaryCta": "Want to Join Us? Right This Way",
-      "secondaryCta": "Armat Live! (YouTube)",
+      "eyebrow": "Armat means “The Root”",
+      "title": "Armenia Without Foreign Bases — Strong and Free",
+      "titleAlts": [
+        "Our Army. Our Policy. Our Roots.",
+        "Independence Begins with Our Roots"
+      ],
+      "subtitle": "We are citizens of Armenia who want a truly independent country: free of foreign bases, defended by a strong army, and grounded in its own history.",
+      "primaryCta": "Join the Movement",
+      "secondaryCta": "Watch on YouTube",
       "badgeRoots": "History & Culture",
       "badgeSovereignty": "CSTO Exit & Base Withdrawal",
       "badgeArmy": "Modern Army"
@@ -431,21 +443,21 @@ window.ARMAT_TRANSLATIONS = {
         {
           "num": "01",
           "tag": "Identity",
-          "image": "assets/principles/heritage.jpg",
+          "image": "assets/principles/heritage.webp",
           "title": "History, Language & Heritage",
           "text": "Protecting and promoting Armenia’s authentic history, language, and centuries-old cultural heritage."
         },
         {
           "num": "02",
           "tag": "Sovereignty",
-          "image": "assets/principles/sovereignty.jpg",
+          "image": "assets/principles/sovereignty.webp",
           "title": "CSTO Exit & Withdrawal of Russian Bases",
           "text": "A direct exit from alliances that have lost strategic relevance—primarily CSTO and other Russian-dominated integration structures—along with the withdrawal of Russian military bases and troops through political decisions and legal procedures."
         },
         {
           "num": "03",
           "tag": "Defense",
-          "image": "assets/principles/defense.jpg",
+          "image": "assets/principles/defense.webp",
           "title": "Professional & Tech-Enabled Army",
           "text": "Building a professional, technologically advanced, and combat-ready army capable of defending the country independently."
         }

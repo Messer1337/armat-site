@@ -20,11 +20,15 @@
     "menuClose": "Close menu"
   },
   "hero": {
-    "eyebrow": "Armenia • Civic Movement",
-    "title": "Grounded in Our Roots, Building a Sovereign & Secure Armenia",
-    "subtitle": "We are Armat (\"The Root\"), a union of engaged citizens sharing a common vision for Armenia’s future as an independent, sovereign, and self-sufficient state.",
-    "primaryCta": "Want to Join Us? Right This Way",
-    "secondaryCta": "Armat Live! (YouTube)",
+    "eyebrow": "Armat means “The Root”",
+    "title": "Armenia Without Foreign Bases — Strong and Free",
+    "titleAlts": [
+      "Our Army. Our Policy. Our Roots.",
+      "Independence Begins with Our Roots"
+    ],
+    "subtitle": "We are citizens of Armenia who want a truly independent country: free of foreign bases, defended by a strong army, and grounded in its own history.",
+    "primaryCta": "Join the Movement",
+    "secondaryCta": "Watch on YouTube",
     "badgeRoots": "History & Culture",
     "badgeSovereignty": "CSTO Exit & Base Withdrawal",
     "badgeArmy": "Modern Army"

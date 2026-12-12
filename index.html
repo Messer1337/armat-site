@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://api.web3forms.com https://formspree.io; object-src 'none'; base-uri 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://api.web3forms.com https://formspree.io; object-src 'none'; base-uri 'self'" />
   <title>АРМАТ — Гражданское движение Армении</title>
   <meta name="description" content="«Армат» («Корень») — объединение граждан Армении. Защита истории и культуры, выход из ОДКБ, вывод российских баз и построение сильной современной армии." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -33,13 +33,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121726'/%3E%3Cpath d='M32 12v22m0 0c0 8-7 13-14 16m14-16c0 8 7 13 14 16M32 34c-2 6-5 12-5 18m5-18c2 6 5 12 5 18' stroke='%23D96B27' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23E3B35B'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assets/fonts.css?v=a1a845b7" />
+  <link rel="stylesheet" href="styles.css?v=9e969922" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -163,7 +158,9 @@
     <section class="hero" id="top">
       <div class="hero-media" aria-hidden="true">
         <img
-          src="assets/yerevan-cascade.jpg"
+          src="assets/yerevan-cascade.webp"
+          width="1920"
+          height="1288"
           alt="Вид на Ереван и гору Арарат на закате"
           class="hero-bg"
           fetchpriority="high"
@@ -177,17 +174,21 @@
             <span class="flag-dots" aria-hidden="true">
               <span class="dot-am"></span>
             </span>
-            <span data-i18n="hero.eyebrow">Армения • Гражданское движение</span>
+            <span data-i18n="hero.eyebrow">«Армат» значит «корень»</span>
           </div>
 
-          <h1 class="hero-title" data-i18n="hero.title">Сильные корни — независимая и безопасная Армения</h1>
+          <div class="hero-title-rotator">
+            <h1 class="hero-title hero-title-variant is-active" data-i18n="hero.title">Армения без чужих баз — сильная и свободная</h1>
+            <p class="hero-title hero-title-variant" aria-hidden="true" data-i18n="hero.titleAlts.0">Своя армия. Своя политика. Свои корни.</p>
+            <p class="hero-title hero-title-variant" aria-hidden="true" data-i18n="hero.titleAlts.1">Независимость начинается с корней</p>
+          </div>
 
-          <p class="hero-subtitle" data-i18n="hero.subtitle">Мы — «Армат» («Корень»), объединение неравнодушных граждан Армении с общим видением будущего страны как независимого, суверенного и самодостаточного государства.</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">Мы — граждане Армении, которые хотят видеть страну по-настоящему независимой: без иностранных баз, с сильной армией и опорой на свою историю.</p>
 
           <div class="hero-actions">
             <a href="#participate" class="btn btn-primary btn-lg js-join-trigger">
               <span class="cta-pulse-dot" aria-hidden="true"></span>
-              <span data-i18n="hero.primaryCta">Хочешь к нам? Тебе сюда</span>
+              <span data-i18n="hero.primaryCta">Вступить в движение</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="M13.5 6.5 19 12l-5.5 5.5" />
@@ -203,24 +204,24 @@
               <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
               </svg>
-              <span data-i18n="hero.secondaryCta">Армат на связи! (YouTube)</span>
+              <span data-i18n="hero.secondaryCta">Смотреть на YouTube</span>
             </a>
           </div>
         </div>
 
         <div class="hero-pillars">
-          <div class="pillar-chip">
+          <a href="#principles" class="pillar-chip">
             <span class="pillar-index">01</span>
             <span data-i18n="hero.badgeRoots">История и культура</span>
-          </div>
-          <div class="pillar-chip">
+          </a>
+          <a href="#principles" class="pillar-chip">
             <span class="pillar-index">02</span>
             <span data-i18n="hero.badgeSovereignty">Выход из ОДКБ, вывод баз</span>
-          </div>
-          <div class="pillar-chip">
+          </a>
+          <a href="#principles" class="pillar-chip">
             <span class="pillar-index">03</span>
             <span data-i18n="hero.badgeArmy">Современная армия</span>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -262,7 +263,7 @@
         <div class="principles-grid" id="principles-grid">
           <article class="principle-card">
             <div class="principle-media">
-              <img src="assets/principles/heritage.jpg" alt="История, язык и культурное наследие" loading="lazy" />
+              <img src="assets/principles/heritage.webp" alt="История, язык и культурное наследие" width="1200" height="675" loading="lazy" decoding="async" />
               <div class="principle-badge-overlay">
                 <span class="principle-badge-num">01</span>
                 <span>Идентичность</span>
@@ -275,7 +276,7 @@
           </article>
           <article class="principle-card">
             <div class="principle-media">
-              <img src="assets/principles/sovereignty.jpg" alt="Выход из ОДКБ и вывод российских баз" loading="lazy" />
+              <img src="assets/principles/sovereignty.webp" alt="Выход из ОДКБ и вывод российских баз" width="1200" height="675" loading="lazy" decoding="async" />
               <div class="principle-badge-overlay">
                 <span class="principle-badge-num">02</span>
                 <span>Суверенитет</span>
@@ -288,7 +289,7 @@
           </article>
           <article class="principle-card">
             <div class="principle-media">
-              <img src="assets/principles/defense.jpg" alt="Профессиональная и технологичная армия" loading="lazy" />
+              <img src="assets/principles/defense.webp" alt="Профессиональная и технологичная армия" width="1200" height="675" loading="lazy" decoding="async" />
               <div class="principle-badge-overlay">
                 <span class="principle-badge-num">03</span>
                 <span>Оборона</span>
@@ -420,7 +421,7 @@
               <span class="news-pinned">• Важное</span>
               <time class="news-date" datetime="2026-12-11">11 дек. 2026 г.</time>
             </div>
-              <h3>Запуск гражданского движения «Армат» и приём заявок</h3>
+              <h3><a class="news-title-link" href="news/2026-12-11-armat-launch/">Запуск гражданского движения «Армат» и приём заявок</a></h3>
               <p>Мы открываем официальную площадку движения «Армат» («Корень»). Присоединяйтесь к инициативе за сохранение культурного наследия, выход из ОДКБ, вывод иностранных баз и построение сильной современной армии.</p>
             <a class="news-link" href="#participate"><span>Подробнее</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13.5 6.5 19 12l-5.5 5.5" /></svg></a>
             </div>
@@ -446,7 +447,7 @@
               
               <time class="news-date" datetime="2026-12-10">10 дек. 2026 г.</time>
             </div>
-            <h3>Канал «Армат на связи!»: наша позиция, история и прямые эфиры</h3>
+            <h3><a class="news-title-link" href="news/2026-12-10-youtube-channel/">Канал «Армат на связи!»: наша позиция, история и прямые эфиры</a></h3>
             <p>На нашем YouTube-канале выходят регулярные выпуски с позицией движения по ключевым событиям в Армении и регионе, историческом наследии и гражданских инициативах.</p>
             <a class="news-link" href="https://www.youtube.com/@armat_live" target="_blank" rel="noopener noreferrer"><span>Подробнее</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13.5 6.5 19 12l-5.5 5.5" /></svg></a>
           </article>
@@ -456,7 +457,7 @@
               
               <time class="news-date" datetime="2026-12-08">8 дек. 2026 г.</time>
             </div>
-            <h3>Позиция по суверенитету и укреплению обороноспособности</h3>
+            <h3><a class="news-title-link" href="news/2026-12-08-sovereignty-position/">Позиция по суверенитету и укреплению обороноспособности</a></h3>
             <p>Выход из структур под доминированием России, правовой вывод иностранных военных баз и построение технологичной профессиональной армии — ключевые условия безопасности страны.</p>
             <a class="news-link" href="#principles"><span>Подробнее</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13.5 6.5 19 12l-5.5 5.5" /></svg></a>
           </article>
@@ -758,8 +759,8 @@
     <button type="button" class="btn btn-primary btn-sm" id="privacy-close-btn" data-i18n="privacy.close">Понятно</button>
   </dialog>
 
-  <script src="config.js"></script>
-  <script src="i18n.js"></script>
-  <script src="main.js"></script>
+  <script src="config.js?v=ef2f4521"></script>
+  <script src="i18n.js?v=3735520f"></script>
+  <script src="main.js?v=2b5addc3"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -57,6 +58,24 @@ function escapeHtml(str = '') {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+// Cache-busting: ?v=<content hash> so browsers never mix a new page with an old script
+function versioned(relPath) {
+  try {
+    const hash = crypto.createHash('sha1').update(fs.readFileSync(path.join(rootDir, relPath))).digest('hex').slice(0, 8);
+    return `${relPath}?v=${hash}`;
+  } catch (_) {
+    return relPath;
+  }
+}
+
+// Serve a compressed .webp sibling when one exists next to a .jpg/.png
+function preferWebp(relPath) {
+  const clean = String(relPath || '');
+  const webp = clean.replace(/\.(jpe?g|png)$/i, '.webp');
+  if (webp !== clean && fs.existsSync(path.join(rootDir, webp))) return webp;
+  return clean;
 }
 
 function safeHref(url, fallback = '#') {
@@ -116,8 +135,8 @@ const safeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(config.email || '').t
 const publicCsp = [
   "default-src 'self'",
   "script-src 'self'",
-  "style-src 'self' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com data:",
+  "style-src 'self'",
+  "font-src 'self' data:",
   "img-src 'self' data: https:",
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
   "connect-src 'self' https://api.web3forms.com https://formspree.io",
@@ -167,7 +186,7 @@ function renderHtml(page) {
         .replace(/\.\./g, '');
       return `          <article class="principle-card">
             <div class="principle-media">
-              <img src="${p}${escapeHtml(imgPath)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+              <img src="${p}${escapeHtml(preferWebp(imgPath))}" alt="${escapeHtml(item.title)}" width="1200" height="675" loading="lazy" decoding="async" />
               <div class="principle-badge-overlay">
                 <span class="principle-badge-num">${escapeHtml(item.num)}</span>
                 <span>${escapeHtml(item.tag)}</span>
@@ -251,7 +270,7 @@ function renderHtml(page) {
         return `          <article class="news-card--featured">
             <div class="news-featured-body">
               ${metaHtml}
-              <h3>${escapeHtml(loc.title || '')}</h3>
+              <h3><a class="news-title-link" href="news/${newsSlug(item)}/">${escapeHtml(loc.title || '')}</a></h3>
               <p>${escapeHtml(loc.summary || '')}</p>${linkHtml}
             </div>
             <div class="news-featured-aside">
@@ -274,7 +293,7 @@ function renderHtml(page) {
 
       return `          <article class="news-card">
             ${metaHtml}
-            <h3>${escapeHtml(loc.title || '')}</h3>
+            <h3><a class="news-title-link" href="news/${newsSlug(item)}/">${escapeHtml(loc.title || '')}</a></h3>
             <p>${escapeHtml(loc.summary || '')}</p>${linkHtml}
           </article>`;
     })
@@ -343,13 +362,8 @@ function renderHtml(page) {
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121726'/%3E%3Cpath d='M32 12v22m0 0c0 8-7 13-14 16m14-16c0 8 7 13 14 16M32 34c-2 6-5 12-5 18m5-18c2 6 5 12 5 18' stroke='%23D96B27' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23E3B35B'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" sizes="180x180" href="${p}apple-touch-icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="${p}styles.css" />
+  <link rel="stylesheet" href="${p}${versioned('assets/fonts.css')}" />
+  <link rel="stylesheet" href="${p}${versioned('styles.css')}" />
   <script type="application/ld+json">
 ${schemaJson}
   </script>
@@ -422,7 +436,9 @@ ${schemaJson}
     <section class="hero" id="top">
       <div class="hero-media" aria-hidden="true">
         <img
-          src="${p}${escapeHtml(heroAssetRel)}"
+          src="${p}${escapeHtml(preferWebp(heroAssetRel))}"
+          width="1920"
+          height="1288"
           alt="${escapeHtml(heroAlts[page.lang])}"
           class="hero-bg"
           fetchpriority="high"
@@ -439,7 +455,12 @@ ${schemaJson}
             <span data-i18n="hero.eyebrow">${escapeHtml(t.hero.eyebrow)}</span>
           </div>
 
-          <h1 class="hero-title" data-i18n="hero.title">${escapeHtml(t.hero.title)}</h1>
+          <div class="hero-title-rotator">
+            <h1 class="hero-title hero-title-variant is-active" data-i18n="hero.title">${escapeHtml(t.hero.title)}</h1>
+${(Array.isArray(t.hero.titleAlts) ? t.hero.titleAlts : [])
+  .map((alt, i) => `            <p class="hero-title hero-title-variant" aria-hidden="true" data-i18n="hero.titleAlts.${i}">${escapeHtml(alt)}</p>`)
+  .join('\n')}
+          </div>
 
           <p class="hero-subtitle" data-i18n="hero.subtitle">${escapeHtml(t.hero.subtitle)}</p>
 
@@ -468,18 +489,18 @@ ${schemaJson}
         </div>
 
         <div class="hero-pillars">
-          <div class="pillar-chip">
+          <a href="#principles" class="pillar-chip">
             <span class="pillar-index">01</span>
             <span data-i18n="hero.badgeRoots">${escapeHtml(t.hero.badgeRoots)}</span>
-          </div>
-          <div class="pillar-chip">
+          </a>
+          <a href="#principles" class="pillar-chip">
             <span class="pillar-index">02</span>
             <span data-i18n="hero.badgeSovereignty">${escapeHtml(t.hero.badgeSovereignty)}</span>
-          </div>
-          <div class="pillar-chip">
+          </a>
+          <a href="#principles" class="pillar-chip">
             <span class="pillar-index">03</span>
             <span data-i18n="hero.badgeArmy">${escapeHtml(t.hero.badgeArmy)}</span>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -858,12 +879,150 @@ ${newsCardsHtml}
     <button type="button" class="btn btn-primary btn-sm" id="privacy-close-btn" data-i18n="privacy.close">${escapeHtml(t.privacy.close)}</button>
   </dialog>
 
-  <script src="${p}config.js"></script>
-  <script src="${p}i18n.js"></script>
-  <script src="${p}main.js"></script>
+  <script src="${p}${versioned('config.js')}"></script>
+  <script src="${p}${versioned('i18n.js')}"></script>
+  <script src="${p}${versioned('main.js')}"></script>
 </body>
 </html>
 `;
+}
+
+function newsSlug(item) {
+  return String(item.id || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'item';
+}
+
+const langHomePath = { ru: '/', hy: '/hy/', en: '/en/' };
+const langLocales = { ru: 'ru-RU', hy: 'hy-AM', en: 'en-US' };
+const newsUi = {
+  ru: { back: '← Все новости', home: 'На главную', join: 'Вступить в движение', source: 'Перейти по ссылке' },
+  hy: { back: '← Բոլոր նորությունները', home: 'Գլխավոր էջ', join: 'Միանալ շարժմանը', source: 'Անցնել հղումով' },
+  en: { back: '← All news', home: 'Home', join: 'Join the Movement', source: 'Open link' }
+};
+
+function newsPagePath(lang, item) {
+  return `${langHomePath[lang]}news/${newsSlug(item)}/`;
+}
+
+function renderNewsPage(lang, item) {
+  const t = translations[lang];
+  const ui = newsUi[lang];
+  const loc = item.translations?.[lang] || item.translations?.ru || item.translations?.en || {};
+  const depth = lang === 'ru' ? '../../' : '../../../';
+  const homeHref = depth + (lang === 'ru' ? '' : `${lang}/`);
+  const canonicalUrl = `${baseSiteUrl}${newsPagePath(lang, item)}`;
+  const ogImageUrl = `${baseSiteUrl}/${heroAssetRel}`;
+  const tagLabel = (t.news?.tags && t.news.tags[item.tag]) || item.tag || '';
+  const d = new Date(`${item.date}T00:00:00`);
+  const dateText = Number.isNaN(d.getTime())
+    ? item.date || ''
+    : new Intl.DateTimeFormat(langLocales[lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+  const title = `${loc.title || ''} — ${t.brand.name}`;
+  const description = String(loc.summary || '').slice(0, 300);
+
+  const link = String(item.link || '');
+  let ctaHtml = '';
+  if (/^https?:\/\//.test(link)) {
+    const isYoutube = /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(link);
+    ctaHtml = `<a class="btn btn-primary" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(isYoutube ? t.hero.secondaryCta : ui.source)}</a>`;
+  } else {
+    ctaHtml = `<a class="btn btn-primary" href="${homeHref}#participate">${escapeHtml(ui.join)}</a>`;
+  }
+
+  const hreflangLinks = ['ru', 'hy', 'en']
+    .map((l) => `  <link rel="alternate" hreflang="${l}" href="${baseSiteUrl}${newsPagePath(l, item)}" />`)
+    .concat(`  <link rel="alternate" hreflang="x-default" href="${baseSiteUrl}${newsPagePath('ru', item)}" />`)
+    .join('\n');
+
+  const switcher = ['hy', 'ru', 'en']
+    .map((l) => {
+      const label = l === 'hy' ? 'ՀԱՅ' : l === 'ru' ? 'РУС' : 'ENG';
+      const href = depth + (l === 'ru' ? '' : `${l}/`) + `news/${newsSlug(item)}/`;
+      return `<a class="article-lang${l === lang ? ' is-current' : ''}" href="${href}" hreflang="${l}"${l === lang ? ' aria-current="page"' : ''}>${label}</a>`;
+    })
+    .join('');
+
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: loc.title || '',
+    description,
+    datePublished: item.date || undefined,
+    dateModified: item.date || undefined,
+    inLanguage: lang,
+    mainEntityOfPage: canonicalUrl,
+    image: [ogImageUrl],
+    author: { '@type': 'Organization', name: t.brand.name, url: `${baseSiteUrl}/` },
+    publisher: { '@id': `${baseSiteUrl}/#organization`, '@type': 'Organization', name: t.brand.name }
+  }, null, 2).replace(/</g, '\\u003c');
+
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="${escapeHtml(publicCsp)}" />
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="${canonicalUrl}" />
+${hreflangLinks}
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="${escapeHtml(t.brand.name)}" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:title" content="${escapeHtml(loc.title || '')}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:image" content="${ogImageUrl}" />
+  <meta property="article:published_time" content="${escapeHtml(item.date || '')}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="${depth}favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="${depth}apple-touch-icon.png" />
+  <link rel="stylesheet" href="${depth}${versioned('assets/fonts.css')}" />
+  <link rel="stylesheet" href="${depth}${versioned('styles.css')}" />
+  <script type="application/ld+json">
+${schema}
+  </script>
+</head>
+<body class="article-body">
+  <header class="article-header">
+    <div class="container article-header-inner">
+      <a class="article-brand" href="${homeHref}">${escapeHtml(t.brand.name)}<span>${escapeHtml(t.brand.sub)}</span></a>
+      <nav class="article-langs" aria-label="Language">${switcher}</nav>
+    </div>
+  </header>
+  <main class="container article-main" id="main-content">
+    <a class="article-back" href="${homeHref}#news">${escapeHtml(ui.back)}</a>
+    <article class="article-card">
+      <div class="news-meta">
+        <span class="news-tag news-tag--${escapeHtml(item.tag || 'statement')}"><span class="news-tag-dot" aria-hidden="true"></span>${escapeHtml(tagLabel)}</span>
+        <time class="news-date" datetime="${escapeHtml(item.date || '')}">${escapeHtml(dateText)}</time>
+      </div>
+      <h1 class="article-title">${escapeHtml(loc.title || '')}</h1>
+      <p class="article-lead">${escapeHtml(loc.summary || '')}</p>
+      <div class="article-actions">
+        ${ctaHtml}
+        <a class="btn btn-outline-dark" href="${homeHref}">${escapeHtml(ui.home)}</a>
+      </div>
+    </article>
+  </main>
+  <footer class="article-footer">
+    <div class="container">${escapeHtml(t.footer.rights)}</div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+function writeNewsPages() {
+  for (const lang of ['ru', 'hy', 'en']) {
+    const dir = path.join(rootDir, ...(lang === 'ru' ? ['news'] : [lang, 'news']));
+    fs.rmSync(dir, { recursive: true, force: true });
+    for (const item of news) {
+      const outDir = path.join(dir, newsSlug(item));
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, 'index.html'), renderNewsPage(lang, item), 'utf8');
+    }
+  }
+  console.log(`Generated: ${news.length * 3} news pages`);
 }
 
 function renderSitemap() {
@@ -891,11 +1050,72 @@ ${xhtmlLinks}
     })
     .join('\n');
 
+  const newsUrls = news
+    .flatMap((item) =>
+      ['ru', 'hy', 'en'].map((lang) => {
+        const links = ['ru', 'hy', 'en']
+          .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${baseSiteUrl}${newsPagePath(l, item)}" />`)
+          .join('\n');
+        return `  <url>
+    <loc>${baseSiteUrl}${newsPagePath(lang, item)}</loc>
+    <lastmod>${item.date || today}</lastmod>
+    <priority>0.6</priority>
+${links}
+  </url>`;
+      })
+    )
+    .join('\n');
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
+${newsUrls}
 </urlset>
+`;
+}
+
+// llms.txt: a plain-Markdown summary of the site for AI assistants and AI search (GEO)
+function renderLlmsTxt() {
+  const en = translations.en;
+  const ru = translations.ru;
+  const hy = translations.hy;
+  const principles = (en.principles?.items || [])
+    .map((item) => `- **${item.title}**: ${item.text}`)
+    .join('\n');
+  const newsLines = news
+    .map((item) => {
+      const loc = item.translations?.en || item.translations?.ru || {};
+      return `- [${loc.title || item.id}](${baseSiteUrl}${newsPagePath('en', item)}) (${item.date}): ${loc.summary || ''}`;
+    })
+    .join('\n');
+  return `# ${en.brand.name} (${ru.brand.name} / ${hy.brand.name})
+
+> ${en.meta.description}
+
+${en.hero.subtitle}
+
+The name "Armat" (Armenian: ${hy.brand.name}, Russian: ${ru.brand.name}) means "${en.brand.meaning.replace(/["“”]/g, '')}". The site is published in Armenian, Russian and English.
+
+## Core principles
+
+${principles}
+
+## Pages
+
+- [English](${baseSiteUrl}/en/): about the movement, principles, media, news, how to join
+- [Русский](${baseSiteUrl}/): основная русская версия
+- [Հայերեն](${baseSiteUrl}/hy/): հայերեն տարբերակ
+
+## News
+
+${newsLines}
+
+## Contacts
+
+- YouTube: ${config.youtubeUrl || ''}
+- Telegram: ${config.telegramUrl || ''}
+- Email: ${safeEmail}
 `;
 }
 
@@ -911,13 +1131,8 @@ function render404Html() {
   <meta name="robots" content="noindex" />
   <link rel="icon" href="${basePath}favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" sizes="180x180" href="${basePath}apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Armenian:wght@400;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="${basePath}styles.css" />
+  <link rel="stylesheet" href="${basePath}${versioned('assets/fonts.css')}" />
+  <link rel="stylesheet" href="${basePath}${versioned('styles.css')}" />
 </head>
 <body>
   <main class="not-found-main">
@@ -971,9 +1186,19 @@ fs.writeFileSync(
 );
 console.log('Generated: config.js');
 
+function translationsForClient() {
+  const copy = JSON.parse(JSON.stringify(translations));
+  for (const t of Object.values(copy)) {
+    (t?.principles?.items || []).forEach((item) => {
+      if (item.image) item.image = preferWebp(String(item.image).replace(/^\/+/, ''));
+    });
+  }
+  return copy;
+}
+
 fs.writeFileSync(
   path.join(rootDir, 'i18n.js'),
-  `window.ARMAT_TRANSLATIONS = ${JSON.stringify(translations, null, 2)};\n`,
+  `window.ARMAT_TRANSLATIONS = ${JSON.stringify(translationsForClient(), null, 2)};\n`,
   'utf8'
 );
 console.log('Generated: i18n.js');
@@ -1001,6 +1226,11 @@ for (const page of pages) {
   fs.writeFileSync(outPath, renderHtml(page), 'utf8');
   console.log('Generated:', page.outFile);
 }
+
+writeNewsPages();
+
+fs.writeFileSync(path.join(rootDir, 'llms.txt'), renderLlmsTxt(), 'utf8');
+console.log('Generated: llms.txt');
 
 fs.writeFileSync(path.join(rootDir, '404.html'), render404Html(), 'utf8');
 console.log('Generated: 404.html');

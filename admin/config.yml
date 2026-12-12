@@ -100,6 +100,11 @@ collections:
             fields:
               - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
               - { label: "Главный заголовок (H1)", name: "title", widget: "string" }
+              - label: "Дополнительные заголовки (сменяются по очереди)"
+                name: "titleAlts"
+                widget: "list"
+                required: false
+                field: { label: "Заголовок", name: "text", widget: "string" }
               - { label: "Подзаголовок", name: "subtitle", widget: "text" }
               - { label: "Главная кнопка", name: "primaryCta", widget: "string" }
               - { label: "Вторая кнопка", name: "secondaryCta", widget: "string" }

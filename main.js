@@ -103,6 +103,8 @@
         img.src = `${prefix}${rawImg}`;
         img.alt = item.title || '';
         img.loading = 'lazy';
+        img.width = 1200;
+        img.height = 675;
 
         const badge = document.createElement('div');
         badge.className = 'principle-badge-overlay';
@@ -246,6 +248,24 @@
   const arrowIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13.5 6.5 19 12l-5.5 5.5"/></svg>`;
   const featuredEmblemSvg = `<svg class="news-featured-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="16.5" stroke="#D4A359" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3.5"/><path d="M22 10v13" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round"/><path d="M22 23c0 6-5 9.5-10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round"/><path d="M22 23c0 6 5 9.5 10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round"/><path d="M22 23c-1.5 5-3.5 9-3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round"/><path d="M22 23c1.5 5 3.5 9 3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="10.5" r="2.8" fill="#E3B35B"/></svg>`;
 
+  // Each news item has its own static page: <lang root>news/<id>/
+  function createNewsTitle(item, title) {
+    const titleEl = document.createElement('h3');
+    const slug = String(item.id || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!slug) {
+      titleEl.textContent = title;
+      return titleEl;
+    }
+    const prefix = document.documentElement.getAttribute('data-asset-prefix') || '';
+    const langRoot = currentLang === 'ru' ? '' : `${currentLang}/`;
+    const a = document.createElement('a');
+    a.className = 'news-title-link';
+    a.href = `${prefix}${langRoot}news/${slug}/`;
+    a.textContent = title;
+    titleEl.appendChild(a);
+    return titleEl;
+  }
+
   function createNewsMeta(item, tNews, dateParts) {
     const meta = document.createElement('div');
     meta.className = 'news-meta';
@@ -322,8 +342,7 @@
           body.className = 'news-featured-body';
           body.appendChild(createNewsMeta(item, tNews, dateParts));
 
-          const titleEl = document.createElement('h3');
-          titleEl.textContent = loc.title || '';
+          const titleEl = createNewsTitle(item, loc.title || '');
           const summaryEl = document.createElement('p');
           summaryEl.textContent = loc.summary || '';
 
@@ -359,8 +378,7 @@
         card.className = 'news-card';
         card.appendChild(createNewsMeta(item, tNews, dateParts));
 
-        const titleEl = document.createElement('h3');
-        titleEl.textContent = loc.title || '';
+        const titleEl = createNewsTitle(item, loc.title || '');
         const summaryEl = document.createElement('p');
         summaryEl.textContent = loc.summary || '';
 
@@ -801,6 +819,27 @@
     }
   }
 
+  // Rotating hero headline: variants are stacked in one grid cell (see styles.css),
+  // the first one stays the real H1 text for SEO and screen readers.
+  function setupHeroTitleRotator() {
+    const variants = Array.from(document.querySelectorAll('.hero-title-variant'));
+    if (variants.length < 2) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let index = 0;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      const candidates = variants.filter((el) => el.textContent.trim() !== '');
+      if (candidates.length < 2) return;
+      variants[index].classList.remove('is-active');
+      index = (index + 1) % variants.length;
+      while (!candidates.includes(variants[index])) {
+        index = (index + 1) % variants.length;
+      }
+      variants[index].classList.add('is-active');
+    }, 5000);
+  }
+
   applyConfig();
   const staticLang = (document.documentElement.lang || '').toLowerCase();
   const params = new URLSearchParams(window.location.search);
@@ -809,5 +848,6 @@
     setLanguage(urlLang);
   }
   setupInteractions();
+  setupHeroTitleRotator();
   loadNewsFeed();
 })();
