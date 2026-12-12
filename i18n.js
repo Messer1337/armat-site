@@ -27,7 +27,7 @@ window.ARMAT_TRANSLATIONS = {
       "primaryCta": "Хочешь к нам? Тебе сюда",
       "secondaryCta": "Армат на связи! (YouTube)",
       "badgeRoots": "История и культура",
-      "badgeSovereignty": "Выход из ОДКБ и баз",
+      "badgeSovereignty": "Выход из ОДКБ, вывод баз",
       "badgeArmy": "Современная армия"
     },
     "manifesto": {
@@ -178,7 +178,7 @@ window.ARMAT_TRANSLATIONS = {
       "intro": "Движение «Армат» бережно относится к приватности каждого участника:",
       "points": [
         "Мы собираем только те сведения, которые вы сами указали в анкете (имя, город/страну, контакт для связи, формат участия и короткую информацию о себе).",
-        "Заявка передаётся по защищённому HTTPS-соединению и используется исключительно для связи с вами по вопросам участия и инициатив движения.",
+        "Заявка передаётся по защищённому HTTPS-соединению через сервис доставки форм Web3Forms, который пересылает её на почту команды. Мы используем эти данные только для связи с вами по вопросам участия и инициатив движения и не продаём их.",
         "Сайт не использует рекламные или отслеживающие cookie-файлы. Вы в любой момент можете запросить удаление ваших контактов, написав на нашу почту."
       ],
       "close": "Понятно"
@@ -219,7 +219,7 @@ window.ARMAT_TRANSLATIONS = {
       "primaryCta": "Ցանկանո՞ւմ ես միանալ․ արի այստեղ",
       "secondaryCta": "Արմատը կապի մեջ է (YouTube)",
       "badgeRoots": "Պատմություն և մշակույթ",
-      "badgeSovereignty": "Դուրս գալ ՀԱՊԿ-ից",
+      "badgeSovereignty": "ՀԱՊԿ-ից դուրս գալ, բազաների դուրսբերում",
       "badgeArmy": "Ժամանակակից բանակ"
     },
     "manifesto": {
@@ -267,7 +267,7 @@ window.ARMAT_TRANSLATIONS = {
       "cardDesc": "Մեր դիրքորոշումը առանցքային իրադարձությունների շուրջ, պատմական թողարկումներ, փորձագետների մեկնաբանություններ և ուղիղ միացումներ։",
       "subscribeBtn": "Բաժանորդագրվել YouTube-ում",
       "telegramBtn": "Անցնել Telegram",
-      "formatsTitle": "Ալիքում դուք կգտնեք.",
+      "formatsTitle": "Ալիքում դուք կգտնեք․",
       "formats": [
         {
           "title": "Մեր դիրքորոշումը",
@@ -297,7 +297,7 @@ window.ARMAT_TRANSLATIONS = {
       "pinnedBadge": "Կարևոր",
       "readMore": "Մանրամասն",
       "showAll": "Տեսնել բոլորը",
-      "showLess": "Փակել",
+      "showLess": "Ծալել",
       "empty": "Այս բաժնում նորություններ դեռ չկան։"
     },
     "participate": {
@@ -367,10 +367,10 @@ window.ARMAT_TRANSLATIONS = {
     },
     "privacy": {
       "title": "Տվյալների մշակման քաղաքականություն",
-      "intro": "«Արմատ» շարժումը հարգում է յուրաքանչյուր մասնակցի գաղտնիությունը.",
+      "intro": "«Արմատ» շարժումը հարգում է յուրաքանչյուր մասնակցի գաղտնիությունը․",
       "points": [
-        "Մենք հավաքում ենք միայն այն տվյալները, որոնք դուք ինքներդ եք լրացում հայտում (անուն, քաղաք/երկիր, կապի տվյալ, մասնակցության ձևաչափ և կարճ տեղեկություն)։",
-        "Հայտը փոխանցվում է պաշտպանված HTTPS կապով և օգտագործվում է բացառապես ձեզ հետ կապ հաստատելու և շարժման նախաձեռնությունները համակարգելու համար։",
+        "Մենք հավաքում ենք միայն այն տվյալները, որոնք դուք ինքներդ եք լրացրել հայտում (անուն, քաղաք/երկիր, կապի տվյալ, մասնակցության ձևաչափ և կարճ տեղեկություն)։",
+        "Հայտը փոխանցվում է պաշտպանված HTTPS կապով Web3Forms ձևերի առաքման ծառայության միջոցով, որն այն ուղարկում է թիմի էլեկտրոնային փոստին։ Մենք օգտագործում ենք այս տվյալները միայն ձեզ հետ կապ հաստատելու և շարժման նախաձեռնությունները համակարգելու համար և չենք վաճառում դրանք։",
         "Կայքը չի օգտագործում գովազդային կամ հետևող cookie-ներ։ Դուք ցանկացած պահի կարող եք պահանջել ձեր տվյալների ջնջումը՝ գրելով մեր էլեկտրոնային փոստին։"
       ],
       "close": "Փակել"
@@ -458,7 +458,7 @@ window.ARMAT_TRANSLATIONS = {
       "cardTitle": "Armat Live!",
       "cardDesc": "Our stance on key events, historical features, expert commentary, and live broadcasts.",
       "subscribeBtn": "Subscribe on YouTube",
-      "telegramBtn": "Join Telegram",
+      "telegramBtn": "Open Telegram",
       "formatsTitle": "On this channel you will find:",
       "formats": [
         {
@@ -562,7 +562,7 @@ window.ARMAT_TRANSLATIONS = {
       "intro": "Armat respects the privacy of every applicant and supporter:",
       "points": [
         "We only collect the details you submit in the application form (name, city/country, contact handle, participation format, and short introduction).",
-        "Submissions are transmitted over HTTPS and used solely to follow up on your participation and civic initiatives—never sold or shared with third parties.",
+        "Submissions are sent over HTTPS through the Web3Forms form delivery service, which forwards them to the team’s mailbox. We use this data only to follow up on your participation and civic initiatives, and we never sell it.",
         "This site uses no advertising or tracking cookies. You may request deletion of your contact details at any time by writing to our email."
       ],
       "close": "Close"

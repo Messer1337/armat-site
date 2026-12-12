@@ -73,7 +73,7 @@
     "cardTitle": "Armat Live!",
     "cardDesc": "Our stance on key events, historical features, expert commentary, and live broadcasts.",
     "subscribeBtn": "Subscribe on YouTube",
-    "telegramBtn": "Join Telegram",
+    "telegramBtn": "Open Telegram",
     "formatsTitle": "On this channel you will find:",
     "formats": [
       {
@@ -177,7 +177,7 @@
     "intro": "Armat respects the privacy of every applicant and supporter:",
     "points": [
       "We only collect the details you submit in the application form (name, city/country, contact handle, participation format, and short introduction).",
-      "Submissions are transmitted over HTTPS and used solely to follow up on your participation and civic initiatives—never sold or shared with third parties.",
+      "Submissions are sent over HTTPS through the Web3Forms form delivery service, which forwards them to the team’s mailbox. We use this data only to follow up on your participation and civic initiatives, and we never sell it.",
       "This site uses no advertising or tracking cookies. You may request deletion of your contact details at any time by writing to our email."
     ],
     "close": "Close"

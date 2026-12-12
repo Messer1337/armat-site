@@ -351,7 +351,7 @@
                 <svg class="icon-tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
                 </svg>
-                <span data-i18n="media.telegramBtn">Join Telegram</span>
+                <span data-i18n="media.telegramBtn">Open Telegram</span>
               </a>
             </div>
           </div>
@@ -634,7 +634,7 @@
               <button type="button" class="privacy-link-btn js-open-privacy" data-i18n="participate.privacyLink">How we handle your data</button>
             </div>
 
-            <input type="checkbox" name="botcheck" id="input-botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+            <input type="checkbox" name="botcheck" id="input-botcheck" tabindex="-1" autocomplete="off" class="form-honeypot" aria-hidden="true" />
 
             <div class="form-error" id="form-error" hidden></div>
 
@@ -752,7 +752,7 @@
     <p data-i18n="privacy.intro">Armat respects the privacy of every applicant and supporter:</p>
     <ul id="privacy-points">
       <li>We only collect the details you submit in the application form (name, city/country, contact handle, participation format, and short introduction).</li>
-      <li>Submissions are transmitted over HTTPS and used solely to follow up on your participation and civic initiatives—never sold or shared with third parties.</li>
+      <li>Submissions are sent over HTTPS through the Web3Forms form delivery service, which forwards them to the team’s mailbox. We use this data only to follow up on your participation and civic initiatives, and we never sell it.</li>
       <li>This site uses no advertising or tracking cookies. You may request deletion of your contact details at any time by writing to our email.</li>
     </ul>
     <button type="button" class="btn btn-primary btn-sm" id="privacy-close-btn" data-i18n="privacy.close">Close</button>

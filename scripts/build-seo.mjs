@@ -748,7 +748,7 @@ ${newsCardsHtml}
               <button type="button" class="privacy-link-btn js-open-privacy" data-i18n="participate.privacyLink">${escapeHtml(t.participate.privacyLink)}</button>
             </div>
 
-            <input type="checkbox" name="botcheck" id="input-botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+            <input type="checkbox" name="botcheck" id="input-botcheck" tabindex="-1" autocomplete="off" class="form-honeypot" aria-hidden="true" />
 
             <div class="form-error" id="form-error" hidden></div>
 

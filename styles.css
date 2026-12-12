@@ -2142,3 +2142,13 @@ a.contact-card:hover {
     transition: none;
   }
 }
+
+/* Honeypot field for bots: hidden from people (inline styles are blocked by CSP) */
+.form-honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
