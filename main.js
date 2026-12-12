@@ -84,38 +84,50 @@
 
   function renderDynamicLists(t) {
     const principlesGrid = document.getElementById('principles-grid');
+    const prefix = document.documentElement.getAttribute('data-asset-prefix') || '';
+    const defaultImgs = [
+      'assets/principles/heritage.jpg',
+      'assets/principles/sovereignty.jpg',
+      'assets/principles/defense.jpg'
+    ];
     if (principlesGrid && Array.isArray(t.principles?.items)) {
       principlesGrid.innerHTML = '';
       t.principles.items.forEach((item, index) => {
         const card = document.createElement('article');
         card.className = 'principle-card';
 
-        const top = document.createElement('div');
-        top.className = 'principle-top';
-        const iconWrap = document.createElement('div');
-        iconWrap.className = `principle-icon principle-icon--${index}`;
-        iconWrap.setAttribute('aria-hidden', 'true');
-        iconWrap.insertAdjacentHTML('beforeend', principleIcons[index] || principleIcons[0]);
-        const num = document.createElement('span');
-        num.className = 'principle-num';
-        num.textContent = item.num || '';
-        top.appendChild(iconWrap);
-        top.appendChild(num);
+        const media = document.createElement('div');
+        media.className = 'principle-media';
+        const img = document.createElement('img');
+        const rawImg = String(item.image || defaultImgs[index] || defaultImgs[0]).replace(/^\/+/, '').replace(/\.\./g, '');
+        img.src = `${prefix}${rawImg}`;
+        img.alt = item.title || '';
+        img.loading = 'lazy';
 
-        const tag = document.createElement('span');
-        tag.className = 'principle-tag';
-        tag.textContent = item.tag || '';
+        const badge = document.createElement('div');
+        badge.className = 'principle-badge-overlay';
+        const numSpan = document.createElement('span');
+        numSpan.className = 'principle-badge-num';
+        numSpan.textContent = item.num || '';
+        const tagSpan = document.createElement('span');
+        tagSpan.textContent = item.tag || '';
+        badge.appendChild(numSpan);
+        badge.appendChild(tagSpan);
 
+        media.appendChild(img);
+        media.appendChild(badge);
+
+        const body = document.createElement('div');
+        body.className = 'principle-body';
         const h3 = document.createElement('h3');
         h3.textContent = item.title || '';
-
         const p = document.createElement('p');
         p.textContent = item.text || '';
+        body.appendChild(h3);
+        body.appendChild(p);
 
-        card.appendChild(top);
-        card.appendChild(tag);
-        card.appendChild(h3);
-        card.appendChild(p);
+        card.appendChild(media);
+        card.appendChild(body);
         principlesGrid.appendChild(card);
       });
     }
@@ -146,18 +158,46 @@
       });
     }
 
-    const roleSelect = document.getElementById('input-role');
-    if (roleSelect && Array.isArray(t.participate?.roles)) {
-      const prevIdx = roleSelect.selectedIndex > -1 ? roleSelect.selectedIndex : 0;
-      roleSelect.innerHTML = '';
-      t.participate.roles.forEach((role, idx) => {
-        const opt = document.createElement('option');
-        opt.value = String(idx);
-        opt.textContent = role;
-        roleSelect.appendChild(opt);
+    const roleInput = document.getElementById('input-role');
+    const roleGrid = document.getElementById('role-selector-grid');
+    const roleHint = document.getElementById('role-hint-text');
+    const roleCardsData = Array.isArray(t.participate?.roleCards)
+      ? t.participate.roleCards
+      : (t.participate?.roles || []).map((r) => ({ title: r, desc: '', hint: '' }));
+
+    if (roleGrid && roleCardsData.length) {
+      const selectedIdx = roleInput ? Math.min(Number(roleInput.value) || 0, roleCardsData.length - 1) : 0;
+      if (roleInput) roleInput.value = String(selectedIdx);
+      roleGrid.innerHTML = '';
+      roleCardsData.forEach((rc, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `role-option-card${idx === selectedIdx ? ' active' : ''}`;
+        btn.setAttribute('data-role-idx', String(idx));
+        btn.setAttribute('aria-pressed', String(idx === selectedIdx));
+
+        const top = document.createElement('span');
+        top.className = 'role-option-top';
+        const title = document.createElement('span');
+        title.className = 'role-option-title';
+        title.textContent = rc.title || '';
+        const check = document.createElement('span');
+        check.className = 'role-option-check';
+        check.setAttribute('aria-hidden', 'true');
+        check.textContent = '✓';
+        top.appendChild(title);
+        top.appendChild(check);
+
+        const desc = document.createElement('span');
+        desc.className = 'role-option-desc';
+        desc.textContent = rc.desc || '';
+
+        btn.appendChild(top);
+        btn.appendChild(desc);
+        roleGrid.appendChild(btn);
       });
-      if (prevIdx < t.participate.roles.length) {
-        roleSelect.selectedIndex = prevIdx;
+      if (roleHint) {
+        roleHint.textContent = roleCardsData[selectedIdx]?.hint || '';
       }
     }
 
@@ -523,7 +563,65 @@
       return false;
     }
 
+    const formWrap = document.getElementById('participate-form-wrap');
+    const roleGridEl = document.getElementById('role-selector-grid');
+    const roleInputEl = document.getElementById('input-role');
+    const roleHintEl = document.getElementById('role-hint-text');
+    const progressFill = document.getElementById('form-progress-fill');
+    const progressPct = document.getElementById('form-progress-pct');
+
+    function updateFormProgress() {
+      if (!progressFill || !progressPct) return;
+      let score = 20; // Role selected by default
+      if (document.getElementById('input-name')?.value.trim()) score += 20;
+      if (document.getElementById('input-city')?.value.trim()) score += 15;
+      if (document.getElementById('input-contact')?.value.trim()) score += 20;
+      if (document.getElementById('input-message')?.value.trim()) score += 15;
+      if (document.getElementById('input-consent')?.checked) score += 10;
+      progressFill.style.width = `${score}%`;
+      progressPct.textContent = `${score}%`;
+    }
+
+    if (roleGridEl && roleInputEl) {
+      roleGridEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.role-option-card');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-role-idx')) || 0;
+        roleInputEl.value = String(idx);
+        roleGridEl.querySelectorAll('.role-option-card').forEach((card) => {
+          const isMatch = card === btn;
+          card.classList.toggle('active', isMatch);
+          card.setAttribute('aria-pressed', String(isMatch));
+        });
+        const roleCards = translations[currentLang]?.participate?.roleCards || [];
+        if (roleHintEl && roleCards[idx]) {
+          roleHintEl.textContent = roleCards[idx].hint || '';
+        }
+        updateFormProgress();
+      });
+    }
+
+    document.querySelectorAll('a[href="#participate"]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        if (!formWrap) return;
+        setTimeout(() => {
+          formWrap.classList.add('is-highlighted');
+          document.getElementById('input-name')?.focus({ preventScroll: true });
+          setTimeout(() => formWrap.classList.remove('is-highlighted'), 1600);
+        }, 380);
+      });
+    });
+
     if (form && successBox) {
+      ['input-name', 'input-city', 'input-contact', 'input-message', 'input-consent'].forEach((id) => {
+        const field = document.getElementById(id);
+        if (field) {
+          field.addEventListener('input', updateFormProgress);
+          field.addEventListener('change', updateFormProgress);
+        }
+      });
+      updateFormProgress();
+
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const botcheckInput = document.getElementById('input-botcheck');
@@ -538,8 +636,8 @@
         const name = document.getElementById('input-name').value.trim().slice(0, 120);
         const city = document.getElementById('input-city').value.trim().slice(0, 120);
         const contact = document.getElementById('input-contact').value.trim().slice(0, 160);
-        const roleEl = document.getElementById('input-role');
-        const roleText = (roleEl.options[roleEl.selectedIndex]?.text || '').slice(0, 160);
+        const roleIdx = Number(roleInputEl?.value) || 0;
+        const roleText = (t.roleCards?.[roleIdx]?.title || t.roles?.[roleIdx] || '').slice(0, 160);
         const message = document.getElementById('input-message').value.trim().slice(0, 2000);
 
         if (!name || !city || !contact || !message) {
@@ -629,6 +727,7 @@
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           form.reset();
+          updateFormProgress();
           if (formError) formError.hidden = true;
           successBox.hidden = true;
           form.hidden = false;

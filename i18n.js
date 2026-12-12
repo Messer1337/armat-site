@@ -2,7 +2,7 @@ window.ARMAT_TRANSLATIONS = {
   "ru": {
     "meta": {
       "title": "АРМАТ — Гражданское движение Армении",
-      "description": "«Армат» («Корень») — объединение граждан Армении. Защита истории и культуры, выход из ОДКБ, вывод российских баз, современная армия и курс на Евросоюз."
+      "description": "«Армат» («Корень») — объединение граждан Армении. Защита истории и культуры, выход из ОДКБ, вывод российских баз и построение сильной современной армии."
     },
     "brand": {
       "name": "АРМАТ",
@@ -16,58 +16,54 @@ window.ARMAT_TRANSLATIONS = {
       "media": "YouTube-канал",
       "news": "Новости",
       "join": "Вступить",
-      "cta": "Подать заявку",
+      "cta": "Хочешь к нам?",
       "menuOpen": "Открыть меню",
       "menuClose": "Закрыть меню"
     },
     "hero": {
-      "eyebrow": "Армения • Европейский вектор",
-      "title": "Сильные корни — свободное и европейское будущее Армении",
+      "eyebrow": "Армения • Гражданское движение",
+      "title": "Сильные корни — независимая и безопасная Армения",
       "subtitle": "Мы — «Армат» («Корень»), объединение неравнодушных граждан Армении с общим видением будущего страны как независимого, суверенного и самодостаточного государства.",
-      "primaryCta": "Подать заявку на вступление",
+      "primaryCta": "Хочешь к нам? Тебе сюда",
       "secondaryCta": "Армат на связи! (YouTube)",
       "badgeRoots": "История и культура",
       "badgeSovereignty": "Выход из ОДКБ и баз",
-      "badgeArmy": "Современная армия",
-      "badgeEurope": "Курс на Евросоюз"
+      "badgeArmy": "Современная армия"
     },
     "manifesto": {
       "eyebrow": "Кто мы и почему «Армат»",
       "title": "Независимое и самодостаточное государство с опорой на свои корни",
       "lead": "Название «Армат» («Корень») мы выбрали не случайно: сильное государство невозможно без опоры на свою подлинную историю, язык и культурное наследие.",
-      "p1": "Но уважение к корням означает и ответственность за будущее. Мы убеждены, что Армения должна быть по-настоящему независимым государством: без иностранных военных баз на своей земле, с собственной боеспособной армией и чётким курсом на сближение с Евросоюзом.",
-      "p2": "На наших площадках мы говорим о политике, истории, культуре и тех решениях, которые определяют судьбу страны сегодня.",
+      "p1": "Но уважение к корням означает и ответственность за будущее. Мы убеждены, что Армения должна быть по-настоящему независимым государством: без иностранных военных баз на своей земле, с собственной профессиональной боеспособной армией и самостоятельной внешней политикой.",
+      "p2": "На наших площадках мы открыто говорим о позиции движения, истории, культуре и тех решениях, которые определяют судьбу страны сегодня.",
       "quote": "«Будущее Армении начинается с каждого из нас!»",
       "quoteAuthor": "Движение «Армат»"
     },
     "principles": {
       "eyebrow": "За что мы?",
-      "title": "Основные принципы движения",
-      "subtitle": "Четыре ключевых направления, вокруг которых объединяются участники «Армата».",
+      "title": "Три главных принципа движения",
+      "subtitle": "Ключевые направления, вокруг которых объединяются участники «Армата».",
       "items": [
         {
           "num": "01",
           "tag": "Идентичность",
+          "image": "assets/principles/heritage.jpg",
           "title": "История, язык и культурное наследие",
           "text": "Защита и популяризация подлинной истории Армении, армянского языка и многовекового культурного наследия страны."
         },
         {
           "num": "02",
           "tag": "Суверенитет",
+          "image": "assets/principles/sovereignty.jpg",
           "title": "Выход из ОДКБ и вывод российских баз",
           "text": "Прямой выход из союзов, утративших стратегическую целесообразность (прежде всего ОДКБ и других структур под доминированием России), а также вывод российских военных баз и контингента на основе политических решений и правовых процедур."
         },
         {
           "num": "03",
           "tag": "Оборона",
+          "image": "assets/principles/defense.jpg",
           "title": "Профессиональная и технологичная армия",
           "text": "Построение профессиональной, технологически развитой и боеспособной армии, способной самостоятельно защищать страну."
-        },
-        {
-          "num": "04",
-          "tag": "Европа",
-          "title": "Европейский вектор",
-          "text": "Интеграция Армении в семью демократических стран Европейского союза и укрепление собственных государственных институтов."
         }
       ]
     },
@@ -76,14 +72,14 @@ window.ARMAT_TRANSLATIONS = {
       "title": "Армат на связи!",
       "subtitle": "Подписывайтесь на наш YouTube-канал, чтобы быть в курсе событий и поддерживать независимый голос гражданского общества Армении.",
       "cardTitle": "Армат на связи!",
-      "cardDesc": "Разборы политики, исторические выпуски, комментарии экспертов и прямые включения.",
+      "cardDesc": "Наша позиция по ключевым событиям, исторические выпуски, комментарии экспертов и прямые включения.",
       "subscribeBtn": "Подписаться на YouTube",
       "telegramBtn": "Перейти в Telegram",
       "formatsTitle": "На этом канале вы найдёте:",
       "formats": [
         {
-          "title": "Актуальная политика",
-          "desc": "Разборы актуальной политики Армении, региона и стран Евросоюза."
+          "title": "Наша позиция",
+          "desc": "Чёткие разборы ключевых событий в Армении и регионе, а также открытая позиция движения по главным вопросам страны."
         },
         {
           "title": "История и культура",
@@ -113,9 +109,9 @@ window.ARMAT_TRANSLATIONS = {
       "empty": "Пока нет новостей в этой категории."
     },
     "participate": {
-      "eyebrow": "Вступление в движение",
-      "title": "Подать заявку на вступление в «Армат»",
-      "subtitle": "Будущее Армении начинается с каждого из нас. Если вы разделяете наши принципы и хотите присоединиться к движению — заполните короткую анкету.",
+      "eyebrow": "Хочешь к нам? Тебе сюда!",
+      "title": "Стань частью движения «Армат»",
+      "subtitle": "Будущее Армении начинается с каждого из нас. Выбери свой формат участия ниже и отправь короткую заявку — мы на связи.",
       "channelsTitle": "Прямая связь",
       "channelsDesc": "По вопросам вступления, сотрудничества и гражданских инициатив вы также можете связаться с нами напрямую.",
       "youtubeLabel": "YouTube-канал",
@@ -123,20 +119,42 @@ window.ARMAT_TRANSLATIONS = {
       "emailLabel": "Электронная почта",
       "copyEmail": "Скопировать",
       "copiedEmail": "Скопировано",
-      "formTitle": "Анкета участника",
+      "formTitle": "Твоя заявка в «Армат»",
+      "progressLabel": "Готовность анкеты",
       "nameLabel": "Имя и фамилия",
       "namePlaceholder": "Ваше имя",
       "cityLabel": "Город или страна",
       "cityPlaceholder": "Например, Ереван / Гюмри / Диаспора",
       "contactLabel": "Telegram, телефон или Email для связи",
       "contactPlaceholder": "@username, +374... или email",
-      "roleLabel": "Формат участия",
+      "roleLabel": "Как хочешь участвовать?",
+      "roleCards": [
+        {
+          "title": "Активное участие",
+          "desc": "Встречи, гражданские инициативы и работа на местах",
+          "hint": "Расскажите, в каком городе вы находитесь и в каких инициативах хотите участвовать."
+        },
+        {
+          "title": "Медиа и контент",
+          "desc": "Съёмки, тексты, монтаж, дизайн и переводы",
+          "hint": "Если у вас есть портфолио, канал или опыт в медиа — прикрепите пару слов или ссылку."
+        },
+        {
+          "title": "Экспертная помощь",
+          "desc": "Право, безопасность, экономика, история",
+          "hint": "Укажите вашу сферу экспертизы — это очень поможет при подготовке материалов и программ."
+        },
+        {
+          "title": "Волонтёрство и идеи",
+          "desc": "Информационная поддержка, темы и предложения",
+          "hint": "Поделитесь идеей выпуска, проекта или расскажите, чем готовы помочь команде."
+        }
+      ],
       "roles": [
-        "Полноценное участие в движении и встречах",
+        "Активное участие и встречи",
         "Медиа, переводы, дизайн и контент",
         "Экспертная помощь (право, оборона, экономика, история)",
-        "Волонтёрство и информационная поддержка",
-        "Предложить идею или партнёрство"
+        "Волонтёрство и идеи"
       ],
       "messageLabel": "О себе и мотивации",
       "messagePlaceholder": "Расскажите коротко, почему хотите присоединиться или чем готовы помочь движению...",
@@ -166,7 +184,7 @@ window.ARMAT_TRANSLATIONS = {
       "close": "Понятно"
     },
     "footer": {
-      "desc": "Объединение неравнодушных граждан Армении. Корни, реальный суверенитет, сильная армия и европейское будущее.",
+      "desc": "Объединение неравнодушных граждан Армении. Корни, реальный суверенитет, сильная армия и свободное будущее.",
       "navTitle": "Разделы",
       "connectTitle": "Связь",
       "privacy": "Обработка данных",
@@ -176,7 +194,7 @@ window.ARMAT_TRANSLATIONS = {
   "hy": {
     "meta": {
       "title": "ԱՐՄԱՏ — Հայաստանի քաղաքացիական շարժում",
-      "description": "«Արմատ»՝ Հայաստանի քաղաքացիների միավորում։ Պատմության և մշակույթի պաշտպանություն, դուրս գալ ՀԱՊԿ-ից, ռազմաբազաների դուրսբերում, ժամանակակից բանակ և եվրոպական ուղղություն։"
+      "description": "«Արմատ»՝ Հայաստանի քաղաքացիների միավորում։ Պատմության և մշակույթի պաշտպանություն, դուրս գալ ՀԱՊԿ-ից, ռուսական բազաների դուրսբերում և ժամանակակից բանակի կառուցում։"
     },
     "brand": {
       "name": "ԱՐՄԱՏ",
@@ -190,58 +208,54 @@ window.ARMAT_TRANSLATIONS = {
       "media": "YouTube ալիք",
       "news": "Նորություններ",
       "join": "Միանալ",
-      "cta": "Դիմել անդամակցության",
+      "cta": "Ցանկանո՞ւմ ես միանալ",
       "menuOpen": "Բացել ընտրացանկը",
       "menuClose": "Փակել ընտրացանկը"
     },
     "hero": {
-      "eyebrow": "Հայաստան • Եվրոպական ուղղություն",
-      "title": "Հենվելով արմատներին՝ դեպի ազատ և եվրոպական ապագա",
+      "eyebrow": "Հայաստան • Քաղաքացիական շարժում",
+      "title": "Հենվելով արմատներին՝ դեպի անկախ և անվտանգ Հայաստան",
       "subtitle": "Մենք «Արմատ»-ն ենք՝ քաղաքացիների միավորում Հայաստանի ապագան որպես անկախ, ինքնիշխան և ինքնաբավ պետություն տեսնելու ընդհանուր տեսլականով։",
-      "primaryCta": "Միանալ շարժմանը",
+      "primaryCta": "Ցանկանո՞ւմ ես միանալ․ արի այստեղ",
       "secondaryCta": "Արմատը կապի մեջ է (YouTube)",
       "badgeRoots": "Պատմություն և մշակույթ",
       "badgeSovereignty": "Դուրս գալ ՀԱՊԿ-ից",
-      "badgeArmy": "Ժամանակակից բանակ",
-      "badgeEurope": "ԵՄ ուղղություն"
+      "badgeArmy": "Ժամանակակից բանակ"
     },
     "manifesto": {
       "eyebrow": "Ո՞վ ենք մենք և ինչո՞ւ «Արմատ»",
       "title": "Անկախ և ինքնաբավ պետություն՝ հենված սեփական արմատների վրա",
       "lead": "«Արմատ» անվանումը պատահական չենք ընտրել․ ուժեղ պետությունն անհնար է առանց սեփական իրական պատմության, լեզվի և մշակութային ժառանգության վրա հենվելու։",
-      "p1": "Արմատների հանդեպ հարգանքը մեզ համար նշանակում է նաև պատասխանատվություն ապագայի համար։ Մենք համոզված ենք, որ Հայաստանը պետք է լինի իրապես անկախ պետություն՝ առանց օտարերկրյա ռազմակայանների իր հողում, սեփական մարտունակ բանակով և Եվրոպական միության հետ մերձեցման հստակ կուրսով։",
-      "p2": "Մեր հարթակներում մենք խոսում ենք քաղաքականության, պատմության, մշակույթի և այն որոշումների մասին, որոնք այսօր որոշում են երկրի ճակատագիրը։",
+      "p1": "Արմատների հանդեպ հարգանքը մեզ համար նշանակում է նաև պատասխանատվություն ապագայի համար։ Մենք համոզված ենք, որ Հայաստանը պետք է լինի իրապես անկախ պետություն՝ առանց օտարերկրյա ռազմակայանների իր հողում, սեփական մարտունակ բանակով և ինքնուրույն արտաքին քաղաքականությամբ։",
+      "p2": "Մեր հարթակներում մենք բաց խոսում ենք շարժման դիրքորոշման, պատմության, մշակույթի և այն որոշումների մասին, որոնք այսօր որոշում են երկրի ճակատագիրը։",
       "quote": "«Հայաստանի ապագան սկսվում է մեզանից յուրաքանչյուրից»",
       "quoteAuthor": "«Արմատ» շարժում"
     },
     "principles": {
       "eyebrow": "Ինչի՞ համար ենք պայքարում",
-      "title": "Շարժման հիմնական սկզբունքները",
-      "subtitle": "Չորս առանցքային ուղղություններ, որոնց շուրջ միավորվում են «Արմատ»-ի մասնակիցները։",
+      "title": "Շարժման երեք գլխավոր սկզբունքները",
+      "subtitle": "Առանցքային ուղղությունները, որոնց շուրջ միավորվում են «Արմատ»-ի մասնակիցները։",
       "items": [
         {
           "num": "01",
           "tag": "Ինքնություն",
+          "image": "assets/principles/heritage.jpg",
           "title": "Պատմություն, լեզու և մշակութային ժառանգություն",
           "text": "Հայաստանի իրական պատմության, հայոց լեզվի և բազմադարյա մշակութային ժառանգության պաշտպանությունն ու հանրահռչակումը։"
         },
         {
           "num": "02",
           "tag": "Ինքնիշխանություն",
+          "image": "assets/principles/sovereignty.jpg",
           "title": "Դուրս գալ ՀԱՊԿ-ից և դուրս բերել ռազմաբազաները",
           "text": "Անմիջական դուրս գալը ռազմավարական նպատակահարմարությունը կորցրած դաշինքներից (առաջին հերթին ՀԱՊԿ-ից և Ռուսաստանի գերիշխանությամբ այլ կառույցներից), ինչպես նաև ռուսական ռազմակայանների ու զորակազմի դուրսբերումը՝ քաղաքական որոշումների և իրավական ընթացակարգերի հիման վրա։"
         },
         {
           "num": "03",
           "tag": "Պաշտպանություն",
+          "image": "assets/principles/defense.jpg",
           "title": "Պրոֆեսիոնալ և տեխնոլոգիական բանակ",
           "text": "Պրոֆեսիոնալ, տեխնոլոգիապես զարգացած և մարտունակ բանակի կառուցում, որն ունակ է ինքնուրույն պաշտպանել երկիրը։"
-        },
-        {
-          "num": "04",
-          "tag": "Եվրոպա",
-          "title": "Եվրոպական ուղղություն",
-          "text": "Հայաստանի ինտեգրումը Եվրոպական միության ժողովրդավարական պետությունների ընտանիքին և սեփական պետական ինստիտուտների ամրապնդումը։"
         }
       ]
     },
@@ -250,14 +264,14 @@ window.ARMAT_TRANSLATIONS = {
       "title": "Արմատը կապի մեջ է",
       "subtitle": "Բաժանորդագրվեք մեր YouTube ալիքին՝ իրադարձություններից տեղյակ լինելու և Հայաստանի քաղաքացիական հասարակության անկախ ձայնին աջակցելու համար։",
       "cardTitle": "Արմատը կապի մեջ է",
-      "cardDesc": "Քաղաքական վերլուծություններ, պատմական թողարկումներ, փորձագետների մեկնաբանություններ և ուղիղ միացումներ։",
+      "cardDesc": "Մեր դիրքորոշումը առանցքային իրադարձությունների շուրջ, պատմական թողարկումներ, փորձագետների մեկնաբանություններ և ուղիղ միացումներ։",
       "subscribeBtn": "Բաժանորդագրվել YouTube-ում",
       "telegramBtn": "Անցնել Telegram",
       "formatsTitle": "Ալիքում դուք կգտնեք.",
       "formats": [
         {
-          "title": "Արդի քաղաքականություն",
-          "desc": "Հայաստանի, տարածաշրջանի և ԵՄ երկրների արդի քաղաքականության վերլուծություններ։"
+          "title": "Մեր դիրքորոշումը",
+          "desc": "Հայաստանի և տարածաշրջանի առանցքային իրադարձությունների հստակ վերլուծություններ և շարժման դիրքորոշումը երկրի գլխավոր հարցերի վերաբերյալ։"
         },
         {
           "title": "Պատմություն և մշակույթ",
@@ -287,9 +301,9 @@ window.ARMAT_TRANSLATIONS = {
       "empty": "Այս բաժնում նորություններ դեռ չկան։"
     },
     "participate": {
-      "eyebrow": "Անդամակցություն",
-      "title": "Դիմում՝ «Արմատ» շարժմանը միանալու համար",
-      "subtitle": "Հայաստանի ապագան սկսվում է մեզանից յուրաքանչյուրից։ Եթե կիսում եք մեր սկզբունքները և ցանկանում եք միանալ շարժմանը, լրացրեք կարճ հայտը։",
+      "eyebrow": "Ցանկանո՞ւմ ես միանալ․ արի այստեղ",
+      "title": "Դարձիր «Արմատ» շարժման մաս",
+      "subtitle": "Հայաստանի ապագան սկսվում է մեզանից յուրաքանչյուրից։ Ընտրիր քո մասնակցության ձևաչափը և ուղարկիր կարճ հայտ։",
       "channelsTitle": "Ուղիղ կապ",
       "channelsDesc": "Անդամակցության, համագործակցության և քաղաքացիական նախաձեռնությունների հարցերով կարող եք գրել մեզ ուղղակիորեն։",
       "youtubeLabel": "YouTube ալիք",
@@ -297,20 +311,42 @@ window.ARMAT_TRANSLATIONS = {
       "emailLabel": "Էլեկտրոնային փոստ",
       "copyEmail": "Պատճենել",
       "copiedEmail": "Պատճենվեց",
-      "formTitle": "Մասնակցի հայտ",
+      "formTitle": "Քո հայտը «Արմատ»-ին",
+      "progressLabel": "Հայտի պատրաստություն",
       "nameLabel": "Անուն և ազգանուն",
       "namePlaceholder": "Ձեր անունը",
       "cityLabel": "Քաղաք կամ երկիր",
       "cityPlaceholder": "Օրինակ՝ Երևան / Գյումրի / Սփյուռք",
       "contactLabel": "Telegram, հեռախոս կամ Email՝ կապի համար",
       "contactPlaceholder": "@username, +374... կամ email",
-      "roleLabel": "Մասնակցության ձևաչափ",
+      "roleLabel": "Ինչպե՞ս ես ուզում մասնակցել",
+      "roleCards": [
+        {
+          "title": "Ակտիվ մասնակցություն",
+          "desc": "Հանդիպումներ, քաղաքացիական նախաձեռնություններ և տեղում աշխատանք",
+          "hint": "Պատմեք՝ որ քաղաքում եք գտնվում և ինչ նախաձեռնություններում եք ցանկանում ներգրավվել։"
+        },
+        {
+          "title": "Մեդիա և կոնտենտ",
+          "desc": "Նկարահանում, տեքստեր, մոնտաժ, դիզայն և թարգմանություն",
+          "hint": "Եթե ունեք պորտֆոլիո կամ մեդիա փորձ, կարող եք նշել հղումը կամ կարճ նկարագրել։"
+        },
+        {
+          "title": "Փորձագիտական աջակցություն",
+          "desc": "Իրավունք, անվտանգություն, տնտեսություն, պատմություն",
+          "hint": "Նշեք ձեր մասնագիտական ոլորտը՝ նյութերի և ծրագրերի մշակմանը մասնակցելու համար։"
+        },
+        {
+          "title": "Կամավորություն և գաղափարներ",
+          "desc": "Տեղեկատվական աջակցություն, թեմաներ և առաջարկներ",
+          "hint": "Կիսվեք թողարկման կամ նախագծի գաղափարով կամ գրեք՝ ինչով կարող եք աջակցել թիմին։"
+        }
+      ],
       "roles": [
-        "Ակտիվ մասնակցություն շարժմանը և հանդիպումներին",
+        "Ակտիվ մասնակցություն և հանդիպումներ",
         "Մեդիա, թարգմանություն, դիզայն և կոնտենտ",
         "Փորձագիտական աջակցություն (իրավունք, պաշտպանություն, տնտեսություն, պատմություն)",
-        "Կամավորություն և տեղեկատվական աջակցություն",
-        "Առաջարկել գաղափար կամ համագործակցություն"
+        "Կամավորություն և գաղափարներ"
       ],
       "messageLabel": "Ձեր մասին և մոտիվացիան",
       "messagePlaceholder": "Կարճ պատմեք, թե ինչու եք ցանկանում միանալ կամ ինչով կարող եք աջակցել շարժմանը...",
@@ -333,14 +369,14 @@ window.ARMAT_TRANSLATIONS = {
       "title": "Տվյալների մշակման քաղաքականություն",
       "intro": "«Արմատ» շարժումը հարգում է յուրաքանչյուր մասնակցի գաղտնիությունը.",
       "points": [
-        "Մենք հավաքում ենք միայն այն տվյալները, որոնք դուք ինքներդ եք լրացնում հայտում (անուն, քաղաք/երկիր, կապի տվյալ, մասնակցության ձևաչափ և կարճ տեղեկություն)։",
+        "Մենք հավաքում ենք միայն այն տվյալները, որոնք դուք ինքներդ եք լրացում հայտում (անուն, քաղաք/երկիր, կապի տվյալ, մասնակցության ձևաչափ և կարճ տեղեկություն)։",
         "Հայտը փոխանցվում է պաշտպանված HTTPS կապով և օգտագործվում է բացառապես ձեզ հետ կապ հաստատելու և շարժման նախաձեռնությունները համակարգելու համար։",
         "Կայքը չի օգտագործում գովազդային կամ հետևող cookie-ներ։ Դուք ցանկացած պահի կարող եք պահանջել ձեր տվյալների ջնջումը՝ գրելով մեր էլեկտրոնային փոստին։"
       ],
       "close": "Փակել"
     },
     "footer": {
-      "desc": "Հայաստանի սրտացավ քաղաքացիների միավորում։ Արմատներ, իրական ինքնիշխանություն, ուժեղ բանակ և եվրոպական ապագա։",
+      "desc": "Հայաստանի սրտացավ քաղաքացիների միավորում։ Արմատներ, իրական ինքնիշխանություն, ուժեղ բանակ և ազատ ապագա։",
       "navTitle": "Բաժիններ",
       "connectTitle": "Կապ",
       "privacy": "Տվյալների մշակում",
@@ -350,7 +386,7 @@ window.ARMAT_TRANSLATIONS = {
   "en": {
     "meta": {
       "title": "ARMAT — Civic Movement of Armenia",
-      "description": "Armat (\"The Root\") is a union of Armenian citizens standing for cultural heritage, CSTO exit, withdrawal of Russian bases, a modern professional army, and European integration."
+      "description": "Armat (\"The Root\") is a union of Armenian citizens standing for cultural heritage, CSTO exit, withdrawal of Russian bases, and building a modern national army."
     },
     "brand": {
       "name": "ARMAT",
@@ -364,58 +400,54 @@ window.ARMAT_TRANSLATIONS = {
       "media": "YouTube",
       "news": "News",
       "join": "Join",
-      "cta": "Apply to Join",
+      "cta": "Want to Join?",
       "menuOpen": "Open menu",
       "menuClose": "Close menu"
     },
     "hero": {
-      "eyebrow": "Armenia • European Vector",
-      "title": "Grounded in Our Roots, Building a Free European Armenia",
+      "eyebrow": "Armenia • Civic Movement",
+      "title": "Grounded in Our Roots, Building a Sovereign & Secure Armenia",
       "subtitle": "We are Armat (\"The Root\"), a union of engaged citizens sharing a common vision for Armenia’s future as an independent, sovereign, and self-sufficient state.",
-      "primaryCta": "Apply to Join Armat",
+      "primaryCta": "Want to Join Us? Right This Way",
       "secondaryCta": "Armat Live! (YouTube)",
       "badgeRoots": "History & Culture",
       "badgeSovereignty": "CSTO Exit & Base Withdrawal",
-      "badgeArmy": "Modern Army",
-      "badgeEurope": "European Union Path"
+      "badgeArmy": "Modern Army"
     },
     "manifesto": {
       "eyebrow": "Who We Are & Why \"Armat\"",
       "title": "An independent, self-sufficient state anchored in its roots",
       "lead": "We chose the name Armat (\"The Root\") intentionally: a strong state cannot exist without relying on its genuine history, language, and cultural heritage.",
-      "p1": "Respect for our roots also means responsibility for the future. We believe Armenia must be a truly independent state—without foreign military bases on its soil, defended by its own modern army, and moving steadily toward closer integration with the European Union.",
-      "p2": "On our platforms, we discuss politics, history, culture, and the decisions shaping Armenia today.",
+      "p1": "Respect for our roots also means responsibility for the future. We believe Armenia must be a truly independent state—free from foreign military bases on its soil, defended by its own professional army, and pursuing an independent foreign policy.",
+      "p2": "On our platforms, we openly share our stance, explore history and culture, and discuss the decisions shaping Armenia today.",
       "quote": "“The future of Armenia begins with each of us!”",
       "quoteAuthor": "Armat Movement"
     },
     "principles": {
       "eyebrow": "What We Stand For",
-      "title": "Core Principles",
-      "subtitle": "Four key directions uniting members of Armat.",
+      "title": "Three Core Principles",
+      "subtitle": "The key pillars uniting members of Armat.",
       "items": [
         {
           "num": "01",
           "tag": "Identity",
+          "image": "assets/principles/heritage.jpg",
           "title": "History, Language & Heritage",
           "text": "Protecting and promoting Armenia’s authentic history, language, and centuries-old cultural heritage."
         },
         {
           "num": "02",
           "tag": "Sovereignty",
+          "image": "assets/principles/sovereignty.jpg",
           "title": "CSTO Exit & Withdrawal of Russian Bases",
           "text": "A direct exit from alliances that have lost strategic relevance—primarily CSTO and other Russian-dominated integration structures—along with the withdrawal of Russian military bases and troops through political decisions and legal procedures."
         },
         {
           "num": "03",
           "tag": "Defense",
+          "image": "assets/principles/defense.jpg",
           "title": "Professional & Tech-Enabled Army",
           "text": "Building a professional, technologically advanced, and combat-ready army capable of defending the country independently."
-        },
-        {
-          "num": "04",
-          "tag": "Europe",
-          "title": "European Vector",
-          "text": "Integrating Armenia into the family of European Union democracies while strengthening democratic institutions at home."
         }
       ]
     },
@@ -424,14 +456,14 @@ window.ARMAT_TRANSLATIONS = {
       "title": "Armat Live!",
       "subtitle": "Subscribe to our YouTube channel to stay informed and support an independent voice of Armenian civil society.",
       "cardTitle": "Armat Live!",
-      "cardDesc": "Political analysis, historical features, expert commentary, and live broadcasts.",
+      "cardDesc": "Our stance on key events, historical features, expert commentary, and live broadcasts.",
       "subscribeBtn": "Subscribe on YouTube",
       "telegramBtn": "Join Telegram",
       "formatsTitle": "On this channel you will find:",
       "formats": [
         {
-          "title": "Current Politics",
-          "desc": "Analysis of political developments in Armenia, the region, and European Union countries."
+          "title": "Our Position",
+          "desc": "Clear analysis of key developments in Armenia and the region, alongside the movement's stance on major national issues."
         },
         {
           "title": "History & Culture",
@@ -461,9 +493,9 @@ window.ARMAT_TRANSLATIONS = {
       "empty": "No news items in this category yet."
     },
     "participate": {
-      "eyebrow": "Membership",
-      "title": "Apply to Join Armat",
-      "subtitle": "The future of Armenia begins with each of us. If you share our principles and want to take part in building an independent, European Armenia, fill out this short application.",
+      "eyebrow": "Want to Join Us? Right This Way!",
+      "title": "Become Part of Armat",
+      "subtitle": "The future of Armenia begins with each of us. Pick how you want to participate below and submit a short application.",
       "channelsTitle": "Direct Contact",
       "channelsDesc": "For membership questions, partnerships, or civic initiatives, reach out directly.",
       "youtubeLabel": "YouTube Channel",
@@ -471,20 +503,42 @@ window.ARMAT_TRANSLATIONS = {
       "emailLabel": "Email",
       "copyEmail": "Copy",
       "copiedEmail": "Copied",
-      "formTitle": "Membership Application",
+      "formTitle": "Your Application to Armat",
+      "progressLabel": "Application progress",
       "nameLabel": "Full Name",
       "namePlaceholder": "Your name",
       "cityLabel": "City or Country",
       "cityPlaceholder": "e.g. Yerevan / Gyumri / Diaspora",
       "contactLabel": "Telegram, Phone, or Email",
       "contactPlaceholder": "@username, +374... or email",
-      "roleLabel": "How You Want to Participate",
+      "roleLabel": "How do you want to participate?",
+      "roleCards": [
+        {
+          "title": "Active Participation",
+          "desc": "Meetings, civic initiatives, and local outreach",
+          "hint": "Tell us which city you are in and which initiatives you want to get involved in."
+        },
+        {
+          "title": "Media & Content",
+          "desc": "Filming, writing, editing, design, and translations",
+          "hint": "If you have a portfolio, channel, or media experience, drop a quick link or note."
+        },
+        {
+          "title": "Expert Support",
+          "desc": "Law, defense, economy, history",
+          "hint": "Share your area of expertise so we can collaborate on research and statements."
+        },
+        {
+          "title": "Volunteering & Ideas",
+          "desc": "Outreach, episode topics, and suggestions",
+          "hint": "Share an episode idea, civic project, or tell us how you can support the team."
+        }
+      ],
       "roles": [
-        "Active membership & civic meetings",
+        "Active participation & meetings",
         "Media, translations, design & content",
         "Expert support (law, defense, economy, history)",
-        "Volunteering & outreach",
-        "Propose an idea or partnership"
+        "Volunteering & ideas"
       ],
       "messageLabel": "About You & Motivation",
       "messagePlaceholder": "Briefly share why you want to join or how you would like to contribute...",
@@ -514,7 +568,7 @@ window.ARMAT_TRANSLATIONS = {
       "close": "Close"
     },
     "footer": {
-      "desc": "A union of engaged citizens of Armenia. Cultural roots, real sovereignty, a strong army, and a European future.",
+      "desc": "A union of engaged citizens of Armenia. Cultural roots, real sovereignty, a strong army, and a free future.",
       "navTitle": "Sections",
       "connectTitle": "Connect",
       "privacy": "Privacy",

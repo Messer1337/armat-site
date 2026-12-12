@@ -106,7 +106,6 @@ collections:
               - { label: "Опора 01", name: "badgeRoots", widget: "string" }
               - { label: "Опора 02", name: "badgeSovereignty", widget: "string" }
               - { label: "Опора 03", name: "badgeArmy", widget: "string" }
-              - { label: "Опора 04", name: "badgeEurope", widget: "string" }
           - label: "О движении (Манифест)"
             name: "manifesto"
             widget: "object"
@@ -131,6 +130,7 @@ collections:
                 fields:
                   - { label: "Номер", name: "num", widget: "string" }
                   - { label: "Тег", name: "tag", widget: "string" }
+                  - { label: "Картинка", name: "image", widget: "image" }
                   - { label: "Заголовок", name: "title", widget: "string" }
                   - { label: "Описание", name: "text", widget: "text" }
           - label: "Блок YouTube и Медиа"
@@ -187,6 +187,7 @@ collections:
               - { label: "Кнопка скопировать", name: "copyEmail", widget: "string" }
               - { label: "Статус скопировано", name: "copiedEmail", widget: "string" }
               - { label: "Заголовок анкеты", name: "formTitle", widget: "string" }
+              - { label: "Метка готовности", name: "progressLabel", widget: "string" }
               - { label: "Поле Имя", name: "nameLabel", widget: "string" }
               - { label: "Placeholder Имя", name: "namePlaceholder", widget: "string" }
               - { label: "Поле Город", name: "cityLabel", widget: "string" }
@@ -194,7 +195,14 @@ collections:
               - { label: "Поле Контакт", name: "contactLabel", widget: "string" }
               - { label: "Placeholder Контакт", name: "contactPlaceholder", widget: "string" }
               - { label: "Поле Формат участия", name: "roleLabel", widget: "string" }
-              - { label: "Варианты участия", name: "roles", widget: "list", field: { label: "Вариант", name: "role", widget: "string" } }
+              - label: "Карточки выбора участия"
+                name: "roleCards"
+                widget: "list"
+                fields:
+                  - { label: "Название", name: "title", widget: "string" }
+                  - { label: "Краткое описание", name: "desc", widget: "string" }
+                  - { label: "Подсказка для анкеты", name: "hint", widget: "text" }
+              - { label: "Варианты участия (резерв)", name: "roles", widget: "list", field: { label: "Вариант", name: "role", widget: "string" } }
               - { label: "Поле О себе", name: "messageLabel", widget: "string" }
               - { label: "Placeholder О себе", name: "messagePlaceholder", widget: "string" }
               - { label: "Текст согласия", name: "consentLabel", widget: "text" }

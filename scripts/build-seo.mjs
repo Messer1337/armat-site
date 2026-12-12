@@ -154,20 +154,31 @@ function renderHtml(page) {
   const canonicalUrl = `${baseSiteUrl}${page.pathSuffix}`;
   const ogImageUrl = `${baseSiteUrl}/${heroAssetRel}`;
 
+  const defaultPrincipleImages = [
+    'assets/principles/heritage.jpg',
+    'assets/principles/sovereignty.jpg',
+    'assets/principles/defense.jpg'
+  ];
+
   const principlesHtml = t.principles.items
-    .map(
-      (item, idx) => `          <article class="principle-card">
-            <div class="principle-top">
-              <div class="principle-icon principle-icon--${idx}" aria-hidden="true">
-                ${principleIcons[idx] || principleIcons[0]}
+    .map((item, idx) => {
+      const imgPath = String(item.image || defaultPrincipleImages[idx] || defaultPrincipleImages[0])
+        .replace(/^\/+/, '')
+        .replace(/\.\./g, '');
+      return `          <article class="principle-card">
+            <div class="principle-media">
+              <img src="${p}${escapeHtml(imgPath)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+              <div class="principle-badge-overlay">
+                <span class="principle-badge-num">${escapeHtml(item.num)}</span>
+                <span>${escapeHtml(item.tag)}</span>
               </div>
-              <span class="principle-num">${escapeHtml(item.num)}</span>
             </div>
-            <span class="principle-tag">${escapeHtml(item.tag)}</span>
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.text)}</p>
-          </article>`
-    )
+            <div class="principle-body">
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.text)}</p>
+            </div>
+          </article>`;
+    })
     .join('\n');
 
   const formatsHtml = t.media.formats
@@ -184,9 +195,22 @@ function renderHtml(page) {
     )
     .join('\n');
 
-  const rolesHtml = t.participate.roles
-    .map((role, idx) => `<option value="${idx}">${escapeHtml(role)}</option>`)
-    .join('');
+  const roleCards = Array.isArray(t.participate.roleCards)
+    ? t.participate.roleCards
+    : (t.participate.roles || []).map((r) => ({ title: r, desc: '', hint: '' }));
+
+  const roleCardsHtml = roleCards
+    .map(
+      (rc, idx) => `<button type="button" class="role-option-card${idx === 0 ? ' active' : ''}" data-role-idx="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+                  <span class="role-option-top">
+                    <span class="role-option-title">${escapeHtml(rc.title)}</span>
+                    <span class="role-option-check" aria-hidden="true">✓</span>
+                  </span>
+                  <span class="role-option-desc">${escapeHtml(rc.desc || '')}</span>
+                </button>`
+    )
+    .join('\n                ');
+  const initialRoleHint = roleCards[0]?.hint || '';
 
   const visibleNews = news.slice(0, 5);
   const secondaryNewsCols = Math.max(0, visibleNews.length - 1) === 3 ? '3' : '2';
@@ -322,7 +346,7 @@ function renderHtml(page) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="${p}styles.css" />
@@ -411,7 +435,6 @@ ${schemaJson}
           <div class="hero-kicker">
             <span class="flag-dots" aria-hidden="true">
               <span class="dot-am"></span>
-              <span class="dot-eu"></span>
             </span>
             <span data-i18n="hero.eyebrow">${escapeHtml(t.hero.eyebrow)}</span>
           </div>
@@ -421,7 +444,8 @@ ${schemaJson}
           <p class="hero-subtitle" data-i18n="hero.subtitle">${escapeHtml(t.hero.subtitle)}</p>
 
           <div class="hero-actions">
-            <a href="#participate" class="btn btn-primary btn-lg">
+            <a href="#participate" class="btn btn-primary btn-lg js-join-trigger">
+              <span class="cta-pulse-dot" aria-hidden="true"></span>
               <span data-i18n="hero.primaryCta">${escapeHtml(t.hero.primaryCta)}</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
@@ -455,10 +479,6 @@ ${schemaJson}
           <div class="pillar-chip">
             <span class="pillar-index">03</span>
             <span data-i18n="hero.badgeArmy">${escapeHtml(t.hero.badgeArmy)}</span>
-          </div>
-          <div class="pillar-chip">
-            <span class="pillar-index">04</span>
-            <span data-i18n="hero.badgeEurope">${escapeHtml(t.hero.badgeEurope)}</span>
           </div>
         </div>
       </div>
@@ -644,9 +664,26 @@ ${newsCardsHtml}
           </div>
         </div>
 
-        <div class="participate-form-wrap reveal">
+        <div class="participate-form-wrap reveal" id="participate-form-wrap">
           <form class="idea-form" id="join-form">
-            <h3 class="form-title" data-i18n="participate.formTitle">${escapeHtml(t.participate.formTitle)}</h3>
+            <div class="form-header-bar">
+              <h3 class="form-title" data-i18n="participate.formTitle">${escapeHtml(t.participate.formTitle)}</h3>
+              <span class="form-progress-meta">
+                <span data-i18n="participate.progressLabel">${escapeHtml(t.participate.progressLabel || 'Готовность')}</span>: <strong id="form-progress-pct">20%</strong>
+              </span>
+            </div>
+            <div class="form-progress-track" aria-hidden="true">
+              <div class="form-progress-fill" id="form-progress-fill"></div>
+            </div>
+
+            <div class="form-field">
+              <label data-i18n="participate.roleLabel">${escapeHtml(t.participate.roleLabel)}</label>
+              <input type="hidden" id="input-role" name="role" value="0" />
+              <div class="role-selector-grid" id="role-selector-grid">
+                ${roleCardsHtml}
+              </div>
+              <div class="role-hint-box" id="role-hint-text">${escapeHtml(initialRoleHint)}</div>
+            </div>
 
             <div class="form-row-2">
               <div class="form-field">
@@ -687,11 +724,6 @@ ${newsCardsHtml}
                 data-i18n-placeholder="participate.contactPlaceholder"
                 placeholder="${escapeHtml(t.participate.contactPlaceholder)}"
               />
-            </div>
-
-            <div class="form-field">
-              <label for="input-role" data-i18n="participate.roleLabel">${escapeHtml(t.participate.roleLabel)}</label>
-              <select id="input-role" name="role">${rolesHtml}</select>
             </div>
 
             <div class="form-field">
@@ -882,7 +914,7 @@ function render404Html() {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700&family=Noto+Sans+Armenian:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Armenian:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="${basePath}styles.css" />
