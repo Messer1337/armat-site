@@ -5,6 +5,7 @@
     "tag": "statement",
     "pinned": true,
     "link": "#participate",
+    "cover": "",
     "translations": {
       "ru": {
         "title": "Запуск гражданского движения «Армат» и приём заявок",
@@ -26,6 +27,7 @@
     "tag": "video",
     "pinned": false,
     "link": "https://www.youtube.com/@armat_live",
+    "cover": "",
     "translations": {
       "ru": {
         "title": "Канал «Армат на связи!»: наша позиция, история и прямые эфиры",
@@ -47,6 +49,7 @@
     "tag": "initiative",
     "pinned": false,
     "link": "#principles",
+    "cover": "",
     "translations": {
       "ru": {
         "title": "Позиция по суверенитету и укреплению обороноспособности",

@@ -20,14 +20,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
 
-      - name: Build static pages, config, i18n, and SEO files
+      - name: Install WebP encoder (converts photos uploaded via the CMS)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
+
+      - name: Build static pages, config, i18n, news pages, and SEO files
         run: node scripts/build-seo.mjs
 
       - name: Package clean public _site artifact
@@ -37,11 +40,16 @@ jobs:
           cp data/news.json _site/data/news.json
           if [ -f CNAME ]; then cp CNAME _site/CNAME; fi
 
+      - name: Check links (internal links fail the build, external ones only warn)
+        run: |
+          BASE_PATH=$(node -e "const c=require('./data/settings.json'); const u=c.customDomain ? 'https://'+c.customDomain : (c.siteUrl||''); console.log(new URL(u).pathname.replace(/\/+$/,''))")
+          node scripts/check-links.mjs _site "$BASE_PATH"
+
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "_site"
 
@@ -54,4 +62,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

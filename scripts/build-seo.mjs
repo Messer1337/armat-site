@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -36,6 +37,7 @@ function loadContentSources() {
           tag: item.tag || 'statement',
           pinned: Boolean(item.pinned),
           link: item.link || '',
+          cover: String(item.cover || '').replace(/^\/+/, '').replace(/\.\./g, ''),
           translations: item.translations || {}
         };
       })
@@ -59,6 +61,152 @@ function escapeHtml(str = '') {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
+
+// ---------- Minimal, safe Markdown -> HTML for news bodies (CMS markdown widget) ----------
+function safeMdUrl(url) {
+  const u = String(url || '').trim();
+  if (/^(https?:\/\/|mailto:|#|\/)/i.test(u) || /^[\w./-]+$/.test(u)) return u;
+  return '#';
+}
+
+function mdInline(text) {
+  // input is already HTML-escaped
+  return text
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => {
+      const href = safeMdUrl(url.replace(/&amp;/g, '&'));
+      const ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a href="${escapeHtml(href)}"${ext}>${label}</a>`;
+    })
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+    .replace(/(^|\W)_([^_\n]+)_(?=\W|$)/g, '$1<em>$2</em>');
+}
+
+function markdownToHtml(src) {
+  const blocks = String(src || '').replace(/\r\n?/g, '\n').split(/\n{2,}/);
+  const out = [];
+  for (const raw of blocks) {
+    const block = raw.trim();
+    if (!block) continue;
+    const lines = block.split('\n');
+    const esc = (l) => mdInline(escapeHtml(l));
+    let m;
+    if ((m = block.match(/^(#{2,4})\s+(.+)$/)) && lines.length === 1) {
+      const level = Math.min(4, m[1].length);
+      out.push(`<h${level}>${esc(m[2])}</h${level}>`);
+    } else if (lines.every((l) => /^\s*[-*+]\s+/.test(l))) {
+      out.push('<ul>' + lines.map((l) => `<li>${esc(l.replace(/^\s*[-*+]\s+/, ''))}</li>`).join('') + '</ul>');
+    } else if (lines.every((l) => /^\s*\d+[.)]\s+/.test(l))) {
+      out.push('<ol>' + lines.map((l) => `<li>${esc(l.replace(/^\s*\d+[.)]\s+/, ''))}</li>`).join('') + '</ol>');
+    } else if (lines.every((l) => /^>\s?/.test(l))) {
+      out.push(`<blockquote><p>${lines.map((l) => esc(l.replace(/^>\s?/, ''))).join('<br />')}</p></blockquote>`);
+    } else {
+      out.push(`<p>${lines.map(esc).join('<br />')}</p>`);
+    }
+  }
+  return out.join('\n');
+}
+
+// ---------- Image optimisation: JPG/PNG -> WebP (max 1920px wide) when cwebp is installed ----------
+function imageWidth(file) {
+  const buf = fs.readFileSync(file);
+  if (buf[0] === 0x89 && buf.toString('ascii', 1, 4) === 'PNG') return buf.readUInt32BE(16);
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i < buf.length) {
+      if (buf[i] !== 0xff) { i++; continue; }
+      const marker = buf[i + 1];
+      const len = buf.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return buf.readUInt16BE(i + 7);
+      i += 2 + len;
+    }
+  }
+  return 0;
+}
+
+function optimizeImages() {
+  try {
+    execFileSync('cwebp', ['-version'], { stdio: 'ignore' });
+  } catch (_) {
+    console.log('Skipped: WebP conversion (cwebp not installed)');
+    return;
+  }
+  const dirs = ['assets', 'assets/principles', 'assets/uploads'];
+  let converted = 0;
+  for (const dir of dirs) {
+    const abs = path.join(rootDir, dir);
+    if (!fs.existsSync(abs)) continue;
+    for (const name of fs.readdirSync(abs)) {
+      if (!/\.(jpe?g|png)$/i.test(name) || name.startsWith('og-')) continue;
+      const src = path.join(abs, name);
+      const dst = src.replace(/\.(jpe?g|png)$/i, '.webp');
+      if (fs.existsSync(dst) && fs.statSync(dst).mtimeMs >= fs.statSync(src).mtimeMs) continue;
+      const args = ['-quiet', '-q', '78', '-m', '6'];
+      if (imageWidth(src) > 1920) args.push('-resize', '1920', '0');
+      execFileSync('cwebp', [...args, src, '-o', dst]);
+      converted++;
+    }
+  }
+  console.log(`Optimized: ${converted} image(s) to WebP`);
+}
+
+// ---------- Analytics (cookie-free providers), configured in data/settings.json -> analytics ----------
+function analyticsSetup(cfg) {
+  const a = cfg.analytics || {};
+  const id = String(a.siteId || '').trim();
+  const provider = String(a.provider || 'none');
+  if (provider === 'none' || !id) return null;
+  const custom = /^https:\/\/[^\s"']+$/.test(String(a.scriptUrl || '')) ? String(a.scriptUrl) : '';
+  const attr = (v) => escapeHtml(v);
+  switch (provider) {
+    case 'goatcounter': {
+      if (!/^[a-z0-9-]+$/i.test(id)) return null;
+      const endpoint = `https://${id}.goatcounter.com`;
+      return {
+        name: 'GoatCounter',
+        tag: `<script data-goatcounter="${endpoint}/count" async src="https://gc.zgo.at/count.js"></script>`,
+        scriptOrigins: ['https://gc.zgo.at'],
+        connectOrigins: [endpoint]
+      };
+    }
+    case 'plausible': {
+      const src = custom || 'https://plausible.io/js/script.js';
+      const origin = new URL(src).origin;
+      return {
+        name: 'Plausible',
+        tag: `<script defer data-domain="${attr(id)}" src="${attr(src)}"></script>`,
+        scriptOrigins: [origin],
+        connectOrigins: [origin]
+      };
+    }
+    case 'umami': {
+      const src = custom || 'https://cloud.umami.is/script.js';
+      const origin = new URL(src).origin;
+      const connect = custom ? [origin] : [origin, 'https://api-gateway.umami.dev'];
+      return {
+        name: 'Umami',
+        tag: `<script defer data-website-id="${attr(id)}" src="${attr(src)}"></script>`,
+        scriptOrigins: [origin],
+        connectOrigins: connect
+      };
+    }
+    case 'cloudflare':
+      return {
+        name: 'Cloudflare Web Analytics',
+        tag: `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${attr(JSON.stringify({ token: id }))}"></script>`,
+        scriptOrigins: ['https://static.cloudflareinsights.com'],
+        connectOrigins: ['https://cloudflareinsights.com']
+      };
+    default:
+      return null;
+  }
+}
+
+const analyticsNotes = {
+  ru: (n) => `Для подсчёта посещений мы используем ${n} — сервис без cookie, который не собирает персональные данные и не отслеживает вас на других сайтах.`,
+  hy: (n) => `Այցելությունները հաշվելու համար օգտագործում ենք ${n}՝ առանց cookie-ների ծառայություն, որը չի հավաքում անձնական տվյալներ և չի հետևում ձեզ այլ կայքերում։`,
+  en: (n) => `We use ${n}, a cookie-free service, to count visits. It does not collect personal data or track you on other websites.`
+};
 
 // Cache-busting: ?v=<content hash> so browsers never mix a new page with an old script
 function versioned(relPath) {
@@ -122,6 +270,16 @@ const ogLocales = {
 };
 
 const { config, translations, news } = loadContentSources();
+optimizeImages();
+const analytics = analyticsSetup(config);
+if (analytics) {
+  for (const [lang, t] of Object.entries(translations)) {
+    if (Array.isArray(t?.privacy?.points) && analyticsNotes[lang]) t.privacy.points.push(analyticsNotes[lang](analytics.name));
+  }
+  console.log(`Analytics: ${analytics.name}`);
+}
+const analyticsTag = analytics ? `\n  ${analytics.tag}` : '';
+const ogDefaultRel = fs.existsSync(path.join(rootDir, 'assets', 'og-default.jpg')) ? 'assets/og-default.jpg' : null;
 const effectiveSiteUrl = config.customDomain
   ? `https://${String(config.customDomain).replace(/^https?:\/\//, '').replace(/\/+$/, '')}`
   : config.siteUrl || 'https://messer1337.github.io/armat-site';
@@ -134,12 +292,12 @@ const safeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(config.email || '').t
   : 'contact@armat.am';
 const publicCsp = [
   "default-src 'self'",
-  "script-src 'self'",
+  `script-src 'self'${analytics ? ' ' + analytics.scriptOrigins.join(' ') : ''}`,
   "style-src 'self'",
   "font-src 'self' data:",
   "img-src 'self' data: https:",
   "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
-  "connect-src 'self' https://api.web3forms.com https://formspree.io",
+  `connect-src 'self' https://api.web3forms.com https://formspree.io${analytics ? ' ' + analytics.connectOrigins.join(' ') : ''}`,
   "object-src 'none'",
   "base-uri 'self'"
 ].join('; ');
@@ -171,7 +329,7 @@ function renderHtml(page) {
   const t = translations[page.lang];
   const p = page.assetPrefix;
   const canonicalUrl = `${baseSiteUrl}${page.pathSuffix}`;
-  const ogImageUrl = `${baseSiteUrl}/${heroAssetRel}`;
+  const ogImageUrl = `${baseSiteUrl}/${ogDefaultRel || heroAssetRel}`;
 
   const defaultPrincipleImages = [
     'assets/principles/heritage.jpg',
@@ -349,8 +507,8 @@ function renderHtml(page) {
   <meta property="og:title" content="${escapeHtml(t.meta.title)}" />
   <meta property="og:description" content="${escapeHtml(t.meta.description)}" />
   <meta property="og:image" content="${ogImageUrl}" />
-  <meta property="og:image:width" content="1920" />
-  <meta property="og:image:height" content="1288" />
+  <meta property="og:image:width" content="${ogDefaultRel ? 1200 : 1920}" />
+  <meta property="og:image:height" content="${ogDefaultRel ? 630 : 1288}" />
   <meta property="og:image:alt" content="${escapeHtml(heroAlts[page.lang])}" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -366,7 +524,7 @@ function renderHtml(page) {
   <link rel="stylesheet" href="${p}${versioned('styles.css')}" />
   <script type="application/ld+json">
 ${schemaJson}
-  </script>
+  </script>${analyticsTag}
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="nav.skip">${escapeHtml(t.nav.skip)}</a>
@@ -866,7 +1024,7 @@ ${newsCardsHtml}
     </div>
 
     <div class="container footer-bottom">
-      <p data-i18n="footer.rights">${escapeHtml(t.footer.rights)}</p>
+      <p data-i18n="footer.rights">${escapeHtml(t.footer.rights)}</p>${config.heroCredit ? `\n      <p class="footer-credit">${escapeHtml(config.heroCredit)}</p>` : ''}
     </div>
   </footer>
 
@@ -894,9 +1052,9 @@ function newsSlug(item) {
 const langHomePath = { ru: '/', hy: '/hy/', en: '/en/' };
 const langLocales = { ru: 'ru-RU', hy: 'hy-AM', en: 'en-US' };
 const newsUi = {
-  ru: { back: '← Все новости', home: 'На главную', join: 'Вступить в движение', source: 'Перейти по ссылке' },
-  hy: { back: '← Բոլոր նորությունները', home: 'Գլխավոր էջ', join: 'Միանալ շարժմանը', source: 'Անցնել հղումով' },
-  en: { back: '← All news', home: 'Home', join: 'Join the Movement', source: 'Open link' }
+  ru: { back: '← Все новости', home: 'На главную', join: 'Вступить в движение', source: 'Перейти по ссылке', share: 'Поделиться:' },
+  hy: { back: '← Բոլոր նորությունները', home: 'Գլխավոր էջ', join: 'Միանալ շարժմանը', source: 'Անցնել հղումով', share: 'Կիսվել՝' },
+  en: { back: '← All news', home: 'Home', join: 'Join the Movement', source: 'Open link', share: 'Share:' }
 };
 
 function newsPagePath(lang, item) {
@@ -910,7 +1068,11 @@ function renderNewsPage(lang, item) {
   const depth = lang === 'ru' ? '../../' : '../../../';
   const homeHref = depth + (lang === 'ru' ? '' : `${lang}/`);
   const canonicalUrl = `${baseSiteUrl}${newsPagePath(lang, item)}`;
-  const ogImageUrl = `${baseSiteUrl}/${heroAssetRel}`;
+  const coverRel = item.cover && fs.existsSync(path.join(rootDir, item.cover)) ? item.cover : '';
+  const ogImageUrl = `${baseSiteUrl}/${coverRel || ogDefaultRel || heroAssetRel}`;
+  const bodyHtml = markdownToHtml(loc.body || '');
+  const shareText = encodeURIComponent(loc.title || '');
+  const shareUrl = encodeURIComponent(canonicalUrl);
   const tagLabel = (t.news?.tags && t.news.tags[item.tag]) || item.tag || '';
   const d = new Date(`${item.date}T00:00:00`);
   const dateText = Number.isNaN(d.getTime())
@@ -972,6 +1134,7 @@ ${hreflangLinks}
   <meta property="og:title" content="${escapeHtml(loc.title || '')}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:image" content="${ogImageUrl}" />
+  <meta name="twitter:image" content="${ogImageUrl}" />
   <meta property="article:published_time" content="${escapeHtml(item.date || '')}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="${depth}favicon.ico" sizes="any" />
@@ -980,7 +1143,7 @@ ${hreflangLinks}
   <link rel="stylesheet" href="${depth}${versioned('styles.css')}" />
   <script type="application/ld+json">
 ${schema}
-  </script>
+  </script>${analyticsTag}
 </head>
 <body class="article-body">
   <header class="article-header">
@@ -997,10 +1160,21 @@ ${schema}
         <time class="news-date" datetime="${escapeHtml(item.date || '')}">${escapeHtml(dateText)}</time>
       </div>
       <h1 class="article-title">${escapeHtml(loc.title || '')}</h1>
-      <p class="article-lead">${escapeHtml(loc.summary || '')}</p>
+      <p class="article-lead">${escapeHtml(loc.summary || '')}</p>${coverRel ? `
+      <figure class="article-cover"><img src="${depth}${escapeHtml(preferWebp(coverRel))}" alt="" width="1200" height="630" decoding="async" /></figure>` : ''}${bodyHtml ? `
+      <div class="article-content">
+${bodyHtml}
+      </div>` : ''}
       <div class="article-actions">
         ${ctaHtml}
         <a class="btn btn-outline-dark" href="${homeHref}">${escapeHtml(ui.home)}</a>
+      </div>
+      <div class="article-share">
+        <span>${escapeHtml(ui.share)}</span>
+        <a href="https://t.me/share/url?url=${shareUrl}&amp;text=${shareText}" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://wa.me/?text=${shareText}%20${shareUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://x.com/intent/post?url=${shareUrl}&amp;text=${shareText}" target="_blank" rel="noopener noreferrer">X</a>
       </div>
     </article>
   </main>
@@ -1205,7 +1379,16 @@ console.log('Generated: i18n.js');
 
 fs.writeFileSync(
   path.join(rootDir, 'data', 'news.json'),
-  JSON.stringify(news, null, 2) + '\n',
+  JSON.stringify(
+    news.map((item) => ({
+      ...item,
+      translations: Object.fromEntries(
+        Object.entries(item.translations || {}).map(([l, v]) => [l, { title: v?.title || '', summary: v?.summary || '' }])
+      )
+    })),
+    null,
+    2
+  ) + '\n',
   'utf8'
 );
 console.log('Generated: data/news.json');
@@ -1244,9 +1427,12 @@ console.log('Generated: robots.txt');
 const adminConfigPath = path.join(rootDir, 'admin', 'config.yml');
 if (fs.existsSync(adminConfigPath)) {
   const adminYml = fs.readFileSync(adminConfigPath, 'utf8');
-  const updatedYml = adminYml.replace(/^site_url:\s*".*"$/m, `site_url: "${baseSiteUrl}"`);
+  const authUrl = /^https:\/\/[^\s"']+$/.test(String(config.cmsAuthUrl || '').trim()) ? String(config.cmsAuthUrl).trim().replace(/\/+$/, '') : '';
+  let updatedYml = adminYml.replace(/^site_url:\s*".*"$/m, `site_url: "${baseSiteUrl}"`);
+  updatedYml = updatedYml.replace(/^  base_url:.*\n/m, '');
+  if (authUrl) updatedYml = updatedYml.replace(/^(  branch: .*\n)/m, `$1  base_url: "${authUrl}"\n`);
   if (updatedYml !== adminYml) {
     fs.writeFileSync(adminConfigPath, updatedYml, 'utf8');
-    console.log('Updated: admin/config.yml site_url');
+    console.log('Updated: admin/config.yml (site_url / base_url)');
   }
 }

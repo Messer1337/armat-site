@@ -2,7 +2,7 @@ window.ARMAT_TRANSLATIONS = {
   "ru": {
     "meta": {
       "title": "АРМАТ — Гражданское движение Армении",
-      "description": "«Армат» («Корень») — объединение граждан Армении. Защита истории и культуры, выход из ОДКБ, вывод российских баз и построение сильной современной армии."
+      "description": "«Армат» («Корень») — гражданское движение за по-настоящему независимую Армению: выход из ОДКБ, вывод российских баз, сильная профессиональная армия и защита истории и культуры."
     },
     "brand": {
       "name": "АРМАТ",
@@ -198,7 +198,7 @@ window.ARMAT_TRANSLATIONS = {
   "hy": {
     "meta": {
       "title": "ԱՐՄԱՏ — Հայաստանի քաղաքացիական շարժում",
-      "description": "«Արմատ»՝ Հայաստանի քաղաքացիների միավորում։ Պատմության և մշակույթի պաշտպանություն, դուրս գալ ՀԱՊԿ-ից, ռուսական բազաների դուրսբերում և ժամանակակից բանակի կառուցում։"
+      "description": "«Արմատ»՝ քաղաքացիական շարժում իրապես անկախ Հայաստանի համար՝ ՀԱՊԿ-ից դուրս գալ, ռուսական ռազմաբազաների դուրսբերում, ուժեղ պրոֆեսիոնալ բանակ և պատմության ու մշակույթի պաշտպանություն։"
     },
     "brand": {
       "name": "ԱՐՄԱՏ",
@@ -394,7 +394,7 @@ window.ARMAT_TRANSLATIONS = {
   "en": {
     "meta": {
       "title": "ARMAT — Civic Movement of Armenia",
-      "description": "Armat (\"The Root\") is a union of Armenian citizens standing for cultural heritage, CSTO exit, withdrawal of Russian bases, and building a modern national army."
+      "description": "Armat (\"The Root\") is a civic movement for a truly independent Armenia: leaving the CSTO, withdrawing Russian bases, building a strong professional army, and protecting Armenian history and culture."
     },
     "brand": {
       "name": "ARMAT",

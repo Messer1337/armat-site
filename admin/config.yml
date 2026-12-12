@@ -37,6 +37,7 @@ collections:
           - { label: "Инициатива", value: "initiative" }
       - { label: "Закрепить главной новостью", name: "pinned", widget: "boolean", default: false, required: false }
       - { label: "Ссылка (YouTube, Telegram или #participate)", name: "link", widget: "string", required: false }
+      - { label: "Обложка новости (необязательно, лучше 1200×630)", name: "cover", widget: "image", required: false }
       - label: "Переводы новости"
         name: "translations"
         widget: "object"
@@ -46,19 +47,22 @@ collections:
             widget: "object"
             fields:
               - { label: "Заголовок (RU)", name: "title", widget: "string" }
-              - { label: "Краткий текст (RU)", name: "summary", widget: "text" }
+              - { label: "Краткий текст (RU) — для ленты и превью", name: "summary", widget: "text" }
+              - { label: "Полный текст (RU) — страница новости", name: "body", widget: "markdown", required: false, buttons: ["bold", "italic", "link", "heading-two", "heading-three", "quote", "bulleted-list", "numbered-list"], editor_components: [] }
           - label: "Армянский (HY)"
             name: "hy"
             widget: "object"
             fields:
               - { label: "Заголовок (HY)", name: "title", widget: "string" }
-              - { label: "Краткий текст (HY)", name: "summary", widget: "text" }
+              - { label: "Краткий текст (HY) — для ленты и превью", name: "summary", widget: "text" }
+              - { label: "Полный текст (HY) — страница новости", name: "body", widget: "markdown", required: false, buttons: ["bold", "italic", "link", "heading-two", "heading-three", "quote", "bulleted-list", "numbered-list"], editor_components: [] }
           - label: "Английский (EN)"
             name: "en"
             widget: "object"
             fields:
               - { label: "Заголовок (EN)", name: "title", widget: "string" }
-              - { label: "Краткий текст (EN)", name: "summary", widget: "text" }
+              - { label: "Краткий текст (EN) — для ленты и превью", name: "summary", widget: "text" }
+              - { label: "Полный текст (EN) — страница новости", name: "body", widget: "markdown", required: false, buttons: ["bold", "italic", "link", "heading-two", "heading-three", "quote", "bulleted-list", "numbered-list"], editor_components: [] }
 
   - name: "pages"
     label: "Контент сайта (Языки)"
@@ -278,3 +282,22 @@ collections:
           - { label: "ID закреплённого видео YouTube", name: "featuredYoutubeVideoId", widget: "string", required: false }
           - { label: "Web3Forms Access Key", name: "web3formsKey", widget: "string", required: false }
           - { label: "Formspree Endpoint (если вместо Web3Forms)", name: "formEndpoint", widget: "string", required: false }
+          - { label: "Автор фото на первом экране (подпись в подвале, например «Фото: Имя, CC BY-SA 4.0»)", name: "heroCredit", widget: "string", required: false }
+          - { label: "Адрес сервера входа в админку (Sveltia CMS Authenticator, https://...workers.dev)", name: "cmsAuthUrl", widget: "string", required: false }
+          - label: "Аналитика (без cookie)"
+            name: "analytics"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Сервис"
+                name: "provider"
+                widget: "select"
+                default: "none"
+                options:
+                  - { label: "Выключена", value: "none" }
+                  - { label: "GoatCounter", value: "goatcounter" }
+                  - { label: "Plausible", value: "plausible" }
+                  - { label: "Umami", value: "umami" }
+                  - { label: "Cloudflare Web Analytics", value: "cloudflare" }
+              - { label: "ID: код GoatCounter / домен Plausible / Website ID Umami / токен Cloudflare", name: "siteId", widget: "string", required: false }
+              - { label: "Свой адрес скрипта (только для своего сервера Plausible/Umami)", name: "scriptUrl", widget: "string", required: false }

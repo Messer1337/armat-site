@@ -10,5 +10,12 @@
   "email": "contact@armat.am",
   "featuredYoutubeVideoId": "",
   "web3formsKey": "ff615c70-0cc3-4586-82ff-df9e638e7f68",
-  "formEndpoint": ""
+  "formEndpoint": "",
+  "heroCredit": "",
+  "cmsAuthUrl": "",
+  "analytics": {
+    "provider": "none",
+    "siteId": "",
+    "scriptUrl": ""
+  }
 }

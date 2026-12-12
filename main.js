@@ -16,6 +16,22 @@
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3.2" width="5" height="10.3" rx="2.5"/><path d="M5.5 11.2a6.5 6.5 0 0 0 13 0"/><path d="M12 17.7v3.3"/><path d="M8.5 21h7"/></svg>`
   ];
 
+  // Analytics hook: works with whichever cookie-free provider the build injected
+  // (data/settings.json -> analytics). Does nothing when analytics is off.
+  function trackEvent(name) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({ path: name, title: name, event: true });
+      } else if (typeof window.plausible === 'function') {
+        window.plausible(name);
+      } else if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(name);
+      }
+    } catch (_) {
+      // analytics must never break the page
+    }
+  }
+
   function getNestedValue(obj, path) {
     return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), obj);
   }
@@ -710,6 +726,8 @@
           submitBtn.textContent = t.submitBtn;
         }
 
+        trackEvent(deliveredAutomatically ? 'application-sent' : 'application-fallback');
+
         if (deliveredAutomatically) {
           lastSubmittedAt = Date.now();
           if (successTitle) successTitle.textContent = t.sentTitle;
@@ -849,5 +867,15 @@
   }
   setupInteractions();
   setupHeroTitleRotator();
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('a');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (link.classList.contains('js-join-trigger')) trackEvent('cta-join');
+    else if (/youtube\.com|youtu\.be/.test(href)) trackEvent('outbound-youtube');
+    else if (/^https:\/\/t\.me\//.test(href)) trackEvent('outbound-telegram');
+    else if (href.startsWith('mailto:')) trackEvent('outbound-email');
+  });
   loadNewsFeed();
 })();
