@@ -55,7 +55,9 @@
   let currentLang = detectInitialLang();
 
   function applyConfig() {
-    const ytUrl = sanitizeUrl(config.youtubeUrl) || 'https://www.youtube.com';
+    const ytUrl = sanitizeUrl(config.youtubeUrl) || 'https://www.youtube.com/@armat.armenia';
+    const ttUrl = sanitizeUrl(config.tiktokUrl) || 'https://www.tiktok.com/@armat.armenia';
+    const fbUrl = sanitizeUrl(config.facebookUrl) || 'https://www.facebook.com/ArmatLIVE/';
     const tgUrl = sanitizeUrl(config.telegramUrl) || 'https://t.me';
     const rawEmail = String(config.email || 'contact@armat.am').trim();
     const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail) ? rawEmail : 'contact@armat.am';
@@ -64,7 +66,21 @@
       el.href = ytUrl;
     });
     document.querySelectorAll('.js-youtube-handle').forEach((el) => {
-      el.textContent = config.youtubeHandle || '@armat_live';
+      el.textContent = config.youtubeHandle || '@armat.armenia';
+    });
+
+    document.querySelectorAll('.js-tiktok-link').forEach((el) => {
+      el.href = ttUrl;
+    });
+    document.querySelectorAll('.js-tiktok-handle').forEach((el) => {
+      el.textContent = config.tiktokHandle || '@armat.armenia';
+    });
+
+    document.querySelectorAll('.js-facebook-link').forEach((el) => {
+      el.href = fbUrl;
+    });
+    document.querySelectorAll('.js-facebook-handle').forEach((el) => {
+      el.textContent = config.facebookHandle || 'ArmatLIVE';
     });
 
     document.querySelectorAll('.js-telegram-link').forEach((el) => {

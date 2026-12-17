@@ -191,6 +191,8 @@ collections:
               - { label: "Заголовок контактов", name: "channelsTitle", widget: "string" }
               - { label: "Описание контактов", name: "channelsDesc", widget: "text" }
               - { label: "Подпись YouTube", name: "youtubeLabel", widget: "string" }
+              - { label: "Подпись TikTok", name: "tiktokLabel", widget: "string" }
+              - { label: "Подпись Facebook", name: "facebookLabel", widget: "string" }
               - { label: "Подпись Telegram", name: "telegramLabel", widget: "string" }
               - { label: "Подпись Email", name: "emailLabel", widget: "string" }
               - { label: "Кнопка скопировать", name: "copyEmail", widget: "string" }
@@ -276,6 +278,10 @@ collections:
             default: "ru"
           - { label: "Ссылка на YouTube-канал", name: "youtubeUrl", widget: "string" }
           - { label: "Хэндл YouTube (@...)", name: "youtubeHandle", widget: "string" }
+          - { label: "Ссылка на TikTok", name: "tiktokUrl", widget: "string", required: false }
+          - { label: "Хэндл TikTok (@...)", name: "tiktokHandle", widget: "string", required: false }
+          - { label: "Ссылка на Facebook", name: "facebookUrl", widget: "string", required: false }
+          - { label: "Название страницы Facebook", name: "facebookHandle", widget: "string", required: false }
           - { label: "Ссылка на Telegram", name: "telegramUrl", widget: "string" }
           - { label: "Хэндл Telegram (@...)", name: "telegramHandle", widget: "string" }
           - { label: "Email для связи", name: "email", widget: "string" }

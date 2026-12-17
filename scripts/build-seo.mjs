@@ -286,6 +286,8 @@ const effectiveSiteUrl = config.customDomain
 const baseSiteUrl = effectiveSiteUrl.replace(/\/+$/, '');
 const heroAssetRel = String(config.heroImage || 'assets/yerevan-cascade.jpg').replace(/^\/+/, '').replace(/\.\./g, '');
 const safeYoutubeUrl = safeHref(config.youtubeUrl, '#media');
+const safeTiktokUrl = safeHref(config.tiktokUrl, '#media');
+const safeFacebookUrl = safeHref(config.facebookUrl, '#media');
 const safeTelegramUrl = safeHref(config.telegramUrl, '#participate');
 const safeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(config.email || '').trim())
   ? String(config.email).trim()
@@ -469,7 +471,7 @@ function renderHtml(page) {
           url: canonicalUrl,
           description: t.meta.description,
           email: config.email || 'contact@armat.am',
-          sameAs: [config.youtubeUrl, config.telegramUrl].filter(Boolean)
+          sameAs: [safeYoutubeUrl, safeTiktokUrl, safeFacebookUrl, safeTelegramUrl].filter((u) => u && u.startsWith('https://'))
         },
         {
           '@type': 'WebSite',
@@ -717,7 +719,7 @@ ${principlesHtml}
               </div>
               <div>
                 <h3 class="channel-name" data-i18n="media.cardTitle">${escapeHtml(t.media.cardTitle)}</h3>
-                <span class="channel-handle js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat_live')}</span>
+                <span class="channel-handle js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat.armenia')}</span>
               </div>
               <span class="live-badge" aria-hidden="true">YouTube</span>
             </div>
@@ -744,6 +746,30 @@ ${principlesHtml}
                   <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
                 </svg>
                 <span data-i18n="media.telegramBtn">${escapeHtml(t.media.telegramBtn)}</span>
+              </a>
+            </div>
+            <div class="channel-social-row">
+              <a
+                href="${escapeHtml(safeTiktokUrl)}"
+                class="social-pill js-tiktok-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.7a8.18 8.18 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.13Z" />
+                </svg>
+                <span>TikTok · <span class="js-tiktok-handle">${escapeHtml(config.tiktokHandle || '@armat.armenia')}</span></span>
+              </a>
+              <a
+                href="${escapeHtml(safeFacebookUrl)}"
+                class="social-pill js-facebook-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14-2.72 0-4.64 1.66-4.64 4.7v2.8H7v4h3V22h4v-8.5Z" />
+                </svg>
+                <span>Facebook · <span class="js-facebook-handle">${escapeHtml(config.facebookHandle || 'ArmatLIVE')}</span></span>
               </a>
             </div>
           </div>
@@ -808,7 +834,33 @@ ${newsCardsHtml}
                 </span>
                 <span class="contact-meta">
                   <span class="contact-label" data-i18n="participate.youtubeLabel">${escapeHtml(t.participate.youtubeLabel)}</span>
-                  <span class="contact-value js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat_live')}</span>
+                  <span class="contact-value js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat.armenia')}</span>
+                </span>
+                <span class="contact-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a href="${escapeHtml(safeTiktokUrl)}" class="contact-card js-tiktok-link" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon contact-icon--tt" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.7a8.18 8.18 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.13Z" />
+                  </svg>
+                </span>
+                <span class="contact-meta">
+                  <span class="contact-label" data-i18n="participate.tiktokLabel">${escapeHtml(t.participate.tiktokLabel || 'TikTok')}</span>
+                  <span class="contact-value js-tiktok-handle">${escapeHtml(config.tiktokHandle || '@armat.armenia')}</span>
+                </span>
+                <span class="contact-arrow" aria-hidden="true">→</span>
+              </a>
+
+              <a href="${escapeHtml(safeFacebookUrl)}" class="contact-card js-facebook-link" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon contact-icon--fb" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14-2.72 0-4.64 1.66-4.64 4.7v2.8H7v4h3V22h4v-8.5Z" />
+                  </svg>
+                </span>
+                <span class="contact-meta">
+                  <span class="contact-label" data-i18n="participate.facebookLabel">${escapeHtml(t.participate.facebookLabel || 'Facebook')}</span>
+                  <span class="contact-value js-facebook-handle">${escapeHtml(config.facebookHandle || 'ArmatLIVE')}</span>
                 </span>
                 <span class="contact-arrow" aria-hidden="true">→</span>
               </a>
@@ -1001,7 +1053,17 @@ ${newsCardsHtml}
         <ul>
           <li>
             <a href="${escapeHtml(safeYoutubeUrl)}" class="js-youtube-link" target="_blank" rel="noopener noreferrer">
-              YouTube (<span class="js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat_live')}</span>)
+              YouTube (<span class="js-youtube-handle">${escapeHtml(config.youtubeHandle || '@armat.armenia')}</span>)
+            </a>
+          </li>
+          <li>
+            <a href="${escapeHtml(safeTiktokUrl)}" class="js-tiktok-link" target="_blank" rel="noopener noreferrer">
+              TikTok (<span class="js-tiktok-handle">${escapeHtml(config.tiktokHandle || '@armat.armenia')}</span>)
+            </a>
+          </li>
+          <li>
+            <a href="${escapeHtml(safeFacebookUrl)}" class="js-facebook-link" target="_blank" rel="noopener noreferrer">
+              Facebook (<span class="js-facebook-handle">${escapeHtml(config.facebookHandle || 'ArmatLIVE')}</span>)
             </a>
           </li>
           <li>
@@ -1345,6 +1407,10 @@ const generatedConfig = {
   defaultLang: config.defaultLang || 'ru',
   youtubeUrl: config.youtubeUrl || '',
   youtubeHandle: config.youtubeHandle || '',
+  tiktokUrl: config.tiktokUrl || '',
+  tiktokHandle: config.tiktokHandle || '',
+  facebookUrl: config.facebookUrl || '',
+  facebookHandle: config.facebookHandle || '',
   telegramUrl: config.telegramUrl || '',
   telegramHandle: config.telegramHandle || '',
   email: config.email || '',

@@ -887,6 +887,41 @@ html[lang='hy'] .manifesto-quote-card blockquote {
   gap: 12px;
 }
 
+.channel-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(248, 250, 252, 0.9);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.social-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+
+.social-pill svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
 .video-embed-container {
   margin-top: 28px;
   border-radius: var(--radius-md);
@@ -1428,6 +1463,16 @@ a.contact-card:hover {
 .contact-icon--tg {
   background: rgba(34, 158, 217, 0.12);
   color: #0088cc;
+}
+
+.contact-icon--tt {
+  background: rgba(15, 23, 42, 0.09);
+  color: #0f172a;
+}
+
+.contact-icon--fb {
+  background: rgba(24, 119, 242, 0.12);
+  color: #1877f2;
 }
 
 .contact-icon--mail {
