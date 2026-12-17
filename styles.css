@@ -201,17 +201,28 @@ button {
 }
 
 .brand-mark {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: flex;
-  border-radius: 11px;
-  background: #121829;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: transparent;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.32));
+}
+
+.brand-mark img,
+.brand-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 
 .brand--footer .brand-mark {
-  background: #182138;
+  background: transparent;
 }
 
 .brand-text {
@@ -834,18 +845,23 @@ html[lang='hy'] .manifesto-quote-card blockquote {
 .channel-avatar {
   width: 52px;
   height: 52px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(227, 179, 91, 0.26);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
 }
 
+.channel-avatar img,
 .channel-avatar svg {
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 
 .channel-name {
@@ -1135,9 +1151,12 @@ html[lang='hy'] .manifesto-quote-card blockquote {
 .news-featured-emblem {
   width: 132px;
   height: 132px;
-  opacity: 0.24;
+  display: block;
+  object-fit: contain;
+  opacity: 0.2;
   pointer-events: none;
   margin-top: auto;
+  filter: saturate(0.85) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.3));
 }
 
 .news-card--featured .news-meta {

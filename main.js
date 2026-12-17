@@ -278,7 +278,20 @@
   }
 
   const arrowIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13.5 6.5 19 12l-5.5 5.5"/></svg>`;
-  const featuredEmblemSvg = `<svg class="news-featured-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="16.5" stroke="#D4A359" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3.5"/><path d="M22 10v13" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round"/><path d="M22 23c0 6-5 9.5-10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round"/><path d="M22 23c0 6 5 9.5 10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round"/><path d="M22 23c-1.5 5-3.5 9-3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round"/><path d="M22 23c1.5 5 3.5 9 3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="10.5" r="2.8" fill="#E3B35B"/></svg>`;
+
+  function createFeaturedEmblemEl() {
+    const prefix = document.documentElement.getAttribute('data-asset-prefix') || '';
+    const img = document.createElement('img');
+    img.className = 'news-featured-emblem';
+    img.src = `${prefix}assets/logo.webp`;
+    img.alt = '';
+    img.width = 132;
+    img.height = 132;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.setAttribute('aria-hidden', 'true');
+    return img;
+  }
 
   // Each news item has its own static page: <lang root>news/<id>/
   function createNewsTitle(item, title) {
@@ -398,7 +411,7 @@
           dateBlock.appendChild(myEl);
 
           aside.appendChild(dateBlock);
-          aside.insertAdjacentHTML('beforeend', featuredEmblemSvg);
+          aside.appendChild(createFeaturedEmblemEl());
 
           card.appendChild(body);
           card.appendChild(aside);

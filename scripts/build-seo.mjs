@@ -234,15 +234,11 @@ function safeHref(url, fallback = '#') {
   return fallback;
 }
 
-const brandMarkSvg = `<svg viewBox="0 0 44 44" fill="none">
-            <circle cx="22" cy="22" r="16.5" stroke="#D4A359" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="2.5 3.5" />
-            <path d="M22 10v13" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M22 23c0 6-5 9.5-10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M22 23c0 6 5 9.5 10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M22 23c-1.5 5-3.5 9-3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
-            <path d="M22 23c1.5 5 3.5 9 3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
-            <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
-          </svg>`;
+function brandLogoImg(prefix, size, className = '', lazy = false) {
+  const cls = className ? ` class="${className}"` : '';
+  const load = lazy ? ' loading="lazy"' : '';
+  return `<img${cls} src="${prefix}assets/logo.webp" alt="" width="${size}" height="${size}"${load} decoding="async" />`;
+}
 
 const principleIcons = [
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 6h16"/><path d="M4.5 6v14"/><path d="M19.5 6v14"/><path d="M7 20v-7.5a2 2 0 0 1 4 0V20"/><path d="M13 20v-7.5a2 2 0 0 1 4 0V20"/></svg>`,
@@ -438,15 +434,7 @@ function renderHtml(page) {
                 <span class="news-featured-day">${escapeHtml(dateParts.day)}</span>
                 <span class="news-featured-month">${escapeHtml(dateParts.monthYear)}</span>
               </div>
-              <svg class="news-featured-emblem" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-                <circle cx="22" cy="22" r="16.5" stroke="#D4A359" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3.5" />
-                <path d="M22 10v13" stroke="#E3B35B" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M22 23c0 6-5 9.5-10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M22 23c0 6 5 9.5 10.5 11.5" stroke="#D96B27" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M22 23c-1.5 5-3.5 9-3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
-                <path d="M22 23c1.5 5 3.5 9 3.5 13.5" stroke="#C8553D" stroke-width="2" stroke-linecap="round" />
-                <circle cx="22" cy="10.5" r="2.8" fill="#E3B35B" />
-              </svg>
+              ${brandLogoImg(p, 132, 'news-featured-emblem', true)}
             </div>
           </article>`;
       }
@@ -469,6 +457,7 @@ function renderHtml(page) {
           name: t.brand.name,
           alternateName: ['ARMAT', 'АРМАТ', 'ԱՐՄԱՏ'],
           url: canonicalUrl,
+          logo: `${baseSiteUrl}/assets/logo.png`,
           description: t.meta.description,
           email: config.email || 'contact@armat.am',
           sameAs: [safeYoutubeUrl, safeTiktokUrl, safeFacebookUrl, safeTelegramUrl].filter((u) => u && u.startsWith('https://'))
@@ -519,7 +508,7 @@ function renderHtml(page) {
   <meta name="twitter:image" content="${ogImageUrl}" />
 
   <link rel="icon" href="${p}favicon.ico" sizes="any" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121726'/%3E%3Cpath d='M32 12v22m0 0c0 8-7 13-14 16m14-16c0 8 7 13 14 16M32 34c-2 6-5 12-5 18m5-18c2 6 5 12 5 18' stroke='%23D96B27' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23E3B35B'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="512x512" href="${p}assets/logo.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="${p}apple-touch-icon.png" />
 
   <link rel="stylesheet" href="${p}${versioned('assets/fonts.css')}" />
@@ -535,7 +524,7 @@ ${schemaJson}
     <div class="container header-inner">
       <a href="#top" class="brand">
         <span class="brand-mark" aria-hidden="true">
-          ${brandMarkSvg}
+          ${brandLogoImg(p, 44)}
         </span>
         <span class="brand-text">
           <span class="brand-name" data-i18n="brand.name">${escapeHtml(t.brand.name)}</span>
@@ -715,7 +704,7 @@ ${principlesHtml}
           <div class="channel-card" id="channel-card">
             <div class="channel-card-top">
               <div class="channel-avatar" aria-hidden="true">
-                ${brandMarkSvg}
+                ${brandLogoImg(p, 52)}
               </div>
               <div>
                 <h3 class="channel-name" data-i18n="media.cardTitle">${escapeHtml(t.media.cardTitle)}</h3>
@@ -1027,7 +1016,7 @@ ${newsCardsHtml}
       <div class="footer-brand">
         <a href="#top" class="brand brand--footer">
           <span class="brand-mark" aria-hidden="true">
-            ${brandMarkSvg}
+            ${brandLogoImg(p, 44)}
           </span>
           <span class="brand-text">
             <span class="brand-name" data-i18n="brand.name">${escapeHtml(t.brand.name)}</span>
@@ -1200,6 +1189,7 @@ ${hreflangLinks}
   <meta property="article:published_time" content="${escapeHtml(item.date || '')}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="${depth}favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="512x512" href="${depth}assets/logo.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="${depth}apple-touch-icon.png" />
   <link rel="stylesheet" href="${depth}${versioned('assets/fonts.css')}" />
   <link rel="stylesheet" href="${depth}${versioned('styles.css')}" />
@@ -1366,6 +1356,7 @@ function render404Html() {
   <title>404 — АРМАТ / ԱՐՄԱՏ / ARMAT</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" href="${basePath}favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="512x512" href="${basePath}assets/logo.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="${basePath}apple-touch-icon.png" />
   <link rel="stylesheet" href="${basePath}${versioned('assets/fonts.css')}" />
   <link rel="stylesheet" href="${basePath}${versioned('styles.css')}" />
